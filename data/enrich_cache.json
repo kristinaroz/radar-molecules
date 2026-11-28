@@ -1,4 +1,10 @@
 {
+ "177lu-nym032": {
+  "fetched_at": "2026-11-28T22:05:56",
+  "query": "177lu-nym032",
+  "sources": [],
+  "status": "не найдено"
+ },
  "9mw2821": {
   "fetched_at": "2026-11-29T00:22:45",
   "query": "9mw2821",
@@ -91,6 +97,12 @@
  "anti-cd19 car-t cells nct04545762": {
   "fetched_at": "2026-11-29T00:21:59",
   "query": "anti-cd19 car-t cells nct04545762",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "anti-pd-1 monoclonal antibody nct07174908": {
+  "fetched_at": "2026-11-28T22:05:57",
+  "query": "anti-pd-1 monoclonal antibody nct07174908",
   "sources": [],
   "status": "не найдено"
  },
@@ -187,6 +199,12 @@
   "sources": [],
   "status": "не найдено"
  },
+ "axicabtagene ciloleucel nct07188558": {
+  "fetched_at": "2026-11-28T22:05:31",
+  "query": "axicabtagene ciloleucel nct07188558",
+  "sources": [],
+  "status": "не найдено"
+ },
  "benmelstobart": {
   "action_type": "",
   "chembl_id": "CHEMBL5315042",
@@ -245,6 +263,66 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5315042/"
  },
+ "bi853520": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL3657311",
+  "chembl_props": {
+   "alogp": "4.59",
+   "aromatic_rings": 3,
+   "full_molformula": "C28H28F4N6O4",
+   "full_mwt": "588.56",
+   "hba": 8,
+   "hbd": 2,
+   "num_ro5_violations": 1,
+   "psa": "108.92",
+   "rtb": 7
+  },
+  "fetched_at": "2026-11-28T22:06:10",
+  "first_approval": null,
+  "inchikey": "ULMMVBPTWVRPSI-UHFFFAOYSA-N",
+  "indications": [
+   "gastric cancer",
+   "metastatic melanoma",
+   "neoplasm",
+   "non-small cell lung carcinoma",
+   "ovarian cancer",
+   "pancreatic carcinoma",
+   "small cell lung carcinoma"
+  ],
+  "max_phase": "2.0",
+  "mechanism": "Focal adhesion kinase 1 inhibitor",
+  "molecule_type": "Small molecule",
+  "pref_name": "IFEBEMTINIB",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 46207957,
+   "HBondAcceptorCount": 12,
+   "HBondDonorCount": 2,
+   "InChIKey": "ULMMVBPTWVRPSI-UHFFFAOYSA-N",
+   "MolecularFormula": "C28H28F4N6O4",
+   "MolecularWeight": "588.6",
+   "RotatableBondCount": 7,
+   "TPSA": 109,
+   "XLogP": 3.8
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/46207957",
+  "query": "bi853520",
+  "smiles": "COc1cc(C(=O)NC2CCN(C)CC2)c(F)cc1Nc1ncc(C(F)(F)F)c(Oc2cccc3c2C(=O)N(C)C3)n1",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "BI853520",
+   "Bi 853520",
+   "Bi-853520",
+   "IN-10018",
+   "IN10018",
+   "Ifebemtinib"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3657311/"
+ },
  "cd123 targeted car-nk cells nct06006403": {
   "fetched_at": "2026-11-29T00:22:35",
   "query": "cd123 targeted car-nk cells nct06006403",
@@ -274,6 +352,103 @@
   "query": "cemacabtagene ansegedleucel nct06500273",
   "sources": [],
   "status": "не найдено"
+ },
+ "chimeric antigen receptor t-cell therapy nct06784726": {
+  "fetched_at": "2026-11-28T22:05:34",
+  "query": "chimeric antigen receptor t-cell therapy nct06784726",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cilta-cel nct04181827": {
+  "fetched_at": "2026-11-28T22:05:33",
+  "query": "cilta-cel nct04181827",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cilta-cel nct04923893": {
+  "fetched_at": "2026-11-28T22:05:44",
+  "query": "cilta-cel nct04923893",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cm313": {
+  "action_type": "",
+  "chembl_id": "CHEMBL5314847",
+  "chembl_props": {
+   "alogp": null,
+   "aromatic_rings": null,
+   "full_molformula": null,
+   "full_mwt": null,
+   "hba": null,
+   "hbd": null,
+   "num_ro5_violations": null,
+   "psa": null,
+   "rtb": null
+  },
+  "fetched_at": "2026-11-28T22:06:12",
+  "first_approval": null,
+  "inchikey": null,
+  "indications": [
+   "multiple myeloma",
+   "neoplasm"
+  ],
+  "max_phase": "2.0",
+  "mechanism": "",
+  "molecule_type": "Antibody",
+  "pref_name": "LUMROTATUG",
+  "query": "cm313",
+  "smiles": null,
+  "sources": [
+   "ChEMBL"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Cm-313",
+   "Cm313",
+   "Lumrotatug"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5314847/"
+ },
+ "cm336": {
+  "fetched_at": "2026-11-28T22:06:14",
+  "query": "cm336",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "concurrent": {
+  "fetched_at": "2026-11-28T22:06:15",
+  "query": "concurrent",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "consolidative immunotherapy": {
+  "fetched_at": "2026-11-28T22:06:16",
+  "query": "consolidative immunotherapy",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "d1553": {
+  "fetched_at": "2026-11-28T22:06:17",
+  "inchikey": "DKFRWZJCNPETGI-SJORKVTESA-N",
+  "pubchem_props": {
+   "AtomStereoCount": 2,
+   "CID": 155332312,
+   "HBondAcceptorCount": 8,
+   "HBondDonorCount": 1,
+   "InChIKey": "DKFRWZJCNPETGI-SJORKVTESA-N",
+   "MolecularFormula": "C32H32F2N8O2",
+   "MolecularWeight": "598.6",
+   "RotatableBondCount": 6,
+   "TPSA": 121,
+   "XLogP": 3.1
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/155332312",
+  "query": "d1553",
+  "smiles": "C[C@@H]1CN([C@H](CN1C(=O)C=C)C)C2=NC(=O)N(C3=NC(=C(C=C32)F)C4=C(C=CC=C4F)N)C5=C(N=CN=C5C6CC6)C7CC7",
+  "sources": [
+   "PubChem"
+  ],
+  "status": "ok"
  },
  "dalpiciclib": {
   "action_type": "",
@@ -418,6 +593,12 @@
    "NSC-256942"
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL417/"
+ },
+ "equecabtagene autoleucel nct06464991": {
+  "fetched_at": "2026-11-28T22:05:55",
+  "query": "equecabtagene autoleucel nct06464991",
+  "sources": [],
+  "status": "не найдено"
  },
  "famitinib": {
   "action_type": "INHIBITOR",
@@ -674,6 +855,18 @@
   "sources": [],
   "status": "не найдено"
  },
+ "lisocabtagene maraleucel nct07188558": {
+  "fetched_at": "2026-11-28T22:05:45",
+  "query": "lisocabtagene maraleucel nct07188558",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "multiple sarcoma-specific car-t cells sarcoma vaccines nct04433221": {
+  "fetched_at": "2026-11-28T22:05:46",
+  "query": "multiple sarcoma-specific car-t cells sarcoma vaccines nct04433221",
+  "sources": [],
+  "status": "не найдено"
+ },
  "nab paclitaxel": {
   "fetched_at": "2026-11-29T00:24:46",
   "query": "nab paclitaxel",
@@ -742,6 +935,12 @@
    "SHR-1258"
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3647420/"
+ },
+ "rondecabtagene autoleucel nct07188558": {
+  "fetched_at": "2026-11-28T22:05:54",
+  "query": "rondecabtagene autoleucel nct07188558",
+  "sources": [],
+  "status": "не найдено"
  },
  "s-1": {
   "fetched_at": "2026-11-29T00:22:30",
