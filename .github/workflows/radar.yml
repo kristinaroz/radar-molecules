@@ -36,3 +36,4 @@ jobs:
           git diff --cached --quiet || git commit -m "Срез радара $(date -u +'%Y-%m-%d %H:%M') UTC"
           git pull --rebase --autostash
           git push
+
