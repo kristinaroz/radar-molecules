@@ -1,0 +1,811 @@
+{
+ "9mw2821": {
+  "fetched_at": "2026-11-29T00:22:45",
+  "query": "9mw2821",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "anlotinib": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL4303201",
+  "chembl_props": {
+   "alogp": "4.83",
+   "aromatic_rings": 4,
+   "full_molformula": "C23H22FN3O3",
+   "full_mwt": "407.45",
+   "hba": 5,
+   "hbd": 2,
+   "num_ro5_violations": 0,
+   "psa": "82.39",
+   "rtb": 6
+  },
+  "fetched_at": "2026-11-29T00:22:48",
+  "first_approval": null,
+  "inchikey": "KSMZEXLVHXZPEF-UHFFFAOYSA-N",
+  "indications": [
+   "Ewing sarcoma",
+   "alveolar soft part sarcoma",
+   "biliary tract cancer",
+   "bone neoplasm",
+   "brainstem cancer",
+   "breast cancer",
+   "breast neoplasm",
+   "carcinoma",
+   "cervical cancer",
+   "cholangiocarcinoma",
+   "diffuse large B-cell lymphoma",
+   "digestive system neuroendocrine neoplasm",
+   "endometrial cancer",
+   "endometrial carcinoma",
+   "esophageal squamous cell carcinoma",
+   "essential tremor",
+   "gastric cancer",
+   "gastrointestinal stromal tumor",
+   "glioblastoma multiforme",
+   "head and neck squamous cell carcinoma",
+   "hepatocellular carcinoma",
+   "kidney cancer",
+   "leiomyosarcoma",
+   "lung cancer",
+   "lung carcinoma",
+   "lung disease",
+   "lung neoplasm",
+   "lymphoma",
+   "malignant glioma",
+   "medullary thyroid gland carcinoma"
+  ],
+  "max_phase": "3.0",
+  "mechanism": "Platelet-derived growth factor receptor beta inhibitor; Stem cell growth factor receptor inhibitor; Vascular endothelial growth factor receptor 2 inhibitor; Vascular endothelial growth factor receptor 3 inhibitor",
+  "molecule_type": "Small molecule",
+  "pref_name": "CATEQUENTINIB",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 25017411,
+   "HBondAcceptorCount": 6,
+   "HBondDonorCount": 2,
+   "InChIKey": "KSMZEXLVHXZPEF-UHFFFAOYSA-N",
+   "MolecularFormula": "C23H22FN3O3",
+   "MolecularWeight": "407.4",
+   "RotatableBondCount": 6,
+   "TPSA": 82.4,
+   "XLogP": 3.7
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/25017411",
+  "query": "anlotinib",
+  "smiles": "COc1cc2c(Oc3ccc4[nH]c(C)cc4c3F)ccnc2cc1OCC1(N)CC1",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "AL 3818",
+   "AL-3818",
+   "AL3818",
+   "Al-3818",
+   "Anlotinib",
+   "Catequentinib"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4303201/"
+ },
+ "anti-cd19 car-t cells nct04545762": {
+  "fetched_at": "2026-11-29T00:21:59",
+  "query": "anti-cd19 car-t cells nct04545762",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "apatinib": {
+  "action_type": "",
+  "chembl_id": "CHEMBL3186534",
+  "chembl_props": {
+   "alogp": "4.68",
+   "aromatic_rings": 3,
+   "full_molformula": "C24H23N5O",
+   "full_mwt": "397.48",
+   "hba": 5,
+   "hbd": 2,
+   "num_ro5_violations": 0,
+   "psa": "90.70",
+   "rtb": 6
+  },
+  "fetched_at": "2026-11-29T00:22:54",
+  "first_approval": null,
+  "inchikey": "WPEWQEMJFLWMLV-UHFFFAOYSA-N",
+  "indications": [
+   "Ascites",
+   "Malignant Pancreatic Neoplasm",
+   "Olfactory Neuroblastoma",
+   "Paraganglioma",
+   "adenoid cystic carcinoma",
+   "biliary tract neoplasm",
+   "breast neoplasm",
+   "carcinoma",
+   "cervical carcinoma",
+   "cholangiocarcinoma",
+   "colorectal adenocarcinoma",
+   "colorectal neoplasm",
+   "esophageal carcinoma",
+   "esophageal squamous cell carcinoma",
+   "gallbladder carcinoma",
+   "gastric adenocarcinoma",
+   "gastric cancer",
+   "gastric carcinoma",
+   "gastrointestinal stromal tumor",
+   "head and neck malignant neoplasia",
+   "head and neck squamous cell carcinoma",
+   "hepatocellular carcinoma",
+   "intrahepatic cholangiocarcinoma",
+   "lung adenocarcinoma",
+   "lung carcinoma",
+   "lymphoma",
+   "medulloblastoma",
+   "melanoma",
+   "metastasis",
+   "mouth neoplasm"
+  ],
+  "max_phase": "3.0",
+  "mechanism": "",
+  "molecule_type": "Small molecule",
+  "pref_name": "RIVOCERANIB",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 45139106,
+   "HBondAcceptorCount": 8,
+   "HBondDonorCount": 3,
+   "InChIKey": "FYJROXRIVQPKRY-UHFFFAOYSA-N",
+   "MolecularFormula": "C25H27N5O4S",
+   "MolecularWeight": "493.6",
+   "RotatableBondCount": 6,
+   "TPSA": 153
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/45139106",
+  "query": "apatinib",
+  "smiles": "N#CC1(c2ccc(NC(=O)c3cccnc3NCc3ccncc3)cc2)CCCC1",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Apatinib",
+   "Apatinib free base",
+   "Rivoceranib",
+   "YN968D1",
+   "YN968D1 FREE BASE"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3186534/"
+ },
+ "autologous bicar t cells targeting cll-1 cd70 nct07952126": {
+  "fetched_at": "2026-11-29T00:22:06",
+  "query": "autologous bicar t cells targeting cll-1 cd70 nct07952126",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "autologous car-t cell targeting epcam nct07644403": {
+  "fetched_at": "2026-11-29T00:21:28",
+  "query": "autologous car-t cell targeting epcam nct07644403",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "benmelstobart": {
+  "action_type": "",
+  "chembl_id": "CHEMBL5315042",
+  "chembl_props": {
+   "alogp": null,
+   "aromatic_rings": null,
+   "full_molformula": null,
+   "full_mwt": null,
+   "hba": null,
+   "hbd": null,
+   "num_ro5_violations": null,
+   "psa": null,
+   "rtb": null
+  },
+  "fetched_at": "2026-11-29T00:23:03",
+  "first_approval": null,
+  "inchikey": null,
+  "indications": [
+   "biliary tract cancer",
+   "breast cancer",
+   "cancer",
+   "cervical cancer",
+   "cholangiocarcinoma",
+   "endometrial cancer",
+   "esophageal carcinoma",
+   "esophageal squamous cell carcinoma",
+   "head and neck squamous cell carcinoma",
+   "hepatocellular carcinoma",
+   "kidney cancer",
+   "lung cancer",
+   "nasopharyngeal carcinoma",
+   "neoplasm",
+   "neoplasm of mature B-cells",
+   "non-small cell lung carcinoma",
+   "ovarian cancer",
+   "small cell lung carcinoma"
+  ],
+  "max_phase": "3.0",
+  "mechanism": "",
+  "molecule_type": "Antibody",
+  "pref_name": "BENMELSTOBART",
+  "query": "benmelstobart",
+  "smiles": null,
+  "sources": [
+   "ChEMBL"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "APL-502",
+   "APL502",
+   "Benmelstobart",
+   "CBT-502",
+   "CBT502",
+   "TQB-2450",
+   "Tqb2450"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5315042/"
+ },
+ "cd123 targeted car-nk cells nct06006403": {
+  "fetched_at": "2026-11-29T00:22:35",
+  "query": "cd123 targeted car-nk cells nct06006403",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cd19 car-t cell therapy nct07613788": {
+  "fetched_at": "2026-11-29T00:21:33",
+  "query": "cd19 car-t cell therapy nct07613788",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cd19 cd20 dual-target in vivo car-t lentiviral nct07763938": {
+  "fetched_at": "2026-11-29T00:22:23",
+  "query": "cd19 cd20 dual-target in vivo car-t lentiviral nct07763938",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cd22cart nct06340737": {
+  "fetched_at": "2026-11-29T00:21:52",
+  "query": "cd22cart nct06340737",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cemacabtagene ansegedleucel nct06500273": {
+  "fetched_at": "2026-11-29T00:22:40",
+  "query": "cemacabtagene ansegedleucel nct06500273",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "dalpiciclib": {
+  "action_type": "",
+  "chembl_id": "CHEMBL4802161",
+  "chembl_props": {
+   "alogp": "4.02",
+   "aromatic_rings": 3,
+   "full_molformula": "C25H30N6O2",
+   "full_mwt": "446.56",
+   "hba": 8,
+   "hbd": 2,
+   "num_ro5_violations": 0,
+   "psa": "101.80",
+   "rtb": 5
+  },
+  "fetched_at": "2026-11-29T00:23:08",
+  "first_approval": null,
+  "inchikey": "SGJLSPUSUBJWHO-UHFFFAOYSA-N",
+  "indications": [
+   "breast cancer",
+   "breast neoplasm",
+   "esophageal squamous cell carcinoma",
+   "gastric cancer",
+   "head and neck squamous cell carcinoma",
+   "liver disease",
+   "melanoma",
+   "nasopharyngeal carcinoma",
+   "neoplasm",
+   "ovarian carcinoma",
+   "pancreatic carcinoma",
+   "sarcoma"
+  ],
+  "max_phase": "3.0",
+  "mechanism": "",
+  "molecule_type": "Small molecule",
+  "pref_name": "DALPICICLIB",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 86279927,
+   "HBondAcceptorCount": 7,
+   "HBondDonorCount": 2,
+   "InChIKey": "SGJLSPUSUBJWHO-UHFFFAOYSA-N",
+   "MolecularFormula": "C25H30N6O2",
+   "MolecularWeight": "446.5",
+   "RotatableBondCount": 5,
+   "TPSA": 100,
+   "XLogP": 2.5
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/86279927",
+  "query": "dalpiciclib",
+  "smiles": "CC(=O)c1c(C)c2cnc(Nc3ccc(C4CCNCC4)cn3)nc2n(C2CCCC2)c1=O",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Dalpiciclib",
+   "Shr-6390"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4802161/"
+ },
+ "epirubicin": {
+  "action_type": "",
+  "chembl_id": "CHEMBL417",
+  "chembl_props": {
+   "alogp": "0.00",
+   "aromatic_rings": 2,
+   "full_molformula": "C27H29NO11",
+   "full_mwt": "543.53",
+   "hba": 12,
+   "hbd": 6,
+   "num_ro5_violations": 3,
+   "psa": "206.07",
+   "rtb": 5
+  },
+  "fetched_at": "2026-11-29T00:23:14",
+  "first_approval": 1999,
+  "inchikey": "AOJJSUZBOXZQNB-VTZDEGQISA-N",
+  "indications": [
+   "Sepsis",
+   "Thymoma",
+   "breast cancer",
+   "breast neoplasm",
+   "classic Hodgkin lymphoma",
+   "diffuse large B-cell lymphoma",
+   "esophageal cancer",
+   "gastric cancer",
+   "gastroesophageal junction adenocarcinoma",
+   "germ cell tumor",
+   "hepatocellular carcinoma",
+   "inflammatory breast carcinoma",
+   "nasopharyngeal carcinoma",
+   "neoplasm",
+   "neoplasm of mature B-cells",
+   "non-Hodgkins lymphoma",
+   "non-small cell lung carcinoma",
+   "ovarian cancer",
+   "pancreatic carcinoma",
+   "prostate cancer",
+   "small cell lung carcinoma",
+   "soft tissue sarcoma",
+   "stomach neoplasm",
+   "testicular neoplasm",
+   "thrombotic disease",
+   "triple-negative breast cancer",
+   "unspecified peripheral T-cell lymphoma",
+   "urinary bladder cancer"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "",
+  "molecule_type": "Small molecule",
+  "pref_name": "EPIRUBICIN",
+  "pubchem_props": {
+   "AtomStereoCount": 6,
+   "CID": 41867,
+   "HBondAcceptorCount": 12,
+   "HBondDonorCount": 6,
+   "InChIKey": "AOJJSUZBOXZQNB-VTZDEGQISA-N",
+   "MolecularFormula": "C27H29NO11",
+   "MolecularWeight": "543.5",
+   "RotatableBondCount": 5,
+   "TPSA": 206,
+   "XLogP": 1.3
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/41867",
+  "query": "epirubicin",
+  "smiles": "COc1cccc2c1C(=O)c1c(O)c3c(c(O)c1C2=O)C[C@@](O)(C(=O)CO)C[C@@H]3O[C@H]1C[C@H](N)[C@@H](O)[C@H](C)O1",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "4'-epi-adriamycin",
+   "Epiadriamycin",
+   "Epidoxorubicin",
+   "Epirubicin",
+   "Epirubicina",
+   "Epirubicine",
+   "Farmorubicin",
+   "NSC-256942"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL417/"
+ },
+ "famitinib": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL1278146",
+  "chembl_props": {
+   "alogp": "3.30",
+   "aromatic_rings": 2,
+   "full_molformula": "C23H27FN4O2",
+   "full_mwt": "410.49",
+   "hba": 3,
+   "hbd": 2,
+   "num_ro5_violations": 0,
+   "psa": "68.44",
+   "rtb": 6
+  },
+  "fetched_at": "2026-11-29T00:23:22",
+  "first_approval": null,
+  "inchikey": "GKEYKDOLBLYGRB-LGMDPLHJSA-N",
+  "indications": [
+   "breast cancer",
+   "breast neoplasm",
+   "cancer",
+   "cervical cancer",
+   "colorectal adenocarcinoma",
+   "digestive system neuroendocrine neoplasm",
+   "esophageal squamous cell carcinoma",
+   "gastrointestinal stromal tumor",
+   "intrahepatic cholangiocarcinoma",
+   "lung carcinoma",
+   "melanoma",
+   "nasopharyngeal carcinoma",
+   "nasopharyngeal neoplasm",
+   "neoplasm",
+   "non-small cell lung carcinoma",
+   "pancreatic carcinoma",
+   "renal cell carcinoma",
+   "small cell lung carcinoma",
+   "triple-negative breast cancer"
+  ],
+  "max_phase": "3.0",
+  "mechanism": "Platelet-derived growth factor receptor inhibitor; Stem cell growth factor receptor inhibitor; Tyrosine-protein kinase receptor FLT3 inhibitor; Vascular endothelial growth factor receptor 1 inhibitor; Vascular endothelial growth factor receptor 2 inhibitor; Vascular endothelial growth factor receptor 3 inhibitor",
+  "molecule_type": "Small molecule",
+  "pref_name": "FAMITINIB",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 16662431,
+   "HBondAcceptorCount": 4,
+   "HBondDonorCount": 2,
+   "InChIKey": "GKEYKDOLBLYGRB-LGMDPLHJSA-N",
+   "MolecularFormula": "C23H27FN4O2",
+   "MolecularWeight": "410.5",
+   "RotatableBondCount": 6,
+   "TPSA": 68.4,
+   "XLogP": 2.5
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/16662431",
+  "query": "famitinib",
+  "smiles": "CCN(CC)CCN1CCc2[nH]c(/C=C3\\C(=O)Nc4ccc(F)cc43)c(C)c2C1=O",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Famitinib",
+   "SHR1020",
+   "Shr-1020"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1278146/"
+ },
+ "fluzoparib": {
+  "action_type": "",
+  "chembl_id": "CHEMBL3930624",
+  "chembl_props": {
+   "alogp": "2.92",
+   "aromatic_rings": 4,
+   "full_molformula": "C22H16F4N6O2",
+   "full_mwt": "472.40",
+   "hba": 6,
+   "hbd": 1,
+   "num_ro5_violations": 0,
+   "psa": "96.77",
+   "rtb": 3
+  },
+  "fetched_at": "2026-11-29T00:23:28",
+  "first_approval": null,
+  "inchikey": "XJGXCBHXFWBOTN-UHFFFAOYSA-N",
+  "indications": [
+   "Malignant Pancreatic Neoplasm",
+   "breast cancer",
+   "cancer",
+   "endometrial carcinoma",
+   "esophageal squamous cell carcinoma",
+   "gastric cancer",
+   "kidney disease",
+   "liver disease",
+   "melanoma",
+   "nasopharyngeal carcinoma",
+   "neoplasm",
+   "non-small cell lung carcinoma",
+   "ovarian cancer",
+   "ovarian neoplasm",
+   "pancreatic carcinoma",
+   "prostate cancer",
+   "renal cell carcinoma",
+   "sarcoma",
+   "small cell lung carcinoma",
+   "soft tissue sarcoma",
+   "triple-negative breast cancer"
+  ],
+  "max_phase": "3.0",
+  "mechanism": "",
+  "molecule_type": "Small molecule",
+  "pref_name": "FLUZOPARIB",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 56649297,
+   "HBondAcceptorCount": 9,
+   "HBondDonorCount": 1,
+   "InChIKey": "XJGXCBHXFWBOTN-UHFFFAOYSA-N",
+   "MolecularFormula": "C22H16F4N6O2",
+   "MolecularWeight": "472.4",
+   "RotatableBondCount": 3,
+   "TPSA": 92.5,
+   "XLogP": 2.4
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/56649297",
+  "query": "fluzoparib",
+  "smiles": "O=C(c1cc(Cc2n[nH]c(=O)c3ccccc23)ccc1F)N1CCn2nc(C(F)(F)F)nc2C1",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Fluzoparib",
+   "Fuzuloparib",
+   "Fuzuopali",
+   "HS-10160",
+   "HS10160",
+   "SHR-3162",
+   "SHR3162",
+   "Shr3162"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3930624/"
+ },
+ "hb1801": {
+  "fetched_at": "2026-11-29T00:23:34",
+  "inchikey": "ULSDMUVEXKOYBU-ZDUSSCGKSA-N",
+  "pubchem_props": {
+   "AtomStereoCount": 1,
+   "CID": 60857,
+   "HBondAcceptorCount": 3,
+   "HBondDonorCount": 2,
+   "InChIKey": "ULSDMUVEXKOYBU-ZDUSSCGKSA-N",
+   "MolecularFormula": "C16H21N3O2",
+   "MolecularWeight": "287.36",
+   "RotatableBondCount": 5,
+   "TPSA": 57.4,
+   "XLogP": 2.2
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/60857",
+  "query": "hb1801",
+  "smiles": "CN(C)CCC1=CNC2=C1C=C(C=C2)C[C@H]3COC(=O)N3",
+  "sources": [
+   "PubChem"
+  ],
+  "status": "ok"
+ },
+ "hmpl306": {
+  "action_type": "",
+  "chembl_id": "CHEMBL6068069",
+  "chembl_props": {
+   "alogp": "4.07",
+   "aromatic_rings": 1,
+   "full_molformula": "C15H16F9N5O",
+   "full_mwt": "453.31",
+   "hba": 6,
+   "hbd": 3,
+   "num_ro5_violations": 0,
+   "psa": "82.96",
+   "rtb": 5
+  },
+  "fetched_at": "2026-11-29T00:21:54",
+  "first_approval": null,
+  "inchikey": "CECMHVJGNAFHKN-KCRUCZTKSA-N",
+  "indications": [
+   "acute myeloid leukemia",
+   "neoplasm"
+  ],
+  "max_phase": "2.0",
+  "mechanism": "",
+  "molecule_type": "Small molecule",
+  "pref_name": "RANOSIDENIB",
+  "pubchem_props": {
+   "AtomStereoCount": 3,
+   "CID": 162445339,
+   "HBondAcceptorCount": 15,
+   "HBondDonorCount": 3,
+   "InChIKey": "CECMHVJGNAFHKN-KCRUCZTKSA-N",
+   "MolecularFormula": "C15H16F9N5O",
+   "MolecularWeight": "453.31",
+   "RotatableBondCount": 5,
+   "TPSA": 83,
+   "XLogP": 4.1
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/162445339",
+  "query": "hmpl306",
+  "smiles": "C[C@@H](Nc1nc(N[C@H](C)C(F)(F)F)nc(C2=C(F)[C@H](O)C(F)(F)CC2)n1)C(F)(F)F",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Hmpl-306",
+   "Ranosidenib"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL6068069/"
+ },
+ "hrs4508": {
+  "fetched_at": "2026-11-29T00:24:30",
+  "query": "hrs4508",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "hrs6209": {
+  "fetched_at": "2026-11-29T00:24:32",
+  "query": "hrs6209",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "ibi354": {
+  "fetched_at": "2026-11-29T00:24:35",
+  "query": "ibi354",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "js207": {
+  "fetched_at": "2026-11-29T00:24:38",
+  "query": "js207",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "jskn003": {
+  "fetched_at": "2026-11-29T00:24:40",
+  "query": "jskn003",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "lem": {
+  "fetched_at": "2026-11-29T00:24:43",
+  "query": "lem",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "nab paclitaxel": {
+  "fetched_at": "2026-11-29T00:24:46",
+  "query": "nab paclitaxel",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "p-bcma-allo1 car-t cells nct04960579": {
+  "fetched_at": "2026-11-29T00:21:36",
+  "query": "p-bcma-allo1 car-t cells nct04960579",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "pyrotinib": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL3647420",
+  "chembl_props": {
+   "alogp": "6.47",
+   "aromatic_rings": 4,
+   "full_molformula": "C32H31ClN6O3",
+   "full_mwt": "583.09",
+   "hba": 8,
+   "hbd": 2,
+   "num_ro5_violations": 2,
+   "psa": "112.40",
+   "rtb": 10
+  },
+  "fetched_at": "2026-11-29T00:24:50",
+  "first_approval": null,
+  "inchikey": "SADXACCFNXBCFY-IYNHSRRRSA-N",
+  "indications": [
+   "breast cancer",
+   "breast neoplasm",
+   "colorectal cancer",
+   "digestive system neoplasm",
+   "gastric cancer",
+   "neoplasm",
+   "non-small cell lung carcinoma",
+   "triple-negative breast cancer"
+  ],
+  "max_phase": "3.0",
+  "mechanism": "Epidermal growth factor receptor erbB1 inhibitor; Receptor protein-tyrosine kinase erbB-2 inhibitor",
+  "molecule_type": "Small molecule",
+  "pref_name": "PYROTINIB",
+  "pubchem_props": {
+   "AtomStereoCount": 1,
+   "CID": 51039030,
+   "HBondAcceptorCount": 8,
+   "HBondDonorCount": 2,
+   "InChIKey": "SADXACCFNXBCFY-IYNHSRRRSA-N",
+   "MolecularFormula": "C32H31ClN6O3",
+   "MolecularWeight": "583.1",
+   "RotatableBondCount": 10,
+   "TPSA": 112,
+   "XLogP": 5.4
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/51039030",
+  "query": "pyrotinib",
+  "smiles": "CCOc1cc2ncc(C#N)c(Nc3ccc(OCc4ccccn4)c(Cl)c3)c2cc1NC(=O)/C=C/[C@H]1CCCN1C",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Pyrotinib",
+   "SHR-1258"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3647420/"
+ },
+ "s-1": {
+  "fetched_at": "2026-11-29T00:22:30",
+  "query": "s-1",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "shr1316": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL4297828",
+  "chembl_props": {
+   "alogp": null,
+   "aromatic_rings": null,
+   "full_molformula": null,
+   "full_mwt": null,
+   "hba": null,
+   "hbd": null,
+   "num_ro5_violations": null,
+   "psa": null,
+   "rtb": null
+  },
+  "fetched_at": "2026-11-29T00:24:56",
+  "first_approval": null,
+  "inchikey": null,
+  "indications": [
+   "biliary tract cancer",
+   "breast cancer",
+   "cancer",
+   "cervical cancer",
+   "colorectal cancer",
+   "esophageal cancer",
+   "esophageal squamous cell carcinoma",
+   "gastric cancer",
+   "gastroesophageal junction adenocarcinoma",
+   "head and neck squamous cell carcinoma",
+   "hepatocellular carcinoma",
+   "intrahepatic cholangiocarcinoma",
+   "nasopharyngeal carcinoma",
+   "neoplasm",
+   "non-small cell lung carcinoma",
+   "oral squamous cell carcinoma",
+   "ovarian neoplasm",
+   "pancreatic carcinoma",
+   "prostate cancer",
+   "rectum cancer",
+   "small cell lung carcinoma",
+   "squamous cell carcinoma"
+  ],
+  "max_phase": "3.0",
+  "mechanism": "Programmed cell death 1 ligand 1 inhibitor",
+  "molecule_type": "Antibody",
+  "pref_name": "ADEBRELIMAB",
+  "query": "shr1316",
+  "smiles": null,
+  "sources": [
+   "ChEMBL"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Adebrelimab",
+   "HTI-1088",
+   "SHR-1316",
+   "Shr-1316"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297828/"
+ }
+}

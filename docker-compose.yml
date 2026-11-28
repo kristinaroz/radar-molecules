@@ -1,0 +1,19 @@
+# Запуск на сервере: docker compose up -d
+# web     — сайт радара на порту 8501
+# monitor — каждый час собирает срез и присылает изменения в Telegram
+services:
+  web:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  monitor:
+    build: .
+    command: python monitor.py --every 3600 --days 30 --keep 48
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
