@@ -211,6 +211,85 @@
   "sources": [],
   "status": "не найдено"
  },
+ "bendamustine": {
+  "action_type": "",
+  "chembl_id": "CHEMBL487253",
+  "chembl_props": {
+   "alogp": "3.26",
+   "aromatic_rings": 2,
+   "full_molformula": "C16H21Cl2N3O2",
+   "full_mwt": "358.27",
+   "hba": 4,
+   "hbd": 1,
+   "num_ro5_violations": 0,
+   "psa": "58.36",
+   "rtb": 9
+  },
+  "fetched_at": "2026-11-30T17:41:08",
+  "first_approval": 2008,
+  "inchikey": "YTKUWDBFDASYHO-UHFFFAOYSA-N",
+  "indications": [
+   "AL amyloidosis",
+   "B-cell acute lymphoblastic leukemia",
+   "B-cell non-Hodgkins lymphoma",
+   "Hodgkins lymphoma",
+   "MALT lymphoma",
+   "Mantle cell lymphoma",
+   "Waldenstrom macroglobulinemia",
+   "acute lymphoblastic leukemia",
+   "acute myeloid leukemia",
+   "angioimmunoblastic T-cell lymphoma",
+   "breast cancer",
+   "cancer",
+   "chronic lymphocytic leukemia",
+   "chronic myelogenous leukemia",
+   "classic Hodgkin lymphoma",
+   "cold agglutinin disease",
+   "diffuse large B-cell lymphoma",
+   "follicular lymphoma",
+   "hairy cell leukemia",
+   "hematopoietic and lymphoid system neoplasm",
+   "leukemia",
+   "lymphoid neoplasm",
+   "lymphoma",
+   "marginal zone B-cell lymphoma",
+   "multiple myeloma",
+   "myelodysplastic syndrome",
+   "neoplasm",
+   "neoplasm of mature B-cells",
+   "non-Hodgkins lymphoma",
+   "ovarian cancer"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "",
+  "molecule_type": "Small molecule",
+  "pref_name": "BENDAMUSTINE",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 65628,
+   "HBondAcceptorCount": 4,
+   "HBondDonorCount": 1,
+   "InChIKey": "YTKUWDBFDASYHO-UHFFFAOYSA-N",
+   "MolecularFormula": "C16H21Cl2N3O2",
+   "MolecularWeight": "358.3",
+   "RotatableBondCount": 9,
+   "TPSA": 58.4,
+   "XLogP": 2.9
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/65628",
+  "query": "bendamustine",
+  "smiles": "Cn1c(CCCC(=O)O)nc2cc(N(CCCl)CCCl)ccc21",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Bendamustina",
+   "Bendamustine"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL487253/"
+ },
  "benmelstobart": {
   "action_type": "",
   "chembl_id": "CHEMBL5315042",
@@ -751,6 +830,13 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3930624/"
  },
+ "g-scf": {
+  "chembl_error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=20)",
+  "fetched_at": "2026-11-30T17:41:16",
+  "query": "g-scf",
+  "sources": [],
+  "status": "недоступен"
+ },
  "hb1801": {
   "fetched_at": "2026-11-29T00:23:34",
   "inchikey": "ULSDMUVEXKOYBU-ZDUSSCGKSA-N",
@@ -888,6 +974,12 @@
  "lisocabtagene maraleucel nct07188558": {
   "fetched_at": "2026-11-28T22:05:45",
   "query": "lisocabtagene maraleucel nct07188558",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "moderated hypofractionated online adaptive nct06641635": {
+  "fetched_at": "2026-11-30T17:41:37",
+  "query": "moderated hypofractionated online adaptive nct06641635",
   "sources": [],
   "status": "не найдено"
  },

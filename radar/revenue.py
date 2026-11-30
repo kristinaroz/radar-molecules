@@ -83,8 +83,19 @@ TAKE, WATCH = 1.5, 1.0            # пороги decision(): «Брать в р�
 
 
 def cumulative(a: Assumptions, window_end: int) -> float:
-    """Выручка базового сценария за окно продаж — то, что сравнивает decision()."""
-    return year_total(a)["revenue_rub"] * max(window_end - a.launch_year, 0)
+    """Выручка за окно продаж: сумма по годам от запуска до window_end (не включая его),
+    с медленным первым годом — пациенты на терапии накапливаются помесячно."""
+    return sum(year_total(replace(a, year=y))["revenue_rub"]
+               for y in range(a.launch_year, max(window_end, a.launch_year)))
+
+
+def verdict(r: float) -> tuple[str, str]:
+    """Вывод по отношению выручки за окно продаж к затратам на вывод."""
+    if r >= TAKE:
+        return "Брать в работу", f"выручка за окно продаж в {r:.1f} раза выше затрат"
+    if r >= WATCH:
+        return "Наблюдать", f"окупается с малым запасом ({r:.1f}×)"
+    return "Снизить приоритет", f"не окупает затраты ({r:.1f}×)"
 
 
 def ratio(a: Assumptions, cost: float, window_end: int) -> float:

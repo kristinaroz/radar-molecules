@@ -1,4 +1,4 @@
-"""Радар перспективных лекарственных молекул — версия 0.6. Запуск: streamlit run app.py"""
+"""Радар перспективных лекарственных молекул — версия 0.6.1. Запуск: streamlit run app.py"""
 import hashlib
 from dataclasses import asdict
 from datetime import date, timedelta
@@ -733,8 +733,7 @@ with tabs[5]:
         col.markdown(kpi(f"{name} сценарий, {a.year}",
                          f"{r['revenue_rub'] / 1e6:,.1f} млн ₽".replace(",", " ")),
                      unsafe_allow_html=True)
-    verdict, reason = revenue.decision(sc["Базовый"]["revenue_rub"], window_end - a.launch_year,
-                                       cost)
+    verdict, reason = revenue.verdict(revenue.ratio(a, cost, window_end))
     prev = st.session_state.get("prev_verdict")
     st.markdown(f'<div class="card"><div class="name">Вывод: {esc(verdict)}</div>'
                 f'<div class="why">{esc(reason)}</div></div>', unsafe_allow_html=True)

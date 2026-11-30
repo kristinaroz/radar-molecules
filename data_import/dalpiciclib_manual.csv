@@ -1,0 +1,13 @@
+field,value,source,kind
+rf_alternatives,3,"палбоциклиб, рибоциклиб, абемациклиб и их дженерики в ГРЛС (Видаль)",наблюдение
+approved_in,Китай,MIMS,наблюдение
+developer_company,Jiangsu Hengrui,AdisInsight,наблюдение
+developer_city,Lianyungang,Pharmaceutical Technology,наблюдение
+developer_country,Китай,,наблюдение
+mechanism,ингибитор CDK4/6,,наблюдение
+cohort,HR+/HER2− распространённый рак молочной железы,"DAWNA-1, DAWNA-2",наблюдение
+api_manufacturers_rf,0,препарат не зарегистрирован в РФ,наблюдение
+dossier_action,Лицензию не приоритизировать; проверить спрос российских дженериков CDK4/6 на субстанцию,команда,оценка
+dossier_basis,"DAWNA-2: PFS 30,6 против 18,2 мес. (ОР 0,51); в РФ 3 молекулы и не меньше 6 дженериков",Lancet Oncol 2023; Видаль,наблюдение
+dossier_risk,Пятый в классе без прямого сравнения; ценовая война с дженериками,команда,оценка
+dossier_review,Данные о превосходстве; новое показание; низкая цена субстанции от Hengrui,команда,оценка

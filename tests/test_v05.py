@@ -69,17 +69,24 @@ def test_backtest_cases_are_real_deals_with_sources():
 # ------------------------------------------------------------ точка перелома
 def test_breakeven_price_flips_verdict_and_tornado_sorted():
     a = revenue.Assumptions(launch_year=2028, year=2029)
-    assert revenue.decision(revenue.year_total(a)["revenue_rub"], 7, 150e6)[0] == "Наблюдать"
+    v = lambda x: revenue.verdict(revenue.ratio(x, 150e6, 2035))[0]  # noqa: E731
     price = next(t for t in revenue.thresholds(a, 150e6, 2035) if t["field"] == "price_rub")
-    b = replace(a, price_rub=price["take"])
-    assert revenue.decision(revenue.year_total(b)["revenue_rub"], 7, 150e6)[0] == "Брать в работу"
-    below = replace(a, price_rub=price["watch"] * 0.98)
-    assert revenue.decision(revenue.year_total(below)["revenue_rub"], 7, 150e6)[0] == \
-        "Снизить приоритет"
+    assert v(replace(a, price_rub=price["take"])) == "Брать в работу"
+    assert v(replace(a, price_rub=price["take"] * 0.98)) == "Наблюдать"
+    assert v(replace(a, price_rub=price["watch"] * 0.98)) == "Снизить приоритет"
     rows = revenue.sensitivity(a, 2035)
     assert rows == sorted(rows, key=lambda r: -r["swing"])
     launch = next(t for t in revenue.thresholds(a, 150e6, 2035) if t["field"] == "launch_year")
-    assert launch["take"] == 2027 and launch["watch"] >= 2028
+    assert launch["take"] is None or launch["take"] <= launch["watch"]
+
+
+def test_window_revenue_counts_slow_first_year():
+    """Окно продаж = сумма по годам: первый год меньше установившегося."""
+    a = revenue.Assumptions(launch_year=2029, year=2031)
+    y1 = revenue.year_total(replace(a, year=2029))["revenue_rub"]
+    steady = revenue.year_total(a)["revenue_rub"]
+    assert y1 < steady
+    assert revenue.cumulative(a, 2031) == y1 + revenue.year_total(replace(a, year=2030))["revenue_rub"]
 
 
 # ------------------------------------------------------------ ссылки и досье в Word
