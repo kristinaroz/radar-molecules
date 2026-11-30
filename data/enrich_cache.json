@@ -106,6 +106,13 @@
   "sources": [],
   "status": "не найдено"
  },
+ "anti-tumor": {
+  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=anti-tumor&limit=10",
+  "fetched_at": "2026-11-30T14:07:57",
+  "query": "anti-tumor",
+  "sources": [],
+  "status": "недоступен"
+ },
  "apatinib": {
   "action_type": "",
   "chembl_id": "CHEMBL3186534",
@@ -819,6 +826,30 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL6068069/"
  },
+ "hrs": {
+  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=hrs&limit=10",
+  "fetched_at": "2026-11-30T14:07:34",
+  "inchikey": "XAKPASIXPSBWRB-UHFFFAOYSA-N",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 2943082,
+   "HBondAcceptorCount": 6,
+   "HBondDonorCount": 1,
+   "InChIKey": "XAKPASIXPSBWRB-UHFFFAOYSA-N",
+   "MolecularFormula": "C10H7BrN2O4S2",
+   "MolecularWeight": "363.2",
+   "RotatableBondCount": 3,
+   "TPSA": 129,
+   "XLogP": 3.3
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/2943082",
+  "query": "hrs",
+  "smiles": "C1=CC(=CC=C1NS(=O)(=O)C2=CC=C(S2)Br)[N+](=O)[O-]",
+  "sources": [
+   "PubChem"
+  ],
+  "status": "ok"
+ },
  "hrs4508": {
   "fetched_at": "2026-11-29T00:24:30",
   "query": "hrs4508",
@@ -872,6 +903,37 @@
   "query": "nab paclitaxel",
   "sources": [],
   "status": "не найдено"
+ },
+ "obinutuzumab": {
+  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=obinutuzumab&limit=10",
+  "fetched_at": "2026-11-30T14:07:52",
+  "query": "obinutuzumab",
+  "sources": [],
+  "status": "недоступен"
+ },
+ "olanzapine": {
+  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=olanzapine&limit=10",
+  "fetched_at": "2026-11-30T14:07:40",
+  "inchikey": "KVWDHTXUZHCGIO-UHFFFAOYSA-N",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 135398745,
+   "HBondAcceptorCount": 4,
+   "HBondDonorCount": 1,
+   "InChIKey": "KVWDHTXUZHCGIO-UHFFFAOYSA-N",
+   "MolecularFormula": "C17H20N4S",
+   "MolecularWeight": "312.4",
+   "RotatableBondCount": 1,
+   "TPSA": 59.1,
+   "XLogP": 2.9
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/135398745",
+  "query": "olanzapine",
+  "smiles": "CC1=CC2=C(S1)NC3=CC=CC=C3N=C2N4CCN(CC4)C",
+  "sources": [
+   "PubChem"
+  ],
+  "status": "ok"
  },
  "p-bcma-allo1 car-t cells nct04960579": {
   "fetched_at": "2026-11-29T00:21:36",
@@ -1006,5 +1068,36 @@
    "Shr-1316"
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297828/"
+ },
+ "sonrotoclax": {
+  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=sonrotoclax&limit=10",
+  "fetched_at": "2026-11-30T14:07:46",
+  "inchikey": "ZQTKOYMWCCSKON-HCWAPQBJSA-N",
+  "pubchem_props": {
+   "AtomStereoCount": 1,
+   "CID": 149553242,
+   "HBondAcceptorCount": 11,
+   "HBondDonorCount": 4,
+   "InChIKey": "ZQTKOYMWCCSKON-HCWAPQBJSA-N",
+   "MolecularFormula": "C49H59N7O7S",
+   "MolecularWeight": "890.1",
+   "RotatableBondCount": 12,
+   "TPSA": 194,
+   "XLogP": 9.1
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/149553242",
+  "query": "sonrotoclax",
+  "smiles": "CC(C)C1=CC=CC=C1[C@@H]2CCCN2C3CC4(C3)CCN(CC4)C5=CC(=C(C=C5)C(=O)NS(=O)(=O)C6=CC(=C(C=C6)NCC7CCC(CC7)(C)O)[N+](=O)[O-])OC8=CN=C9C(=C8)C=CN9",
+  "sources": [
+   "PubChem"
+  ],
+  "status": "ok"
+ },
+ "tslpr-cart nct07572136": {
+  "chembl_error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=20)",
+  "fetched_at": "2026-11-30T14:08:02",
+  "query": "tslpr-cart nct07572136",
+  "sources": [],
+  "status": "недоступен"
  }
 }
