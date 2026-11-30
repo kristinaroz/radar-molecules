@@ -24,11 +24,20 @@ RED, YELLOW = "#FF5A5A", "#F2C14E"
 
 def points(molecules: list[dict], top_n: int = 5, limit: int = 400) -> list[dict]:
     """Точки глобуса по городам разработчиков."""
+    from .places import CAPITALS, CITIES
     visible = [m for m in molecules if not m.get("hidden_reason")][:limit]
     top = {m["display"] for m in visible[:top_n]}
     by: dict[tuple, dict] = {}
     for m in visible:
-        d = m.get("developer") or {}
+        d = dict(m.get("developer") or {})
+        if (d.get("lat") is None or not d.get("city")) and m["display"] in top:
+            # кандидат из топ-5 должен быть на глобусе всегда: если город не известен,
+            # ставим точку в столице страны разработчика и честно пишем об этом
+            cap = CAPITALS.get(d.get("country") or m.get("developer_country") or "")
+            if cap:
+                ru, country, lat, lon = CITIES[cap]
+                d.update(city=ru, country=country, lat=lat, lon=lon, kind="оценка",
+                         basis=(d.get("basis") or "") + " · город не определён — точка в столице")
         if d.get("lat") is None or d.get("lon") is None or not d.get("city"):
             continue
         key = (d["city"], d["country"])
@@ -37,6 +46,7 @@ def points(molecules: list[dict], top_n: int = 5, limit: int = 400) -> list[dict
                                 "n": 0, "top": False, "companies": [], "mols": []})
         p["n"] += 1
         p["top"] |= m["display"] in top
+        p["n_top"] = p.get("n_top", 0) + (m["display"] in top)
         if d.get("company") and d["company"] not in p["companies"]:
             p["companies"].append(d["company"])
         p["mols"].append({
@@ -83,13 +93,16 @@ padding:16px 16px 12px;overflow:auto;display:none;color:#26313D;font-size:13.5px
 #panel .x{{position:absolute;right:12px;top:10px;cursor:pointer;color:#8A94A0;font-size:20px;
 line-height:1;border:none;background:none}}
 .mol{{border-top:1px solid #EEF1F4;padding:8px 0}}
-.mol .n{{font-weight:600;font-size:14px}} .mol .s{{float:right;font-weight:600;color:#2F4A66}}
+.mol .n{{font-weight:700;font-size:14.5px}} .mol .s{{float:right;font-weight:600;color:#2F4A66}}
 .mol .d{{color:#5A6573;font-size:12.5px;margin-top:2px}}
 .mol .b{{color:#8A94A0;font-size:11.5px;margin-top:2px}}
 .mol a{{color:#2F6AA0;font-size:12px;text-decoration:none}}
 .tag{{display:inline-block;background:#FDECEC;color:#B03A3A;border-radius:6px;padding:0 6px;
 font-size:11px;margin-left:6px;vertical-align:1px}}
 #note{{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#8FA3B7;font-size:12px}}
+.lbl{{color:#EAF1F8;font-size:12px;font-weight:600;white-space:nowrap;transform:translate(8px,-50%);
+text-shadow:0 1px 3px rgba(0,0,0,.9);cursor:pointer;transition:opacity .25s}}
+.lbl.top{{color:#FFD9D9;font-size:13px}}
 .tip{{background:rgba(250,251,252,.96);color:#26313D;border-radius:8px;padding:6px 9px;
 font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.3)}}
 </style></head><body><div id="wrap"><div id="g"></div><canvas id="c" style="display:none"></canvas>
@@ -105,7 +118,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({{'&':'&amp
 let onClose = () => {{}};
 function showPanel(p) {{
   let h = '<button class="x" title="Закрыть">×</button><h3>' + esc(p.city) + '</h3>' +
-    '<div class="sub">' + esc(p.country) + ' · молекул: ' + p.n +
+    '<div class="sub">' + esc(p.country) + ' · молекул: ' + p.n + (p.n_top ? ' · из топ-5: ' + p.n_top : '') +
     (p.companies.length ? ' · ' + esc(p.companies.join(', ')) : '') + '</div>';
   p.mols.forEach(m => {{
     h += '<div class="mol"><span class="s">' + m.score + '</span><div class="n">' + esc(m.name) +
@@ -148,10 +161,16 @@ function startGlobe() {{
     .ringsData(PTS.filter(p => p.top)).ringLat('lat').ringLng('lon')
     .ringColor(() => t => 'rgba(255,90,90,' + (1 - t) + ')')
     .ringMaxRadius(4).ringPropagationSpeed(2).ringRepeatPeriod(1300)
-    .labelsData(PTS.filter((p, i) => p.top || i < 12)).labelLat('lat').labelLng('lon')
-    .labelText(p => p.city).labelSize(0.9).labelDotRadius(0.25).labelAltitude(0.01)
-    .labelColor(() => 'rgba(235,242,250,0.9)').labelResolution(2)
-    .onLabelClick(p => {{ world.controls().autoRotate = false; showPanel(p); }});
+    // подписи — обычным HTML: 3D-шрифт globe.gl не знает кириллицу (вместо букв «????»)
+    .htmlElementsData(PTS.filter((p, i) => p.top || i < 14)).htmlLat('lat').htmlLng('lon')
+    .htmlAltitude(p => 0.03 + 0.22 * Math.sqrt(p.n / maxN))
+    .htmlElement(p => {{ const el = document.createElement('div'); el.className = 'lbl' + (p.top ? ' top' : '');
+      el.textContent = p.city + (p.n_top ? ' · топ-5: ' + p.n_top : ''); el.style.pointerEvents = 'auto';
+      el.onclick = () => {{ world.controls().autoRotate = false; showPanel(p); }};
+      return el; }});
+  if (typeof world.htmlElementVisibilityModifier === 'function')   // прятать подписи за горизонтом
+    world.htmlElementVisibilityModifier((el, v) => {{ el.style.opacity = v ? 1 : 0;
+      el.style.pointerEvents = v ? 'auto' : 'none'; }});
   const first = PTS[0] || {{lat: 30, lon: 115}};
   world.pointOfView({{lat: first.lat - 5, lng: first.lon, altitude: 2.3}}, 0);
   world.controls().autoRotate = true; world.controls().autoRotateSpeed = 0.35;
@@ -210,7 +229,7 @@ function startFallback(reason) {{
       ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = p.color; ctx.fill();
       ctx.lineWidth = 1.2; ctx.strokeStyle = '#fff'; ctx.stroke();
       ctx.font = '600 11.5px -apple-system,Segoe UI,Roboto,Arial'; ctx.fillStyle = '#EAF1F8';
-      ctx.fillText(p.city, x + r + 5, y + 4);
+      ctx.fillText(p.city + (p.n_top ? ' · топ-5: ' + p.n_top : ''), x + r + 5, y + 4);
     }});
     requestAnimationFrame(draw);
   }}

@@ -8,7 +8,8 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-from radar import backtest, dossier_doc, enrich, globe, manual, revenue, snapshots, telegram
+from radar import (backtest, dossier_doc, enrich, globe, manual, refdata, revenue, snapshots,
+                   telegram)
 from radar.grls import build_index, load_grls
 from radar.links import search_links
 from radar.manual import FIELDS
@@ -111,7 +112,9 @@ with st.sidebar:
                 f"Срез сохранён. Недоступны: {', '.join(bad)}" if bad else "Срез сохранён")
 
     with st.expander("Российские данные"):
-        grls_file = st.file_uploader("Выгрузка ГРЛС", type=["xlsx", "xls", "csv"])
+        grls_file = st.file_uploader("Выгрузка ГРЛС", type=["xlsx", "xls", "csv"],
+                                     help="Чтобы не загружать каждый раз и чтобы бот тоже её видел — "
+                                          "положите файл в репозиторий как data/grls.xlsx")
         ob_pat = st.file_uploader("Orange Book: patent.txt", type=["txt"])
         ob_prod = st.file_uploader("Orange Book: products.txt", type=["txt"])
 
@@ -138,17 +141,24 @@ with st.sidebar:
                      "(образец — .env.example). Инструкция — в README.")
 
 grls_index, grls_sig = None, ""
-if grls_file is not None:
+repo_grls = refdata.grls_file()            # data/grls.xlsx в репозитории — для всех сразу
+if grls_file is not None or repo_grls:
     try:
-        grls_bytes = grls_file.getvalue()
-        grls_index = grls_index_cached(grls_bytes, Path(grls_file.name).suffix.lower())
+        grls_bytes = grls_file.getvalue() if grls_file is not None else repo_grls.read_bytes()
+        suffix = Path(grls_file.name if grls_file is not None else repo_grls.name).suffix.lower()
+        grls_index = grls_index_cached(grls_bytes, suffix)
         grls_sig = md5(grls_bytes)
+        if grls_file is None:
+            st.sidebar.caption(f"ГРЛС: {repo_grls.name} из репозитория, от {refdata.file_date(repo_grls)}")
     except ValueError as e:
         st.sidebar.error(str(e))
 orange, orange_sig = None, ""
-if ob_pat and ob_prod:
-    orange = orange_cached(ob_pat.getvalue(), ob_prod.getvalue())
-    orange_sig = md5(ob_pat.getvalue() + ob_prod.getvalue())
+repo_ob = refdata.orange_files()
+if (ob_pat and ob_prod) or repo_ob:
+    pat_b = ob_pat.getvalue() if ob_pat and ob_prod else repo_ob[0].read_bytes()
+    prod_b = ob_prod.getvalue() if ob_pat and ob_prod else repo_ob[1].read_bytes()
+    orange = orange_cached(pat_b, prod_b)
+    orange_sig = md5(pat_b + prod_b)
 
 # ================================================================ выбор среза
 saved = snapshots.list_all()
@@ -741,6 +751,8 @@ on_globe, total_vis = globe.coverage(mols)
 st.markdown(f"<div class='soft'>Точки — города разработчиков: красные — кандидаты из топ-5, "
             f"жёлтые — другие молекулы; высота столбика — сколько молекул из города. "
             f"Нажмите на точку, чтобы увидеть молекулы, компанию и откуда известен город. "
+            f"Если несколько кандидатов из топ-5 разработаны в одном городе, красная точка одна, "
+            f"а в подписи указано, сколько их. "
             f"На глобусе {on_globe} из {total_vis} молекул; у остальных город не определён — "
             f"впишите developer_city в ручные данные.</div>", unsafe_allow_html=True)
 components.html(globe.html(pts), height=575)

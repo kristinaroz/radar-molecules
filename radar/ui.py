@@ -33,7 +33,7 @@ button[data-baseweb="tab"] p { font-size: 1rem; }
         padding: 18px 20px; margin-bottom: 12px; }
 .card .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .card .rank { color: #9AA4AF; font-size: 0.95rem; width: 22px; }
-.card .name { font-size: 1.2rem; font-weight: 600; color: #26313D; }
+.card .name { font-size: 1.25rem; font-weight: 700; color: #1F2A36; }
 .card .score { margin-left: auto; font-size: 1.6rem; font-weight: 600; color: #3B6A96; }
 .card .why { font-size: 0.92rem; color: #5A6573; margin-top: 8px; }
 .bar { height: 6px; background: #EDF1F5; border-radius: 4px; margin-top: 12px; }

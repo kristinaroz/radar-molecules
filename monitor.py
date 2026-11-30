@@ -20,7 +20,9 @@ import time
 from datetime import date, datetime, timedelta
 
 from radar import digest, enrich, manual, snapshots, telegram
+from radar import refdata
 from radar.grls import build_index, load_grls
+from radar.patents import load_orange_book
 from radar.pipeline import run
 
 
@@ -58,17 +60,20 @@ def once(args) -> int:
             log(f"Срез не сохраняю: прошлый сделан {age_h:.1f} ч назад "
                 f"(сохраняю раз в {args.save_every} ч, состояние для сравнения обновится)")
 
-    grls_index = build_index(load_grls(args.grls)) if args.grls else None
+    grls_path = args.grls or refdata.grls_file()          # data/grls.xlsx подхватывается сам
+    grls_index = build_index(load_grls(grls_path)) if grls_path else None
+    ob = refdata.orange_files()
+    orange = load_orange_book(*ob) if ob else None
     manual_df = manual.load()
     cache = enrich.load_cache()
-    result = run(snap, grls_index=grls_index, manual_df=manual_df, cache=cache)
+    result = run(snap, grls_index=grls_index, manual_df=manual_df, cache=cache, orange=orange)
     if args.enrich:
         names = [n for m in result["molecules"][:args.enrich * 2] if not m["auto"]
                  for n in [m["display"]]][:args.enrich]
         cache, asked = enrich.enrich(names, cache, max_new=args.enrich)
         log(f"Автозаполнение ChEMBL/PubChem: запросов {asked}")
         if asked:
-            result = run(snap, grls_index=grls_index, manual_df=manual_df, cache=cache)
+            result = run(snap, grls_index=grls_index, manual_df=manual_df, cache=cache, orange=orange)
 
     new_state = digest.compact(result["molecules"])
     old_state = digest.load_state()
@@ -107,7 +112,7 @@ def main() -> int:
     p.add_argument("--min-score", type=float, default=40, help="порог для «новых кандидатов»")
     p.add_argument("--min-change", type=float, default=5, help="порог изменения балла")
     p.add_argument("--enrich", type=int, default=20, help="новых запросов в ChEMBL/PubChem")
-    p.add_argument("--grls", default="", help="путь к выгрузке ГРЛС (необязательно)")
+    p.add_argument("--grls", default="", help="путь к выгрузке ГРЛС (по умолчанию data/grls.xlsx, если есть)")
     p.add_argument("--keep", type=int, default=30, help="сколько автосрезов хранить")
     p.add_argument("--save-every", type=float, default=24,
                    help="сохранять срез не чаще чем раз в N часов (репозиторий не раздувается)")

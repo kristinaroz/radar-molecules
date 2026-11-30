@@ -159,6 +159,8 @@ def resolve(events: list[dict], inchikeys: dict[str, str] | None = None,
             "conditions": sorted({c for e in evs for c in e["condition"]}),
             "sponsors": sorted({e["sponsor"] for e in evs if e["sponsor"]}),
             "sponsor_counts": dict(Counter(e["sponsor"] for e in evs if e["sponsor"])),
+            "industry_sponsors": sorted({e["sponsor"] for e in evs
+                                        if e["sponsor"] and e.get("sponsor_class") == "INDUSTRY"}),
             "sponsor_sites": list({(x := e["sponsor_site"])["city"]: x
                                    for e in evs if e.get("sponsor_site")}.values()),
             "industry": any(e["sponsor_class"] == "INDUSTRY" for e in evs),

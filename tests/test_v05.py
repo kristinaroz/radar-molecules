@@ -230,3 +230,29 @@ def test_manual_save_goes_to_github_in_cloud(monkeypatch):
     manual._pulled_at = 0
     manual.STORE.unlink()
     assert manual.load()["molecule"].tolist() == ["cloudinib"]      # читается из GitHub
+
+
+def test_reference_files_from_repo_are_picked_up():
+    from radar import refdata
+    assert refdata.grls_file() is None and refdata.orange_files() is None
+    (snapshots.DATA_DIR / "grls.csv").parent.mkdir(parents=True, exist_ok=True)
+    (snapshots.DATA_DIR / "grls.csv").write_text("МНН;Торговое наименование\n", encoding="utf-8")
+    assert refdata.grls_file().name == "grls.csv"
+
+
+def test_all_top5_on_globe_and_academic_sponsor_is_not_developer():
+    studies = [_sponsored(ct_study(f"NCT9000060{i}", n, conditions=["Breast Cancer"],
+                                   countries=("China",), phases=("PHASE3",)), sp)
+               for i, (n, sp) in enumerate([("Aaanib", "Jiangsu HengRui Medicine"),
+                                            ("Bbbnib", "Jiangsu HengRui Medicine"),
+                                            ("Cccnib", "Tiny Unknown Bio")])]
+    studies.append(_sponsored(ct_study("NCT90000610", "Dddnib", conditions=["Breast Cancer"],
+                                       countries=("United States",)), "National Cancer Institute (NCI)",
+                              "NIH"))
+    r = run(snap(studies), today=TODAY, cache={})
+    pts = {p["city"]: p for p in globe.points(r["molecules"], top_n=4)}
+    assert pts["Ляньюньган"]["n_top"] == 2                         # два кандидата — одна точка
+    assert "столице" in pts["Пекин"]["mols"][0]["basis"]            # город неизвестен → столица
+    nci = next(m for m in r["molecules"] if m["display"] == "dddnib")["developer"]
+    assert nci["kind"] == "оценка" and "не разработчик" in nci["basis"]
+    assert sum(p["n_top"] for p in pts.values()) == 4               # все из топа на глобусе

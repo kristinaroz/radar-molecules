@@ -14,7 +14,7 @@ def isolated_data(tmp_path, monkeypatch):
     monkeypatch.setattr(manual, "DATA_DIR", tmp_path)
     monkeypatch.setattr(manual, "STORE", tmp_path / "manual_inputs.csv")
     monkeypatch.setattr(manual, "LOG", tmp_path / "manual_log.csv")
-    monkeypatch.setattr(telegram, "ENV_FILE", tmp_path / ".env")
+    monkeypatch.setattr(telegram, "ENV_FILE", tmp_path / ".env")   # настоящий .env не читаем
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
     for k in ("RADAR_GITHUB_TOKEN", "RADAR_GITHUB_REPO", "RADAR_GITHUB_BRANCH"):

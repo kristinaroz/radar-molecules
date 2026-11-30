@@ -214,6 +214,8 @@ COMPANIES: list[tuple[str, str, str]] = [
     (r"biocad", "BIOCAD", "saint petersburg"), (r"r-pharm", "Р-Фарм", "moscow"),
     (r"gedeon richter", "Gedeon Richter", "budapest"),
 ]
+ACADEMIC = {"NCI", "MD Anderson", "Memorial Sloan Kettering", "Dana-Farber", "Mayo Clinic",
+            "NCC Japan", "JCOG", "WJOG"}
 _COMPANY_RE = [(re.compile(rx, re.IGNORECASE), name, city) for rx, name, city in COMPANIES]
 
 GENERIC = {"co", "ltd", "inc", "llc", "corp", "corporation", "company", "limited", "the", "of",
@@ -293,10 +295,16 @@ def resolve_developer(mol: dict, manual: dict) -> dict:
         return {"company": m_company, "city": m_city, "country": country, "lat": None,
                 "lon": None, "kind": mk("developer_country"), "basis": "ручные данные"}
 
-    # 2. спонсор — известная компания (самый частый спонсор первым)
+    # 2. спонсор — известная компания (сначала компании-спонсоры, самый частый первым)
     counts = mol.get("sponsor_counts") or {s: 1 for s in mol.get("sponsors", [])}
-    for sp in sorted(counts, key=lambda s: (-counts[s], s)):
+    industry = set(mol.get("industry_sponsors", []))
+    order = sorted(counts, key=lambda s: (s not in industry, -counts[s], s))
+    academic_hit = None
+    for sp in order:
         hit = company_of(sp)
+        if hit and hit[0] in ACADEMIC:          # NCI, MD Anderson… ведут исследования,
+            academic_hit = academic_hit or (sp, hit)   # но не разрабатывают молекулы
+            continue
         if hit:
             return _from_city_key(hit[1], hit[0], "данные", f"спонсор: {sp}")
 
@@ -314,6 +322,12 @@ def resolve_developer(mol: dict, manual: dict) -> dict:
             return {"company": s.get("sponsor", ""), "city": name, "country": s["country"],
                     "lat": lat, "lon": lon, "kind": "оценка",
                     "basis": f"спонсор ведёт исследование у себя: {s['facility']}"}
+
+    # 2б. исследование ведёт научный центр — город условный
+    if academic_hit:
+        sp, (name, ckey) = academic_hit
+        return _from_city_key(ckey, name, "оценка",
+                              f"исследование ведёт {sp} — это научный центр, а не разработчик")
 
     # 4. только страна — по реестрам и местам исследований
     regs, countries = set(mol.get("registries", [])), mol.get("countries", [])
