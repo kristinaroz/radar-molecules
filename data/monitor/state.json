@@ -431,7 +431,7 @@
    "NCT05582499|Обновление записи"
   ],
   "hidden": false,
-  "score": 50.0,
+  "score": 60.0,
   "synonyms": [
    "9mw2821"
   ],
@@ -2630,20 +2630,21 @@
  },
  "belrapzo": {
   "areas": [
-   "Онкология"
+   "Онкология",
+   "Гематология"
   ],
   "events": [
    "NCT07634471|Обновление записи"
   ],
-  "hidden": false,
-  "score": 44.0,
+  "hidden": true,
+  "score": 60.0,
   "synonyms": [
    "belrapzo",
    "bendamustine",
    "bendeka",
    "treanda"
   ],
-  "track": "Лицензия",
+  "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07634471"
  },
  "belumosudil": {
@@ -6953,7 +6954,7 @@
    "NCT06387069|Обновление записи"
   ],
   "hidden": false,
-  "score": 57.0,
+  "score": 77.0,
   "synonyms": [
    "hmpl306"
   ],
