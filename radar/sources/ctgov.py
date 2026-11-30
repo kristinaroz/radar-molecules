@@ -70,7 +70,7 @@ def fetch(params: dict, max_studies: int = 2000, timeout: int = 90) -> list[dict
 
 
 KEEP_MODULES = ("identificationModule", "statusModule", "sponsorCollaboratorsModule",
-                "conditionsModule", "designModule", "armsInterventionsModule")
+                "conditionsModule", "designModule", "armsInterventionsModule", "outcomesModule")
 
 
 def prune(study: dict) -> dict:
@@ -128,6 +128,8 @@ def to_events(studies: list[dict], start: date, end: date, loaded_at: str) -> li
         allocation = _get(design, "designInfo", "allocation")
         countries = [loc.get("country", "") for loc in
                      _get(ps, "contactsLocationsModule", "locations", default=[]) or []]
+        po = (_get(ps, "outcomesModule", "primaryOutcomes", default=[]) or [{}])[0] or {}
+        primary = " · ".join(x for x in (po.get("measure", ""), po.get("timeFrame", "")) if x)[:200]
         lead = _get(ps, "sponsorCollaboratorsModule", "leadSponsor", "name", default="")
         clm = _get(ps, "contactsLocationsModule", default={}) or {}
         sites = clm.get("sponsorSites")
@@ -160,6 +162,9 @@ def to_events(studies: list[dict], start: date, end: date, loaded_at: str) -> li
                     status=_get(ps, "statusModule", "overallStatus", default=""),
                     why_stopped=_get(ps, "statusModule", "whyStopped", default=""),
                     randomized=(allocation == "RANDOMIZED") if allocation else None,
+                    design_model=_get(design, "designInfo", "interventionModel", default="") or "",
+                    masking=_get(design, "designInfo", "maskingInfo", "masking", default="") or "",
+                    primary_outcome=primary,
                     enrollment=_get(design, "enrollmentInfo", "count"),
                     has_results=bool(s.get("hasResults")),
                     title=_get(ps, "identificationModule", "briefTitle", default=""),

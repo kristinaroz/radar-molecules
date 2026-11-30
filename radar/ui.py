@@ -239,3 +239,99 @@ def links_block(links: list[dict]) -> str:
             out.append(f'<div class="g">{esc(group)}</div>')
         out.append(f'<a href="{esc(ln["url"])}" target="_blank" rel="noopener">{esc(ln["label"])}</a>')
     return f'<div class="links">{"".join(out)}</div>'
+
+
+# ===================================================================== шкалы P · D · M
+CSS_EVIDENCE = """
+<style>
+.scale { background:#FFF; border:1px solid #E6EAEE; border-radius:18px; padding:16px 18px; height:100%; }
+.scale .t { font-size:0.85rem; color:#6A7684; }
+.scale .v { font-size:1.7rem; font-weight:700; color:#1F2A36; margin-top:2px; }
+.scale .v small { font-size:0.9rem; font-weight:500; color:#6A7684; }
+.scale .m { font-size:0.85rem; color:#5A6573; margin-top:6px; line-height:1.5; }
+.ibar { position:relative; height:12px; background:#EDF1F5; border-radius:6px; margin-top:12px; }
+.ibar .r { position:absolute; top:0; height:12px; background:#9DB6CE; border-radius:6px; }
+.ibar .p { position:absolute; top:-3px; width:3px; height:18px; background:#1F2A36; border-radius:2px; }
+.ibar .c { position:absolute; top:-3px; width:1px; height:18px; background:#C26A3D; opacity:.7; }
+.iaxis { display:flex; justify-content:space-between; font-size:0.72rem; color:#9AA4AF; margin-top:3px; }
+.rec { border-radius:18px; padding:16px 20px; margin:12px 0; }
+.rec .h { font-size:1.2rem; font-weight:700; }
+.rec ul { margin:6px 0 0 0; padding-left:20px; font-size:0.9rem; }
+.st { display:inline-block; padding:1px 8px; border-radius:7px; font-size:0.76rem; }
+</style>
+"""
+STATUS_STYLE = {"FACT": ("#E6F2EA", "#2E6B45"), "CALCULATED": ("#E6EEF7", "#2F4A66"),
+                "PROXY": ("#FBF1E1", "#8A6214"), "FORECAST": ("#EFEAF7", "#5B3F8A"),
+                "MISSING": ("#F3F5F7", "#8A94A0"), "NOT_APPLICABLE": ("#F3F5F7", "#8A94A0"),
+                "CONFLICT": ("#F9ECEC", "#8E3434")}
+
+
+def status_chip(status: str, label: str) -> str:
+    bg, fg = STATUS_STYLE.get(status, ("#F3F5F7", "#5A6573"))
+    return f'<span class="st" style="background:{bg};color:{fg}">{esc(label)}</span>'
+
+
+def interval_bar(lo, hi, point=None, cuts=()) -> str:
+    if lo is None or hi is None:
+        return '<div class="ibar"></div><div class="iaxis"><span>0</span><span>100</span></div>'
+    w = max(hi - lo, 1.2)
+    out = f'<div class="ibar"><div class="r" style="left:{lo:.1f}%;width:{w:.1f}%"></div>'
+    for c in cuts:
+        out += f'<div class="c" style="left:{c}%"></div>'
+    if point is not None:
+        out += f'<div class="p" style="left:calc({point:.1f}% - 1px)"></div>'
+    return out + '</div><div class="iaxis"><span>0</span><span>100</span></div>'
+
+
+def fnum(v, nd=1) -> str:
+    return "—" if v is None else f"{v:.{nd}f}".replace(".", ",")
+
+
+def scale_card(title: str, point, lo, hi, lines: list[str], cuts=(), note: str = "") -> str:
+    val = (f"{fnum(point)} <small>/ 100</small>" if point is not None
+           else "нет точки <small>— только диапазон</small>")
+    rng = f"диапазон {fnum(lo)}–{fnum(hi)}" if lo is not None else "диапазон 0–100: не оценено"
+    body = "<br>".join([rng] + lines)
+    return (f'<div class="scale"><div class="t">{esc(title)}</div><div class="v">{val}</div>'
+            f'{interval_bar(lo, hi, point, cuts)}<div class="m">{body}'
+            + (f'<br><span style="color:#8A6214">{esc(note)}</span>' if note else "")
+            + "</div></div>")
+
+
+def rec_card(rec: dict) -> str:
+    blocked = rec["category"].startswith("Экспертная")
+    bg, fg = ("#FBF1E1", "#6B4A0E") if blocked else ("#E6EEF7", "#1F3A57")
+    items = rec["reasons"] + rec.get("market_flags", [])
+    sub = []
+    if rec.get("p_cat"):
+        sub.append(f"перспективность: {rec['p_cat'].lower()}")
+    if rec.get("d_cat"):
+        sub.append(f"достоверность: {rec['d_cat'].lower()}")
+    if rec.get("market"):
+        sub.append(f"рынок РФ: {rec['market']}")
+    pre = "предварительно, без допуска к рейтингу — " if blocked and sub else ""
+    return (f'<div class="rec" style="background:{bg};color:{fg}"><div class="h">'
+            f'{esc(rec["category"])}</div>'
+            + (f'<div style="font-size:0.9rem;margin-top:4px">{esc(pre + " · ".join(sub))}</div>' if sub else "")
+            + ("<ul>" + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>" if items else "")
+            + "</div>")
+
+
+def items_table(items, status_ru: dict) -> str:
+    rows = []
+    for it in items:
+        if it.score is not None and it.lo is not None:
+            v = f"{fnum(it.score, 0)} [{fnum(it.lo, 0)}; {fnum(it.hi, 0)}]"
+        elif it.score is not None:
+            v = fnum(it.score, 0)
+        elif it.lo is not None:
+            v = f"[{fnum(it.lo, 0)}; {fnum(it.hi, 0)}]"
+        else:
+            v = "—"
+        src = esc(" · ".join(x for x in (it.source, "подставлено кодом" if it.auto else "") if x))
+        rows.append(f"<tr><td><b>{esc(it.id)}</b> {esc(it.label)}</td>"
+                    f"<td style='white-space:nowrap'>{it.weight:.2f}</td><td>{v}</td>"
+                    f"<td>{status_chip(it.status, status_ru.get(it.status, it.status))}</td>"
+                    f"<td class='soft'>{src}<br>{esc(it.note)}</td></tr>")
+    return ("<table class='flip'><tr><th>Подкритерий</th><th>Вес</th><th>Балл</th>"
+            "<th>Статус</th><th>Источник и комментарий</th></tr>" + "".join(rows) + "</table>")

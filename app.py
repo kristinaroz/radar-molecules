@@ -1,4 +1,4 @@
-"""Радар перспективных лекарственных молекул — версия 0.5. Запуск: streamlit run app.py"""
+"""Радар перспективных лекарственных молекул — версия 0.6. Запуск: streamlit run app.py"""
 import hashlib
 from dataclasses import asdict
 from datetime import date, timedelta
@@ -8,8 +8,8 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-from radar import (backtest, dossier_doc, enrich, globe, manual, refdata, revenue, snapshots,
-                   telegram)
+from radar import (backtest, dossier_doc, enrich, evidence, evidence_store, globe, manual, refdata,
+                   revenue, snapshots, telegram)
 from radar.grls import build_index, load_grls
 from radar.links import search_links
 from radar.manual import FIELDS
@@ -19,6 +19,7 @@ from radar.profile import AREAS, DEFAULT_BONUS, DEFAULT_PENALTIES
 from radar.scoring import TRACKS, compare_snapshots
 from radar.ui import (CSS, CSS_EXTRA, DIAGRAM, badge, candidate_card, criteria_table, esc,
                       hero, kpi, links_block, score_bar, tornado)
+from radar.ui import (CSS_EVIDENCE, fnum, items_table, rec_card, scale_card)
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 LOGO = next((ASSETS / f"logo.{ext}" for ext in ("png", "jpg", "jpeg", "svg")
@@ -27,7 +28,7 @@ LOGO = next((ASSETS / f"logo.{ext}" for ext in ("png", "jpg", "jpeg", "svg")
 st.set_page_config(page_title="Радар молекул · Изварино Фарма",
                    page_icon=str(LOGO) if LOGO and LOGO.suffix != ".svg" else "🧬",
                    layout="wide")
-st.markdown(CSS + CSS_EXTRA, unsafe_allow_html=True)
+st.markdown(CSS + CSS_EXTRA + CSS_EVIDENCE, unsafe_allow_html=True)
 HERO = hero("Радар перспективных лекарственных молекул",
             "Изварино Фарма · США, Япония и Китай → Россия")
 if LOGO:                                   # логотип: положите файл в assets/logo.png
@@ -209,7 +210,8 @@ st.markdown(f"<div class='soft'>Загружен {esc(snapshots.human_dt(snap_me
             f"{esc(', '.join(snap_meta.get('countries', [])))}</div>", unsafe_allow_html=True)
 
 visible = [m for m in mols if not m["hidden_reason"]]
-tabs = st.tabs(["Сводка", "Выпуск", "Досье", "Сравнение кандидатов", "Расчёт по РФ",
+tabs = st.tabs(["Сводка", "Выпуск", "Досье", "Доказательства P·D·M", "Сравнение кандидатов",
+                "Расчёт по РФ",
                 "Ретроспектива", "Как устроен радар", "Ручные данные", "Сравнение срезов",
                 "Качество"])
 
@@ -405,7 +407,9 @@ with tabs[2]:
         d1, d2 = st.columns(2)
         d1.download_button("Скачать досье (Word)",
                            dossier_doc.build(m, snapshot_label=f"срез {snapshots.human(choice)}",
-                                             track_key=key),
+                                             track_key=key,
+                                             pdm=evidence.evaluate(m, evidence_store.for_molecule(
+                                                 evidence_store.load(), m), mols)),
                            file_name=f"dossier_{m['display']}.docx", type="primary",
                            mime="application/vnd.openxmlformats-officedocument."
                                 "wordprocessingml.document")
@@ -421,8 +425,228 @@ with tabs[2]:
         d2.download_button("Скачать досье (Markdown)", md.encode("utf-8"),
                            file_name=f"dossier_{m['display']}.md")
 
-# ================================================================ сравнение кандидатов
+# ================================================================ доказательства P · D · M
+ev_df = evidence_store.load()
+
+
+def ev_rows(m: dict) -> dict:
+    return evidence_store.for_molecule(ev_df, m)
+
+
+GROUP_RU = {g: name for g, name, _ in evidence.GROUPS}
+JUDGE_OPTS = ["", "нет серьёзных", "серьёзные", "очень серьёзные"]
+GRADE_OPTS = ["", "High", "Moderate", "Low", "Very low"]
+ROB_OPTS = ["", "Low", "Some concerns", "High", "NI"]
+KIND_OPTS = ["FACT", "CALCULATED", "PROXY", "FORECAST"]
+
 with tabs[3]:
+    st.markdown("<div class='soft'>Три шкалы по методикам команды, рядом с треками, а не вместо "
+                "них: <b>P</b> — клиническая перспективность, <b>D</b> — достоверность "
+                "доказательств (RoB 2 и GRADE, Cochrane), <b>M</b> — рыночная перспективность в РФ. "
+                "Шкалы не усредняются. Пропуск — не ноль: он расширяет диапазон. Код только "
+                "считает; суждения RoB 2 и GRADE выносит эксперт команды.</div>",
+                unsafe_allow_html=True)
+    if not mols:
+        st.info("В срезе нет молекул.")
+    else:
+        names_ev = [m["display"] for m in mols]
+        dflt = st.session_state.get("dossier_pick")
+        pick_ev = st.selectbox("Кандидат", names_ev, key="ev_pick",
+                               index=names_ev.index(dflt) if dflt in names_ev else 0)
+        m = next(x for x in mols if x["display"] == pick_ev)
+        rows_ev = ev_rows(m)
+        R = evidence.evaluate(m, rows_ev, mols)
+        P, D, M = R["P"], R["D"], R["M"]
+
+        c1, c2, c3 = st.columns(3)
+        c1.markdown(scale_card(
+            "P · клиническая перспективность", P["pre"], P["lower"], P["upper"],
+            [f"полнота {fnum(P['coverage'], 0)}% · ранг-балл {fnum(P['rank'])}"],
+            cuts=(45, 70),
+            note="" if P["ranking_allowed"] else "вне основного рейтинга"), unsafe_allow_html=True)
+        prim = D["outcomes"]["primary"]
+        c2.markdown(scale_card(
+            "D · достоверность доказательств", D["point"], D["lower"], D["upper"],
+            [f"основной исход: {evidence.GRADE_RU.get(prim['grade'], 'GRADE не оценён')}"
+             + (f", {fnum(prim['lower'])}–{fnum(prim['upper'])}" if prim["lower"] is not None else "")],
+            cuts=(50, 75), note=D["note"]), unsafe_allow_html=True)
+        c3.markdown(scale_card(
+            "M · рынок РФ", M["pre"], M["lower"], M["upper"],
+            [f"полнота {fnum(M['coverage'], 0)}% · ранг-балл {fnum(M['rank'])}"],
+            cuts=(20, 40, 60, 80),
+            note="" if M["ranking_allowed"] else "нет M1/M2 или полнота < 70%"),
+            unsafe_allow_html=True)
+        st.markdown(rec_card(R["rec"]), unsafe_allow_html=True)
+        st.markdown("<div class='soft'>Чёрная черта — точка, синяя полоса — диапазон возможных "
+                    "значений при неизвестных пунктах, оранжевые риски — пороги категорий. "
+                    "Ранг-балл = 0,5·точка + 0,5·нижняя граница: кандидаты с большим числом "
+                    "пропусков сортируются ниже. Веса и пороги — внутренняя модель команды, "
+                    "не официальная шкала Cochrane.</div>", unsafe_allow_html=True)
+
+        def form_values(prefix: str, keys: list[str], vals: dict, src: str, kind: str = "") -> dict:
+            return {f"{prefix}{k}": {"value": vals[k], "source": src, "kind": kind} for k in keys}
+
+        # ---------------- P
+        with st.expander("P · клиническая перспективность: подкритерии и ввод", expanded=False):
+            st.markdown(items_table(P["items"], evidence.STATUS_RU), unsafe_allow_html=True)
+            st.markdown("<div class='soft' style='margin-top:8px'>Балл 0–100, диапазон «60-80», "
+                        "если данных хватает только на интервал, «na» — неприменимо. "
+                        "Пустое поле — нет данных. Шкалы: "
+                        + " · ".join(f"<b>{k}</b>: {v}" for k, v in evidence.P_HINTS.items())
+                        + "</div>", unsafe_allow_html=True)
+            with st.form(f"p_form_{m['display']}"):
+                cols = st.columns(3)
+                vals = {}
+                for i, (iid, label, w) in enumerate(evidence.P_ITEMS):
+                    cur = rows_ev.get(f"P.{iid}", {}).get("value", "")
+                    vals[iid] = cols[i % 3].text_input(f"{iid} {label} ({w:.2f})", cur,
+                                                       key=f"p_{m['display']}_{iid}")
+                flag = st.checkbox("Критический сигнал безопасности (блокирует рекомендацию)",
+                                   value=(rows_ev.get("P.flag_safety", {}).get("value") == "да"))
+                src = st.text_input("Источник (публикация, NCT, клинические рекомендации)",
+                                    rows_ev.get("P.E1", {}).get("source", ""))
+                if st.form_submit_button("Сохранить P"):
+                    bad = []
+                    for iid, v in vals.items():
+                        try:
+                            if v.strip():
+                                evidence._apply_expert(evidence.Item(iid, "", 1), {"value": v})
+                        except ValueError:
+                            bad.append(iid)
+                    if bad:
+                        st.error("Не число и не диапазон: " + ", ".join(bad))
+                    else:
+                        upd = form_values("P.", list(vals), vals, src)
+                        upd["P.flag_safety"] = {"value": "да" if flag else "", "source": src}
+                        n = evidence_store.set_values(m["display"], upd)
+                        st.success(f"Сохранено правок: {n}")
+                        st.rerun()
+
+        # ---------------- D
+        with st.expander("D · достоверность: RoB 2 и GRADE по группам исходов", expanded=False):
+            st.markdown("<div class='soft'>Порядок по Cochrane: сначала риск систематической "
+                        "ошибки исследования (RoB 2 для РКИ, ROBINS-I для нерандомизированных "
+                        "сравнительных), затем категория GRADE для исхода и пять доменов снижения. "
+                        "«Не оценено» и «нет данных» — не «очень серьёзные»: такой домен "
+                        "расширяет диапазон, а точка появится, когда оценены все пять.</div>",
+                        unsafe_allow_html=True)
+            trial_ids = [""] + [t["id"] for t in m["trials"] if t.get("registry") != "Drugs@FDA"]
+            for g, gname, gw in evidence.GROUPS:
+                o = D["outcomes"][g]
+                st.markdown(f"<div class='section-title'>{esc(gname)} · вес {gw:.1f}</div>",
+                            unsafe_allow_html=True)
+                t = o["trial"]
+                if t:
+                    st.markdown(
+                        f"<div class='soft'>Исследование: <b>{esc(t['id'])}</b>, {esc(t.get('phase') or '')}, "
+                        f"{'рандомизированное' if t.get('randomized') else 'нерандомизированное'}"
+                        f", дизайн {esc(t.get('design_model') or '—')}, ослепление "
+                        f"{esc(t.get('masking') or '—')}, участников {esc(t.get('enrollment') or '—')}, "
+                        f"результаты в реестре: {'есть' if t.get('has_results') else 'нет'}.<br>"
+                        f"Инструмент: <b>{esc(o['tool']['tool'])}</b> ({esc(o['tool']['why'])}); "
+                        f"GRADE начинает с уровня {esc(evidence.GRADE_RU.get(o['tool']['start'], '—'))}."
+                        + (f"<br>Итог RoB 2: <b>{esc(o['rob']['overall'] or 'не определён')}</b>"
+                           + (f" — {esc(o['rob']['flag'])}" if o['rob']['flag'] else "")
+                           if o["tool"]["tool"] == "RoB 2" else "")
+                        + (f"<br>Диапазон исхода: {fnum(o['lower'])}–{fnum(o['upper'])}, "
+                           f"полнота доменов {fnum(o['coverage'], 0)}%" if o["lower"] is not None else "")
+                        + "</div>", unsafe_allow_html=True)
+                with st.form(f"d_form_{g}_{m['display']}"):
+                    cur = lambda k: rows_ev.get(f"D.{g}.{k}", {}).get("value", "")  # noqa: E731
+                    a1, a2 = st.columns([1, 2])
+                    tid = a1.selectbox("Исследование", trial_ids,
+                                       index=trial_ids.index(cur("trial")) if cur("trial") in trial_ids else 0,
+                                       format_func=lambda x: x or "авто: ключевое КИ",
+                                       key=f"d_{g}_{m['display']}_trial")
+                    outc = a2.text_input("Исход (O в PICO)", cur("outcome") or o["outcome"],
+                                         key=f"d_{g}_{m['display']}_out")
+                    rob = {}
+                    if o["tool"]["tool"] == "RoB 2":
+                        rc = st.columns(5)
+                        for i, (dd, dname) in enumerate(evidence.ROB_DOMAINS):
+                            v = cur(f"rob.{dd}")
+                            rob[dd] = rc[i].selectbox(f"{dd} {dname}", ROB_OPTS,
+                                                      index=ROB_OPTS.index(v) if v in ROB_OPTS else 0,
+                                                      key=f"d_{g}_{m['display']}_rob{dd}")
+                    gc = st.columns(6)
+                    v = cur("grade")
+                    grade = gc[0].selectbox("GRADE", GRADE_OPTS,
+                                            index=GRADE_OPTS.index(v) if v in GRADE_OPTS else 0,
+                                            key=f"d_{g}_{m['display']}_grade")
+                    dom = {}
+                    for i, (dd, dname, w) in enumerate(evidence.GRADE_DOMAINS):
+                        v = cur(dd)
+                        dom[dd] = gc[i + 1].selectbox(f"{dd} {dname}", JUDGE_OPTS,
+                                                      index=JUDGE_OPTS.index(v) if v in JUDGE_OPTS else 0,
+                                                      key=f"d_{g}_{m['display']}_{dd}")
+                    src = st.text_input("Источник оценки", rows_ev.get(f"D.{g}.grade", {}).get("source", ""),
+                                        key=f"d_{g}_{m['display']}_src")
+                    if st.form_submit_button("Сохранить оценку исхода"):
+                        upd = {f"D.{g}.trial": {"value": tid}, f"D.{g}.outcome": {"value": outc},
+                               f"D.{g}.grade": {"value": grade, "source": src}}
+                        upd.update({f"D.{g}.{k}": {"value": x, "source": src} for k, x in dom.items()})
+                        upd.update({f"D.{g}.rob.{k}": {"value": x, "source": src} for k, x in rob.items()})
+                        n = evidence_store.set_values(m["display"], upd)
+                        st.success(f"Сохранено правок: {n}")
+                        st.rerun()
+
+        # ---------------- M
+        with st.expander("M · рынок РФ: подкритерии и ввод", expanded=False):
+            st.markdown(items_table(M["items"], evidence.STATUS_RU), unsafe_allow_html=True)
+            st.markdown("<div class='soft' style='margin-top:8px'>M1 и M2 заполняются кнопкой "
+                        "«Сохранить в шкалу M» на вкладке «Расчёт по РФ». M3.1 и M5.1 берутся из "
+                        "ручных данных (альтернативы, патент), M3.3 — из самого среза (молекулы "
+                        "с теми же болезнями, по зрелости). Остальное — ниже.</div>",
+                        unsafe_allow_html=True)
+            with st.form(f"m_form_{m['display']}"):
+                cur = lambda k: rows_ev.get(f"M.{k}", {}).get("value", "")  # noqa: E731
+                f1, f2, f3 = st.columns(3)
+                mv = {"hhi": f1.text_input("HHI рынка (0–10 000)", cur("hhi")),
+                      "regions": f1.text_input("Регионов с поставками (из 89)", cur("regions")),
+                      "ready_year": f1.text_input("Год готовности к выводу", cur("ready_year"),
+                                                  help="по умолчанию — текущий год + 2"),
+                      "cagr_volume": f2.text_input("Рост закупок в упаковках, %/год", cur("cagr_volume")),
+                      "cagr_money": f2.text_input("Рост закупок в рублях, %/год", cur("cagr_money"))}
+                fopts = [""] + list(evidence.FUNDING)
+                lopts = [""] + list(evidence.LEGAL)
+                mv["funding"] = f3.selectbox("Финансирование (M4.2)", fopts,
+                                             index=fopts.index(cur("funding")) if cur("funding") in fopts else 0)
+                mv["legal_basis"] = f3.selectbox("Правовое основание (M5.2)", lopts,
+                                                 index=lopts.index(cur("legal_basis")) if cur("legal_basis") in lopts else 0)
+                src = st.text_input("Источник (ЕИС, Курсор, ФИПС, договор)", "")
+                if st.form_submit_button("Сохранить M"):
+                    n = evidence_store.set_values(m["display"], {k: {"value": v, "source": src}
+                                                                 for k, v in
+                                                                 {f"M.{k}": v for k, v in mv.items()}.items()})
+                    st.success(f"Сохранено правок: {n}")
+                    st.rerun()
+
+        # ---------------- рейтинг
+        st.markdown('<div class="section-title">Рейтинг по трём шкалам</div>', unsafe_allow_html=True)
+        table = []
+        for x in visible[:60]:
+            r = evidence.evaluate(x, ev_rows(x), mols)
+            table.append({
+                "Молекула": x["display"],
+                "P": r["P"]["pre"], "P диапазон": f"{fnum(r['P']['lower'], 0)}–{fnum(r['P']['upper'], 0)}",
+                "P полнота, %": r["P"]["coverage"], "P ранг": r["P"]["rank"],
+                "D диапазон": f"{fnum(r['D']['lower'], 0)}–{fnum(r['D']['upper'], 0)}",
+                "M": r["M"]["pre"], "M ранг": r["M"]["rank"],
+                "В рейтинге P": "да" if r["P"]["ranking_allowed"] else "нет",
+                "Рекомендация": r["rec"]["category"]})
+        tdf = pd.DataFrame(table)
+        if not tdf.empty:
+            tdf = tdf.sort_values(["В рейтинге P", "P ранг"], ascending=[False, False],
+                                  na_position="last")
+        st.dataframe(tdf, hide_index=True, use_container_width=True,
+                     column_config={c: st.column_config.NumberColumn(format="%.1f")
+                                    for c in ("P", "P полнота, %", "P ранг", "M", "M ранг")})
+        st.download_button("Скачать рейтинг P·D·M (CSV)", tdf.to_csv(index=False).encode("utf-8-sig"),
+                           file_name="reiting_PDM.csv")
+        st.caption(f"Экспертных правок в журнале: {evidence_store.log_count()}")
+
+# ================================================================ сравнение кандидатов
+with tabs[4]:
     if len(visible) < 2:
         st.info("Нужно минимум два кандидата.")
     else:
@@ -477,7 +701,7 @@ with tabs[3]:
                     "Для отрицательных событий лучше меньше.</div>", unsafe_allow_html=True)
 
 # ================================================================ расчёт
-with tabs[4]:
+with tabs[5]:
     st.markdown("<div class='soft'>Помесячный расчёт: новые и продолжающие пациенты. "
                 "Все числа — допущения, меняйте их и смотрите, как меняется вывод.</div>",
                 unsafe_allow_html=True)
@@ -517,6 +741,18 @@ with tabs[4]:
     if prev and prev != verdict:
         st.info(f"Вывод изменился: было «{prev}», стало «{verdict}».")
     st.session_state["prev_verdict"] = verdict
+    if mol is not None and st.button(f"Сохранить в шкалу M для {mol['display']}",
+                                     help="M1 — выручка (низкий/базовый/высокий сценарий как "
+                                          "диапазон), M2 — пациенты, M4.1 — доступ к терапии. "
+                                          "Статус «прогноз»: это допущения, не факт продаж"):
+        src = f"расчёт по РФ, {today.isoformat()}"
+        n = evidence_store.set_values(mol["display"], {
+            "M.revenue_low": {"value": f"{sc['Низкий']['revenue_rub']:.0f}", "source": src, "kind": "FORECAST"},
+            "M.revenue_base": {"value": f"{sc['Базовый']['revenue_rub']:.0f}", "source": src, "kind": "FORECAST"},
+            "M.revenue_high": {"value": f"{sc['Высокий']['revenue_rub']:.0f}", "source": src, "kind": "FORECAST"},
+            "M.patients": {"value": f"{a.new_patients_year}", "source": src, "kind": "PROXY"},
+            "M.access": {"value": f"{a.access}", "source": src, "kind": "FORECAST"}})
+        st.success(f"Сохранено в шкалу M (правок: {n}). Смотрите вкладку «Доказательства P·D·M».")
 
     st.markdown('<div class="section-title">Точка перелома: при каких значениях меняется вывод</div>',
                 unsafe_allow_html=True)
@@ -573,7 +809,7 @@ with tabs[4]:
                            file_name="dopushcheniya.csv")
 
 # ================================================================ ретроспектива
-with tabs[5]:
+with tabs[6]:
     st.markdown("""
 **Проверка гипотезы на реальных сделках.** Берём препараты, права на которые российские
 компании действительно купили, и строим срез «как на дату» за 1 и 2 года до сделки:
@@ -634,7 +870,7 @@ with tabs[5]:
 """)
 
 # ================================================================ как устроен радар
-with tabs[6]:
+with tabs[7]:
     st.markdown('<div class="section-title">Путь данных</div>', unsafe_allow_html=True)
     st.graphviz_chart(DIAGRAM)
     st.markdown('<div class="section-title">Какие данные откуда и на что влияют</div>',
@@ -673,7 +909,7 @@ with tabs[6]:
 """)
 
 # ================================================================ ручные данные
-with tabs[7]:
+with tabs[8]:
     st.markdown("<div class='soft'>То, чего нет в открытых API: патенты РФ/ЕАЭС, закупки, права. "
                 "У каждого значения — источник, дата и тип. Молекула узнаётся по любому "
                 "названию. Каждая правка пишется в журнал.</div>", unsafe_allow_html=True)
@@ -700,7 +936,7 @@ with tabs[7]:
         st.table(pd.DataFrame({"Поле": list(FIELDS), "Что вписать": list(FIELDS.values())}))
 
 # ================================================================ сравнение срезов
-with tabs[8]:
+with tabs[9]:
     if len(saved) < 2:
         st.info("Нужно минимум два сохранённых среза.")
     else:
@@ -718,7 +954,7 @@ with tabs[8]:
                          hide_index=True)
 
 # ================================================================ качество
-with tabs[9]:
+with tabs[10]:
     src = pd.DataFrame([{"Источник": k, "Состояние": v["status"], "Записей": v.get("n"),
                          "Время попытки": snapshots.human_dt(v.get("tried_at", "")),
                          "Догрузка": (f"с {v['incremental']['since']}" if v.get("incremental")

@@ -104,7 +104,8 @@ def _h(doc, text: str, level: int = 1) -> None:
         r.font.name = "Arial"
 
 
-def build(m: dict, *, snapshot_label: str = "", track_key: str | None = None) -> bytes:
+def build(m: dict, *, snapshot_label: str = "", track_key: str | None = None,
+          pdm: dict | None = None) -> bytes:
     """Собирает .docx и возвращает байты для кнопки «Скачать»."""
     doc = Document()
     sec = doc.sections[0]
@@ -197,6 +198,9 @@ def build(m: dict, *, snapshot_label: str = "", track_key: str | None = None) ->
     if len(m["trials"]) > 20:
         doc.add_paragraph(f"Показаны 20 из {len(m['trials'])}; полный список — на сайте радара.")
 
+    if pdm:
+        _pdm_section(doc, pdm)
+
     _h(doc, "Где проверить и дополнить данные")
     for ln in search_links(m):
         p = doc.add_paragraph(style="List Bullet")
@@ -217,3 +221,41 @@ def build(m: dict, *, snapshot_label: str = "", track_key: str | None = None) ->
 def _track_name(m: dict, key: str) -> str:
     from .scoring import TRACKS
     return TRACKS.get(key, key)
+
+
+def _f(v, nd=1) -> str:
+    return "—" if v is None else f"{v:.{nd}f}".replace(".", ",")
+
+
+def _pdm_section(doc, r: dict) -> None:
+    """Три шкалы по методикам команды: точка, диапазон, полнота, причины блокировки."""
+    from .evidence import GRADE_RU, STATUS_RU
+    P, D, M, rec = r["P"], r["D"], r["M"], r["rec"]
+    _h(doc, "Три шкалы: перспективность, достоверность, рынок РФ")
+    _table(doc, ["Шкала", "Точка", "Диапазон", "Полнота", "Ранг-балл"], [
+        ["P · клиническая перспективность", _f(P["pre"]), f"{_f(P['lower'])}–{_f(P['upper'])}",
+         f"{_f(P['coverage'], 0)}%", _f(P["rank"])],
+        ["D · достоверность (RoB 2, GRADE)", _f(D["point"]), f"{_f(D['lower'])}–{_f(D['upper'])}",
+         "—", "—"],
+        ["M · рынок РФ", _f(M["pre"]), f"{_f(M['lower'])}–{_f(M['upper'])}",
+         f"{_f(M['coverage'], 0)}%", _f(M["rank"])]], [5.4, 2.2, 3.2, 2.4, 2.4])
+    rows = []
+    for g, o in D["outcomes"].items():
+        if o["grade"] or o["rob"]["overall"]:
+            rows.append([o["outcome"] or g, (o["trial"] or {}).get("id", "—"), o["tool"]["tool"] or "—",
+                         o["rob"]["overall"] or "—", GRADE_RU.get(o["grade"], "—"),
+                         f"{_f(o['lower'])}–{_f(o['upper'])}" if o["lower"] is not None else "—"])
+    if rows:
+        _table(doc, ["Исход", "Исследование", "Инструмент", "RoB 2", "GRADE", "Диапазон D"], rows,
+               [4.2, 2.8, 2.2, 2.2, 2.0, 2.2])
+    _kv(doc, [("Рекомендация", rec["category"])]
+        + [("Причина", x) for x in rec["reasons"] + rec.get("market_flags", [])])
+    gaps = [f"{it.id} {it.label}" for it in P["items"] + M["items"] if it.status == "MISSING"]
+    if gaps:
+        _kv(doc, [("Не оценено", ", ".join(gaps))])
+    note = doc.add_paragraph()
+    run = note.add_run("Пропуск не равен нулю: он расширяет диапазон. Ранг-балл = 0,5·точка + "
+                       "0,5·нижняя граница. Веса и пороги — внутренняя модель команды, не "
+                       "официальная шкала Cochrane/GRADE. Статусы: "
+                       + ", ".join(STATUS_RU.values()) + ".")
+    run.font.size, run.font.color.rgb = Pt(8.5), MUTED

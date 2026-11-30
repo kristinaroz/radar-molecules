@@ -15,6 +15,9 @@ EVENT_FIELDS = {
     "descriptive": False,    # описательное название («CD19 CAR-T»), а не конкретный продукт
     "synonyms": [],          # другие названия из той же записи
     "intervention_type": "", # DRUG / BIOLOGICAL / GENETIC / CELL / ...
+    "design_model": "",      # SINGLE_GROUP / PARALLEL / CROSSOVER … — для выбора RoB 2 / ROBINS-I
+    "masking": "",           # NONE / SINGLE / DOUBLE / TRIPLE / QUADRUPLE — ослепление
+    "primary_outcome": "",   # первичная конечная точка из реестра (O в PICO)
     "sponsor_site": None,    # место исследования = сам спонсор: {city, country, lat, lon, facility}
     "event_type": "",        # код события, см. EVENT_TYPES
     "event_label": "",       # подпись для людей
