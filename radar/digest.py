@@ -119,3 +119,19 @@ def format_message(ch: dict, *, total: int, sources: dict, site_url: str = "",
     if site_url:
         lines.append(f'<a href="{html.escape(site_url)}">Открыть радар</a>')
     return "\n".join(lines)
+
+
+def format_top(state: dict, *, n: int = 10, total: int, site_url: str = "") -> str:
+    """Текущий топ радара — по запросу (--top N), независимо от того, были ли изменения."""
+    items = [{"name": k, **v} for k, v in state.items() if not v.get("hidden")]
+    items.sort(key=lambda it: -it["score"])
+    lines = [f"📋 <b>Радар молекул: текущий топ-{n}</b> · {datetime.now():%d.%m.%Y %H:%M}"]
+    for i, it in enumerate(items[:n], 1):
+        areas = f", {', '.join(it['areas'])}" if it["areas"] else ""
+        link = f' · <a href="{html.escape(it["url"])}">источник</a>' if it["url"] else ""
+        lines.append(f"{i}. <b>{html.escape(it['name'])}</b> — {it['score']:g} "
+                     f"({html.escape(it['track'])}{html.escape(areas)}){link}")
+    lines.append(f"\nВсего молекул в срезе: {total}")
+    if site_url:
+        lines.append(f'<a href="{html.escape(site_url)}">Открыть радар</a>')
+    return "\n".join(lines)

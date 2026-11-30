@@ -6,6 +6,7 @@
   python monitor.py --every 3600         # бесконечно, раз в час (для сервера / Docker)
   python monitor.py --dry-run            # ничего не отправлять, только напечатать сводку
   python monitor.py --full               # скачать всё окно заново (без догрузки)
+  python monitor.py --top 10             # прислать текущий топ-10, даже если изменений нет
 
 Срез сохраняется раз в сутки (--save-every 24), а проверка изменений идёт при каждом запуске.
 ClinicalTrials.gov догружается только с даты прошлого среза — так быстрее и меньше таймаутов.
@@ -89,6 +90,10 @@ def once(args) -> int:
         text = digest.format_message(ch, total=len(result["molecules"]), sources=sources,
                                      site_url=args.site_url)
     digest.save_state(new_state)
+    if args.top:
+        top = digest.format_top(new_state, n=args.top, total=len(result["molecules"]),
+                                site_url=args.site_url)
+        text = f"{text}\n\n{top}" if text else top
 
     if not text:
         log("Важных изменений нет — сообщение не отправлено.")
@@ -122,6 +127,8 @@ def main() -> int:
                    help="не сохранять сырые срезы (только состояние для сравнения)")
     p.add_argument("--site-url", default="", help="ссылка на сайт радара для сообщений")
     p.add_argument("--every", type=int, default=0, help="повторять каждые N секунд")
+    p.add_argument("--top", type=int, default=0,
+                   help="дополнительно прислать текущий топ-N (даже без изменений)")
     p.add_argument("--dry-run", action="store_true", help="не отправлять, только напечатать")
     args = p.parse_args()
 

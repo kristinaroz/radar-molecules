@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: "17 */3 * * *"      # раз в 3 часа в :17 по UTC (GitHub может задерживать запуск)
   workflow_dispatch:           # кнопка «Run workflow» для ручного запуска
+    inputs:
+      top:
+        description: "Прислать текущий топ-N (0 — только изменения)"
+        default: "10"
 
 permissions:
   contents: write
@@ -27,7 +31,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python monitor.py --days 30 --keep 30 --save-every 24 --site-url "${{ vars.SITE_URL }}"
+        run: python monitor.py --days 30 --keep 30 --save-every 24 --site-url "${{ vars.SITE_URL }}" --top "${{ inputs.top || 0 }}"
       - name: Сохранить срезы и состояние
         run: |
           git config user.name "radar-bot"

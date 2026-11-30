@@ -125,3 +125,12 @@ def test_monitor_first_run_then_changes(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "Тревожные сигналы" in out and "watchinib" in out
     assert len(list(snapshots.SNAPSHOT_DIR.glob("srez_auto_*.json.gz"))) == 2
+
+
+def test_format_top_sends_current_leaders():
+    from radar import digest
+    state = {"A": {"score": 50, "track": "Лицензия", "areas": [], "url": "", "hidden": False},
+             "B": {"score": 80, "track": "Дженерик", "areas": ["Онкология"], "url": "", "hidden": False},
+             "C": {"score": 90, "track": "Лицензия", "areas": [], "url": "", "hidden": True}}
+    text = digest.format_top(state, n=2, total=3)
+    assert "1. <b>B</b>" in text and "2. <b>A</b>" in text and "C" not in text
