@@ -107,11 +107,10 @@
   "status": "не найдено"
  },
  "anti-tumor": {
-  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=anti-tumor&limit=10",
-  "fetched_at": "2026-11-30T14:07:57",
+  "fetched_at": "2026-11-30T16:21:09",
   "query": "anti-tumor",
   "sources": [],
-  "status": "недоступен"
+  "status": "не найдено"
  },
  "apatinib": {
   "action_type": "",
@@ -905,11 +904,84 @@
   "status": "не найдено"
  },
  "obinutuzumab": {
-  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=obinutuzumab&limit=10",
-  "fetched_at": "2026-11-30T14:07:52",
+  "action_type": "BINDING AGENT",
+  "chembl_id": "CHEMBL1743048",
+  "chembl_props": {
+   "alogp": null,
+   "aromatic_rings": null,
+   "full_molformula": null,
+   "full_mwt": null,
+   "hba": null,
+   "hbd": null,
+   "num_ro5_violations": null,
+   "psa": null,
+   "rtb": null
+  },
+  "fetched_at": "2026-11-30T16:20:55",
+  "first_approval": 2013,
+  "inchikey": null,
+  "indications": [
+   "Burkitts lymphoma",
+   "Cutaneous T-cell lymphoma",
+   "Hodgkins lymphoma",
+   "MALT lymphoma",
+   "Mantle cell lymphoma",
+   "Waldenstrom macroglobulinemia",
+   "acute lymphoblastic leukemia",
+   "autoimmune thrombocytopenic purpura",
+   "cancer",
+   "chronic lymphocytic leukemia",
+   "chronic renal failure syndrome",
+   "colorectal cancer",
+   "diffuse large B-cell lymphoma",
+   "focal segmental glomerulosclerosis",
+   "follicular lymphoma",
+   "glomerulonephritis",
+   "graft versus host disease",
+   "hairy cell leukemia",
+   "kidney disease",
+   "leukemia",
+   "lupus nephritis",
+   "lymphoid leukemia",
+   "lymphoma",
+   "marginal zone B-cell lymphoma",
+   "mycosis fungoides",
+   "neoplasm",
+   "neoplasm of mature B-cells",
+   "nephrotic syndrome",
+   "non-Hodgkins lymphoma",
+   "non-small cell lung carcinoma"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "B-lymphocyte antigen CD20 binding agent",
+  "molecule_type": "Antibody",
+  "pref_name": "OBINUTUZUMAB",
   "query": "obinutuzumab",
-  "sources": [],
-  "status": "недоступен"
+  "smiles": null,
+  "sources": [
+   "ChEMBL"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "AFUTUZUMAB",
+   "GA-101",
+   "GA101",
+   "Gazyva",
+   "Gazyvaro",
+   "HUMAB CD20",
+   "HUMAB<CD20>",
+   "HUMABCD20",
+   "Obinutuzumab",
+   "R-7159",
+   "RG-7159",
+   "RO 5072759",
+   "RO 5072759 HUMAB<CD20>",
+   "RO-5072759",
+   "RO-5072759 HUMAB CD20",
+   "RO-5072759 HUMAB<CD20>",
+   "Ro5072759"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1743048/"
  },
  "olanzapine": {
   "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=olanzapine&limit=10",
@@ -1094,10 +1166,9 @@
   "status": "ok"
  },
  "tslpr-cart nct07572136": {
-  "chembl_error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=20)",
-  "fetched_at": "2026-11-30T14:08:02",
+  "fetched_at": "2026-11-30T16:21:17",
   "query": "tslpr-cart nct07572136",
   "sources": [],
-  "status": "недоступен"
+  "status": "не найдено"
  }
 }
