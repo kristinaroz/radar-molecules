@@ -23,7 +23,8 @@ CELL_PATTERNS = re.compile(
     r"car[- ]?t\b|chimeric antigen receptor|car[- ]?nk|tcr[- ]?t|\btil\b|tumor[- ]infiltrating|"
     r"cell therapy|autologous|allogeneic|stem cell|mesenchymal|-cel\b|leucel|\bcel\b",
     re.IGNORECASE)
-BIOLOGIC_SUFFIX = re.compile(r"(mab|cept|kin|ase|tide|vec|gene)\b", re.IGNORECASE)
+# -bart, -mig, -tug — новые основы МНН антител (с 2022 года), например армоцибарт
+BIOLOGIC_SUFFIX = re.compile(r"(mab|cept|kin|ase|tide|vec|gene|bart|mig|tug)\b", re.IGNORECASE)
 
 RU_TO_LAT = {
     "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e", "ж": "zh",

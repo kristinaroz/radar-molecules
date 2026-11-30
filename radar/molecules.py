@@ -8,7 +8,7 @@
 """
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import defaultdict, Counter
 
 from .events import max_phase
 from .names import clean_name, is_biologic, is_cell_product, is_code_name, similar
@@ -158,6 +158,9 @@ def resolve(events: list[dict], inchikeys: dict[str, str] | None = None,
             "max_phase": max((max_phase(p) for p in phases), default=0),
             "conditions": sorted({c for e in evs for c in e["condition"]}),
             "sponsors": sorted({e["sponsor"] for e in evs if e["sponsor"]}),
+            "sponsor_counts": dict(Counter(e["sponsor"] for e in evs if e["sponsor"])),
+            "sponsor_sites": list({(x := e["sponsor_site"])["city"]: x
+                                   for e in evs if e.get("sponsor_site")}.values()),
             "industry": any(e["sponsor_class"] == "INDUSTRY" for e in evs),
             "event_types": sorted({e["event_type"] for e in evs}),
             "events": sorted({e["event_label"] for e in evs}),

@@ -18,6 +18,7 @@ from datetime import date
 from . import chem as chem_mod
 from .manual import yes
 from .patents import entry_year
+from . import places
 from .profile import (DEFAULT_PENALTIES, DEVELOPER_GEO_POINTS, HIGH_ACTIVITY_AREAS,
                       area_bonus, detect_areas)
 
@@ -72,17 +73,10 @@ def _approved(mol: dict, manual: dict) -> list[str]:
 
 
 def _developer_country(mol: dict, manual: dict) -> tuple[str, str]:
-    v = _m(manual, "developer_country")
-    if v:
-        return v.capitalize(), _kind(manual, "developer_country")
-    regs = set(mol["registries"])
-    if regs & {"ChiCTR", "CDE"} or mol["countries"] == ["Китай"]:
-        return "Китай", "оценка"
-    if regs & {"jRCT", "JPRN"} or mol["countries"] == ["Япония"]:
-        return "Япония", "оценка"
-    if "США" in mol["countries"]:
-        return "США", "оценка"
-    return "", "нет данных"
+    """Страна разработчика: ручные данные → спонсор-компания → место исследования спонсора
+    → реестры (подробно — radar/places.py)."""
+    d = places.resolve_developer(mol, manual)
+    return d["country"], d["kind"]
 
 
 # ---------------------------------------------------------------- треки
@@ -165,9 +159,12 @@ def track_license(mol, ctx) -> list[dict]:
                      "оценка"))
     else:
         out.append(C("Незанятая ниша в РФ", 0, 20, "альтернативы не проверены", "нет данных"))
-    country, kind = _developer_country(mol, manual)
+    dev = places.resolve_developer(mol, manual)
+    country, kind = dev["country"], dev["kind"]
+    where = ", ".join(x for x in (dev["company"], dev["city"]) if x)
     out.append(C("География разработчика", DEVELOPER_GEO_POINTS.get(country, 3 if country else 0),
-                 15, country or "страна не определена", kind))
+                 15, (f"{country}: {where} ({dev['basis']})" if where else
+                      f"{country} ({dev['basis']})") if country else "страна не определена", kind))
     if mol["is_biologic"]:
         out.append(C("Технологичность трансфера", 3, 10, "биопрепарат — нужна другая площадка",
                      "оценка"))
@@ -265,8 +262,9 @@ CRITERION_INFO = {
                            "Загрузите выгрузку ICTRP или расширьте период"),
     "Незанятая ниша в РФ": ("клинические рекомендации Минздрава + ГРЛС",
                             "Посчитайте альтернативы для когорты (rf_alternatives)"),
-    "География разработчика": ("реестры исследований или ручные данные",
-                               "Впишите страну разработчика (developer_country)"),
+    "География разработчика": ("спонсор исследования (справочник компаний), место "
+                               "исследования спонсора, реестры или ручные данные",
+                               "Впишите developer_company и developer_city (или developer_country)"),
     "Технологичность трансфера": ("тип молекулы (ChEMBL) и структура", ""),
     "Синтезируемость": ("структура из ChEMBL/PubChem или ручной SMILES",
                         "Нажмите «Дополнить из ChEMBL и PubChem» или впишите smiles"),
@@ -361,6 +359,9 @@ def score_molecule(mol: dict, *, grls: dict, manual: dict, orange: dict | None =
         "track_scores": {TRACKS[t]: v["score"] for t, v in tracks.items()},
         "tracks": tracks, "areas": areas, "bonus": b_pts, "bonus_note": b_note,
         "penalties": pens, "why": " · ".join(why), "chem": desc, "entry": ctx["entry"],
+        "developer": places.resolve_developer(mol, manual),
+        "developer_country": _developer_country(mol, manual)[0],
+        "developer_kind": _developer_country(mol, manual)[1],
         "completeness": tracks[best]["completeness"],
     }
 

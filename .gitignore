@@ -5,3 +5,5 @@ __pycache__/
 .pytest_cache/
 data/uploads/
 data/manual_log.csv
+# срезы «как на дату» ретроспективы тяжёлые; results.json — в репозитории
+data/backtest/*.json.gz

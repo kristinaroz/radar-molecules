@@ -117,7 +117,8 @@ def test_monitor_first_run_then_changes(monkeypatch, capsys):
         s["meta"]["sources"] = {"ctgov": {"status": "ok", "n": 1}}
         return s
     monkeypatch.setattr(snapshots, "collect", fake_collect)
-    monkeypatch.setattr(sys, "argv", ["monitor.py", "--enrich", "0", "--min-score", "0"])
+    monkeypatch.setattr(sys, "argv", ["monitor.py", "--enrich", "0", "--min-score", "0",
+                                      "--save-every", "0"])
     assert monitor.main() == 0
     assert "Радар молекул запущен" in capsys.readouterr().out
     assert monitor.main() == 0

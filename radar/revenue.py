@@ -76,3 +76,99 @@ def decision(revenue_rub: float, years_of_sales: int, launch_cost_rub: float) ->
     if ratio >= 1.0:
         return "Наблюдать", f"окупается с малым запасом ({ratio:.1f}×)"
     return "Снизить приоритет", f"не окупает затраты ({ratio:.1f}×)"
+
+
+# ---------------------------------------------------------------- точка перелома
+TAKE, WATCH = 1.5, 1.0            # пороги decision(): «Брать в работу» и «Наблюдать»
+
+
+def cumulative(a: Assumptions, window_end: int) -> float:
+    """Выручка базового сценария за окно продаж — то, что сравнивает decision()."""
+    return year_total(a)["revenue_rub"] * max(window_end - a.launch_year, 0)
+
+
+def ratio(a: Assumptions, cost: float, window_end: int) -> float:
+    return cumulative(a, window_end) / cost if cost else 0.0
+
+
+def _shift_launch(a: Assumptions, year: int) -> Assumptions:
+    """Другой год запуска; год бюджета сдвигается вместе с ним (тот же год после запуска)."""
+    return replace(a, launch_year=year, year=year + (a.year - a.launch_year))
+
+
+LEVERS = {   # параметр: (подпись, нижняя граница, верхняя граница)
+    "price_rub": ("Цена упаковки, ₽", 1.0, 50_000_000.0),
+    "share": ("Доля назначений", 0.0005, 1.0),
+    "new_patients_year": ("Подходящих пациентов в год", 1.0, 5_000_000.0),
+    "access": ("Доступ к терапии", 0.0005, 1.0),
+}
+
+
+def _solve(a: Assumptions, field: str, target: float, cost: float, window_end: int):
+    """Наименьшее значение параметра, при котором ratio ≥ target (выручка растёт с ним).
+    None — недостижимо в разумных границах."""
+    _, lo, hi = LEVERS[field]
+    if ratio(replace(a, **{field: hi}), cost, window_end) < target:
+        return None
+    if ratio(replace(a, **{field: lo}), cost, window_end) >= target:
+        return lo
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if ratio(replace(a, **{field: mid}), cost, window_end) >= target:
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+def latest_launch(a: Assumptions, target: float, cost: float, window_end: int,
+                  earliest: int | None = None) -> int | None:
+    """Самый поздний год запуска, при котором ещё ratio ≥ target."""
+    first = earliest or a.launch_year - 5
+    ok = [y for y in range(first, window_end + 1)
+          if ratio(_shift_launch(a, y), cost, window_end) >= target]
+    return max(ok) if ok else None
+
+
+def thresholds(a: Assumptions, cost: float, window_end: int) -> list[dict]:
+    """Для каждого рычага: текущее значение и значения, при которых вывод становится
+    «Брать в работу» (≥ 1,5× затрат) и «Наблюдать» (≥ 1,0×)."""
+    rows = []
+    for field, (label, _, _) in LEVERS.items():
+        rows.append({"field": field, "label": label, "current": getattr(a, field),
+                     "take": _solve(a, field, TAKE, cost, window_end),
+                     "watch": _solve(a, field, WATCH, cost, window_end)})
+    rows.append({"field": "launch_year", "label": "Год запуска (не позже)",
+                 "current": a.launch_year,
+                 "take": latest_launch(a, TAKE, cost, window_end),
+                 "watch": latest_launch(a, WATCH, cost, window_end)})
+    return rows
+
+
+def sensitivity(a: Assumptions, window_end: int, rel: float = 0.2) -> list[dict]:
+    """«Торнадо»: как меняется выручка за окно продаж, если сдвинуть одно допущение.
+    Строки отсортированы по размаху — сверху то, что влияет сильнее всего."""
+    base = cumulative(a, window_end)
+    variants = [
+        ("Цена упаковки", f"−{rel:.0%}", f"+{rel:.0%}",
+         replace(a, price_rub=a.price_rub * (1 - rel)), replace(a, price_rub=a.price_rub * (1 + rel))),
+        ("Доля назначений", f"−{rel:.0%}", f"+{rel:.0%}",
+         replace(a, share=a.share * (1 - rel)), replace(a, share=min(1.0, a.share * (1 + rel)))),
+        ("Подходящих пациентов", f"−{rel:.0%}", f"+{rel:.0%}",
+         replace(a, new_patients_year=a.new_patients_year * (1 - rel)),
+         replace(a, new_patients_year=a.new_patients_year * (1 + rel))),
+        ("Доступ к терапии", f"−{rel:.0%}", f"+{rel:.0%}",
+         replace(a, access=a.access * (1 - rel)), replace(a, access=min(1.0, a.access * (1 + rel)))),
+        ("Продолжают лечение", "−5 п.п.", "+5 п.п.",
+         replace(a, monthly_retention=max(0.0, a.monthly_retention - 0.05)),
+         replace(a, monthly_retention=min(0.99, a.monthly_retention + 0.05))),
+        ("Год запуска", "на год позже", "на год раньше",
+         _shift_launch(a, a.launch_year + 1), _shift_launch(a, a.launch_year - 1)),
+    ]
+    rows = []
+    for label, low_l, high_l, lo_a, hi_a in variants:
+        lo, hi = cumulative(lo_a, window_end), cumulative(hi_a, window_end)
+        rows.append({"label": label, "low_label": low_l, "high_label": high_l,
+                     "low": lo - base, "high": hi - base, "swing": abs(hi - lo)})
+    rows.sort(key=lambda r: -r["swing"])
+    return rows

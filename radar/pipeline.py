@@ -61,6 +61,7 @@ def run(snap: dict, *, grls_index: dict | None = None, manual_df=None, orange=No
         g = grls_mod.match(m["synonyms"], grls_index)
         m.update({"grls_note": g["grls_note"], "in_russia": g["in_russia"],
                   "analogs": g["analogs"], "manual": man, "auto": auto,
+                  "inn_ru": (g.get("grls") or {}).get("inn_ru", ""),
                   "mechanism": man.get("mechanism", {}).get("value") or auto.get("mechanism", ""),
                   "molecule_type": mtype or ("клеточный" if m["is_cell"] else
                                              "биопрепарат" if m["is_biologic"] else "")})

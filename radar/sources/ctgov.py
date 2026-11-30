@@ -9,6 +9,7 @@ from datetime import date
 
 import requests
 
+from .. import places
 from ..events import in_period, iso, make_event, normalize_phase
 from ..names import extract_products, is_comparator, paren_synonyms
 
@@ -20,10 +21,12 @@ STATUS_EVENT = {"TERMINATED": "stopped", "SUSPENDED": "suspended", "WITHDRAWN": 
 
 
 def build_query(start: date, end: date, phases: list[str], countries: list[str] | None = None,
-                condition: str = "", intervention: str = "") -> dict:
-    """Записи нужных фаз, обновлённые в период, с местом проведения в выбранных странах."""
+                condition: str = "", intervention: str = "",
+                date_field: str = "LastUpdatePostDate") -> dict:
+    """Записи нужных фаз, обновлённые в период, с местом проведения в выбранных странах.
+    date_field="StudyFirstPostDate" — записи, впервые опубликованные в период (ретроспектива)."""
     advanced = (f"AREA[Phase]({' OR '.join(phases)}) "
-                f"AND AREA[LastUpdatePostDate]RANGE[{start.isoformat()},{end.isoformat()}]")
+                f"AND AREA[{date_field}]RANGE[{start.isoformat()},{end.isoformat()}]")
     params = {"filter.advanced": advanced, "pageSize": 100}
     if countries:
         params["query.locn"] = " OR ".join(f'"{CT_COUNTRY.get(c, c)}"' for c in countries)
@@ -75,8 +78,11 @@ def prune(study: dict) -> dict:
     ps = study.get("protocolSection", {})
     out = {k: ps[k] for k in KEEP_MODULES if k in ps}
     locs = (ps.get("contactsLocationsModule") or {}).get("locations") or []
-    out["contactsLocationsModule"] = {"locations": [{"country": c} for c in
-                                                    sorted({x.get("country", "") for x in locs})]}
+    lead = _get(ps, "sponsorCollaboratorsModule", "leadSponsor", "name", default="")
+    out["contactsLocationsModule"] = {
+        "locations": [{"country": c} for c in sorted({x.get("country", "") for x in locs})],
+        # места, где исследование ведёт сам спонсор: город и координаты разработчика
+        "sponsorSites": places.sponsor_sites(lead, locs)}
     return {"protocolSection": out, "hasResults": study.get("hasResults", False)}
 
 
@@ -122,6 +128,12 @@ def to_events(studies: list[dict], start: date, end: date, loaded_at: str) -> li
         allocation = _get(design, "designInfo", "allocation")
         countries = [loc.get("country", "") for loc in
                      _get(ps, "contactsLocationsModule", "locations", default=[]) or []]
+        lead = _get(ps, "sponsorCollaboratorsModule", "leadSponsor", "name", default="")
+        clm = _get(ps, "contactsLocationsModule", default={}) or {}
+        sites = clm.get("sponsorSites")
+        if sites is None:          # срез старой версии или запись без сжатия
+            sites = places.sponsor_sites(lead, clm.get("locations") or [])
+        site = {**sites[0], "sponsor": lead} if sites else None
         for itv in _get(ps, "armsInterventionsModule", "interventions", default=[]) or []:
             text = itv.get("name", "")
             if itv.get("type") not in DRUG_TYPES or is_comparator(text):
@@ -135,7 +147,7 @@ def to_events(studies: list[dict], start: date, end: date, loaded_at: str) -> li
                     # синонимы из записи относятся ко всему вмешательству — только если продукт один
                     synonyms=((itv.get("otherNames", []) or []) + paren_synonyms(text))
                     if len(products) == 1 else [],
-                    intervention_type=itv.get("type", ""),
+                    intervention_type=itv.get("type", ""), sponsor_site=site,
                     event_type=etype, event_date=iso(edate),
                     published_date=iso(_get(ps, "statusModule", "lastUpdatePostDateStruct", "date")),
                     loaded_at=loaded_at,

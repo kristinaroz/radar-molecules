@@ -15,6 +15,7 @@ EVENT_FIELDS = {
     "descriptive": False,    # описательное название («CD19 CAR-T»), а не конкретный продукт
     "synonyms": [],          # другие названия из той же записи
     "intervention_type": "", # DRUG / BIOLOGICAL / GENETIC / CELL / ...
+    "sponsor_site": None,    # место исследования = сам спонсор: {city, country, lat, lon, facility}
     "event_type": "",        # код события, см. EVENT_TYPES
     "event_label": "",       # подпись для людей
     "negative": False,       # отрицательное событие (понижает приоритет, запись не удаляется)

@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import github_sync
+
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 STORE = DATA_DIR / "manual_inputs.csv"
 LOG = DATA_DIR / "manual_log.csv"
@@ -21,6 +23,8 @@ FIELDS = {
     "rf_alternatives": "Число альтернатив в РФ для той же когорты",
     "ru_partner": "Права на РФ уже отданы партнёру: да / нет",
     "developer_country": "Страна разработчика: Китай / Япония / США / другая",
+    "developer_city": "Город разработчика (англ. или рус.: Shanghai / Шанхай) — точка на глобусе",
+    "developer_company": "Компания-разработчик",
     "smiles": "SMILES структуры (из PubChem или ChEMBL)",
     "inchikey": "InChIKey (если нет SMILES)",
     "api_manufacturers_rf": "Число производителей готовой формы в РФ (спрос на АФС)",
@@ -39,7 +43,29 @@ FIELDS = {
 }
 
 
+CLOUD_LOG = "data/manual_log_cloud.csv"     # журнал правок облачного сайта (в репозитории)
+_pulled_at = 0.0
+
+
+def _pull_from_github(max_age_s: float = 30) -> None:
+    """В облаке: свежая таблица ручных данных из репозитория (не чаще раза в 30 с)."""
+    global _pulled_at
+    import time
+    if time.time() - _pulled_at < max_age_s:
+        return
+    try:
+        text, _ = github_sync.get_file("data/manual_inputs.csv")
+        if text is not None:
+            DATA_DIR.mkdir(parents=True, exist_ok=True)
+            STORE.write_text(text, encoding="utf-8")
+        _pulled_at = time.time()
+    except Exception as e:                    # сеть: работаем с тем, что есть на диске
+        print(f"Ручные данные с GitHub не загрузились: {e}", flush=True)
+
+
 def load() -> pd.DataFrame:
+    if github_sync.enabled():
+        _pull_from_github()
     if STORE.exists():
         df = pd.read_csv(STORE, dtype=str).fillna("")
         return df.reindex(columns=COLUMNS, fill_value="")
@@ -66,7 +92,20 @@ def save(df: pd.DataFrame) -> int:
     if changes:
         log = pd.DataFrame(changes)
         log.to_csv(LOG, mode="a", header=not LOG.exists(), index=False)
+        if github_sync.enabled():
+            _push_to_github(log, len(changes))
     return len(changes)
+
+
+def _push_to_github(log: pd.DataFrame, n: int) -> None:
+    """В облаке: таблица и журнал правок уходят коммитом в репозиторий — общие для всех."""
+    global _pulled_at
+    msg = f"Ручные данные: {n} правок с сайта"
+    github_sync.put_file("data/manual_inputs.csv", STORE.read_text(encoding="utf-8"), msg)
+    old_log, _ = github_sync.get_file(CLOUD_LOG)
+    add = log.to_csv(index=False, header=old_log is None)
+    github_sync.put_file(CLOUD_LOG, (old_log or "") + add, msg + " (журнал)")
+    _pulled_at = 0.0
 
 
 def set_value(molecule: str, field: str, value: str, source: str = "", kind: str = "оценка"):
@@ -88,7 +127,12 @@ def as_dict(df: pd.DataFrame) -> dict[str, dict[str, dict]]:
 
 
 def log_count() -> int:
-    return len(pd.read_csv(LOG)) if LOG.exists() else 0
+    """Ручных правок всего: журнал этого компьютера + журнал облачного сайта (если есть)."""
+    n = 0
+    for p in (LOG, DATA_DIR / "manual_log_cloud.csv"):
+        if p.exists() and not (github_sync.enabled() and p == LOG):
+            n += len(pd.read_csv(p))
+    return n
 
 
 def yes(v) -> bool | None:

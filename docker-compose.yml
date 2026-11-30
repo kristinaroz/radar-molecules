@@ -12,7 +12,7 @@ services:
 
   monitor:
     build: .
-    command: python monitor.py --every 3600 --days 30 --keep 48
+    command: python monitor.py --every 3600 --days 30 --keep 30 --save-every 24
     env_file: .env
     volumes:
       - ./data:/app/data

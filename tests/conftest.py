@@ -16,4 +16,6 @@ def isolated_data(tmp_path, monkeypatch):
     monkeypatch.setattr(manual, "LOG", tmp_path / "manual_log.csv")
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
+    for k in ("RADAR_GITHUB_TOKEN", "RADAR_GITHUB_REPO", "RADAR_GITHUB_BRANCH"):
+        monkeypatch.delenv(k, raising=False)
     yield tmp_path
