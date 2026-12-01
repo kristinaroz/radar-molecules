@@ -5,6 +5,8 @@ ORIG = одобрение нового препарата, SUPPL класса EF
 """
 from __future__ import annotations
 
+import os
+import time
 from datetime import date
 
 import requests
@@ -20,13 +22,35 @@ def build_query(start: date, end: date) -> dict:
     return {"search": f"submissions.submission_status_date:{rng}", "limit": 100}
 
 
+def _get(params: dict, timeout: int, tries: int = 3) -> requests.Response:
+    """Запрос с повтором: openFDA часто отвечает 429 (лимит запросов) или 5xx на общих IP
+    облаков. Ключ OPENFDA_API_KEY (бесплатный, open.fda.gov) поднимает лимит до 120 000 в сутки."""
+    key = os.environ.get("OPENFDA_API_KEY", "").strip()
+    if key:
+        params = {**params, "api_key": key}
+    for i in range(tries):
+        try:
+            resp = requests.get(API_URL, params=params, timeout=timeout)
+        except requests.RequestException:
+            if i == tries - 1:
+                raise
+        else:
+            if resp.status_code not in (429, 500, 502, 503, 504) or i == tries - 1:
+                return resp
+        time.sleep(5 * (i + 1))
+    return resp
+
+
 def fetch(params: dict, max_records: int = 1000, timeout: int = 60) -> list[dict]:
     results: list[dict] = []
     skip = 0
     while len(results) < max_records:
-        resp = requests.get(API_URL, params={**params, "skip": skip}, timeout=timeout)
+        resp = _get({**params, "skip": skip}, timeout)
         if resp.status_code == 404:      # openFDA отвечает 404, когда ничего не найдено
             break
+        if resp.status_code == 429:
+            raise RuntimeError("openFDA: превышен лимит запросов (429) — задайте OPENFDA_API_KEY "
+                               "или повторите позже")
         resp.raise_for_status()
         batch = resp.json().get("results", [])
         results.extend(batch)

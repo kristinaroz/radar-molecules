@@ -83,10 +83,11 @@ TAKE, WATCH = 1.5, 1.0            # пороги decision(): «Брать в р�
 
 
 def cumulative(a: Assumptions, window_end: int) -> float:
-    """Выручка за окно продаж: сумма по годам от запуска до window_end (не включая его),
-    с медленным первым годом — пациенты на терапии накапливаются помесячно."""
+    """Выручка за окно продаж: сумма по годам от запуска до window_end включительно
+    («окно до 2037» = 2037 год входит), с медленным первым годом — пациенты на терапии
+    накапливаются помесячно. Так же считают досье и таблица «Расчёт выручки в РФ»."""
     return sum(year_total(replace(a, year=y))["revenue_rub"]
-               for y in range(a.launch_year, max(window_end, a.launch_year)))
+               for y in range(a.launch_year, max(window_end + 1, a.launch_year)))
 
 
 def verdict(r: float) -> tuple[str, str]:

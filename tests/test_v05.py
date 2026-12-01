@@ -86,7 +86,7 @@ def test_window_revenue_counts_slow_first_year():
     y1 = revenue.year_total(replace(a, year=2029))["revenue_rub"]
     steady = revenue.year_total(a)["revenue_rub"]
     assert y1 < steady
-    assert revenue.cumulative(a, 2031) == y1 + revenue.year_total(replace(a, year=2030))["revenue_rub"]
+    assert revenue.cumulative(a, 2030) == y1 + revenue.year_total(replace(a, year=2030))["revenue_rub"]
 
 
 # ------------------------------------------------------------ ссылки и досье в Word

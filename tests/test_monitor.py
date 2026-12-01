@@ -133,4 +133,10 @@ def test_format_top_sends_current_leaders():
              "B": {"score": 80, "track": "Дженерик", "areas": ["Онкология"], "url": "", "hidden": False},
              "C": {"score": 90, "track": "Лицензия", "areas": [], "url": "", "hidden": True}}
     text = digest.format_top(state, n=2, total=3)
-    assert "1. <b>B</b>" in text and "2. <b>A</b>" in text and "C" not in text
+    assert "1. ✴️ <b>B</b> — 80, перспективно" in text and "2. 🔸 <b>A</b>" in text
+    assert "<b>C</b>" not in text and "Шкала: ✅ 90–100" in text
+
+
+def test_badge_bounds():
+    from radar import digest
+    assert [digest.badge(s)[0] for s in (95, 90, 89.9, 70, 55, 10)] == ["✅", "✅", "✴️", "✴️", "🔸", "⚪"]

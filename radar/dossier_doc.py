@@ -235,15 +235,19 @@ def _pdm_section(doc, r: dict) -> None:
     _table(doc, ["Шкала", "Точка", "Диапазон", "Полнота", "Ранг-балл"], [
         ["P · клиническая перспективность", _f(P["pre"]), f"{_f(P['lower'])}–{_f(P['upper'])}",
          f"{_f(P['coverage'], 0)}%", _f(P["rank"])],
-        ["D · достоверность (RoB 2, GRADE)", _f(D["point"]), f"{_f(D['lower'])}–{_f(D['upper'])}",
-         "—", "—"],
+        ["D · достоверность (RoB 2, GRADE)",
+         _f(D["point"]) if D["point"] is not None else
+         (f"≈ {_f(D['approx'])}" if D.get("approx") is not None else "—"),
+         f"{_f(D['lower'])}–{_f(D['upper'])}",
+         "предварительно" if D.get("preliminary") else "—", "—"],
         ["M · рынок РФ", _f(M["pre"]), f"{_f(M['lower'])}–{_f(M['upper'])}",
          f"{_f(M['coverage'], 0)}%", _f(M["rank"])]], [5.4, 2.2, 3.2, 2.4, 2.4])
     rows = []
     for g, o in D["outcomes"].items():
         if o["grade"] or o["rob"]["overall"]:
+            gr = GRADE_RU.get(o["grade"], "—") + (" (предв.)" if o.get("grade_preliminary") else "")
             rows.append([o["outcome"] or g, (o["trial"] or {}).get("id", "—"), o["tool"]["tool"] or "—",
-                         o["rob"]["overall"] or "—", GRADE_RU.get(o["grade"], "—"),
+                         o["rob"]["overall"] or "—", gr,
                          f"{_f(o['lower'])}–{_f(o['upper'])}" if o["lower"] is not None else "—"])
     if rows:
         _table(doc, ["Исход", "Исследование", "Инструмент", "RoB 2", "GRADE", "Диапазон D"], rows,

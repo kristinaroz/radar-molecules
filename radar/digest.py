@@ -91,12 +91,27 @@ def changes(old: dict, new: dict, *, min_score: float = 40, min_change: float = 
     return out
 
 
+SCALE = [(90, "✅", "очень перспективно"), (70, "✴️", "перспективно"),
+         (50, "🔸", "умеренно"), (0, "⚪", "низкий приоритет")]
+
+
+def badge(score: float) -> tuple[str, str]:
+    """Значок и словесная категория балла: ✅ 90–100, ✴️ 70–89, 🔸 50–69, ⚪ 0–49."""
+    return next((e, w) for cut, e, w in SCALE if score >= cut)
+
+
+def legend() -> str:
+    bounds = ["90–100", "70–89", "50–69", "0–49"]
+    return "Шкала: " + " · ".join(f"{e} {b} {w}" for (_, e, w), b in zip(SCALE, bounds))
+
+
 def _line(it: dict) -> str:
     areas = f", {', '.join(it['areas'])}" if it["areas"] else ""
     move = f"{it['old']:g} → {it['score']:g}" if "old" in it else f"{it['score']:g} баллов"
     link = f' · <a href="{html.escape(it["url"])}">источник</a>' if it["url"] else ""
     why = f"\n   {html.escape(it['reason'])}" if it["reason"] else ""
-    return (f"• <b>{html.escape(it['name'])}</b> — {move} ({html.escape(it['track'])}"
+    e, w = badge(it["score"])
+    return (f"{e} <b>{html.escape(it['name'])}</b> — {move}, {w} ({html.escape(it['track'])}"
             f"{html.escape(areas)}){link}{why}")
 
 
@@ -116,6 +131,7 @@ def format_message(ch: dict, *, total: int, sources: dict, site_url: str = "",
     bad = [k for k, v in sources.items() if v.get("status") != "ok"]
     lines.append(f"\nВсего молекул в срезе: {total}"
                  + (f" · недоступны: {', '.join(bad)}" if bad else ""))
+    lines.append(f"<i>{legend()}</i>")
     if site_url:
         lines.append(f'<a href="{html.escape(site_url)}">Открыть радар</a>')
     return "\n".join(lines)
@@ -129,9 +145,11 @@ def format_top(state: dict, *, n: int = 10, total: int, site_url: str = "") -> s
     for i, it in enumerate(items[:n], 1):
         areas = f", {', '.join(it['areas'])}" if it["areas"] else ""
         link = f' · <a href="{html.escape(it["url"])}">источник</a>' if it["url"] else ""
-        lines.append(f"{i}. <b>{html.escape(it['name'])}</b> — {it['score']:g} "
+        e, w = badge(it["score"])
+        lines.append(f"{i}. {e} <b>{html.escape(it['name'])}</b> — {it['score']:g}, {w} "
                      f"({html.escape(it['track'])}{html.escape(areas)}){link}")
     lines.append(f"\nВсего молекул в срезе: {total}")
+    lines.append(f"<i>{legend()}</i>")
     if site_url:
         lines.append(f'<a href="{html.escape(site_url)}">Открыть радар</a>')
     return "\n".join(lines)

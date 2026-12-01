@@ -12,13 +12,15 @@ STATUS_COLORS = {"данные": ("#EAF3EC", "#2D6A3E"), "наблюдение":
 
 CSS = """
 <style>
-html { font-size: 18px; }
-.block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1180px; }
+html { font-size: 19px; }
+.stMarkdown p, .stMarkdown li { font-size: 1rem; }
+[data-testid="stExpander"] summary p { font-size: 1rem; font-weight: 600; color: #26313D; }
+.block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1240px; }
 h1, h2, h3 { color: #26313D; letter-spacing: -0.01em; }
 p, li, label, .stMarkdown { line-height: 1.6; }
 [data-testid="stSidebar"] { background: #F4F6F8; border-right: 1px solid #E6EAEE; }
 [data-testid="stSidebar"] * { font-size: 0.95rem; }
-button[data-baseweb="tab"] p { font-size: 1rem; }
+button[data-baseweb="tab"] p { font-size: 1.05rem; font-weight: 500; }
 
 .hero { padding: 6px 0 18px 0; margin-bottom: 8px; border-bottom: 1px solid #E6EAEE; }
 .hero h1 { font-size: 1.75rem; font-weight: 600; margin: 0; }
@@ -26,10 +28,10 @@ button[data-baseweb="tab"] p { font-size: 1rem; }
 
 .kpi { background: #FFFFFF; border: 1px solid #E6EAEE; border-radius: 16px;
        padding: 14px 16px; height: 100%; }
-.kpi .l { font-size: 0.82rem; color: #6A7684; }
+.kpi .l { font-size: 0.85rem; color: #6A7684; }
 .kpi .v { font-size: 1.6rem; font-weight: 600; color: #26313D; margin-top: 2px; }
 
-.card { background: #FFFFFF; border: 1px solid #E6EAEE; border-radius: 18px;
+.card { background: #FFFFFF; border: 1px solid #E6EAEE; border-radius: 16px;
         padding: 18px 20px; margin-bottom: 12px; }
 .card .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .card .rank { color: #9AA4AF; font-size: 0.95rem; width: 22px; }
@@ -39,19 +41,20 @@ button[data-baseweb="tab"] p { font-size: 1rem; }
 .bar { height: 6px; background: #EDF1F5; border-radius: 4px; margin-top: 12px; }
 .bar > div { height: 6px; background: #9DB6CE; border-radius: 4px; }
 
-.badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.82rem;
+.badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.85rem;
          font-weight: 500; margin-right: 4px; }
-.chip { display: inline-block; padding: 2px 9px; border-radius: 8px; font-size: 0.8rem;
+.chip { display: inline-block; padding: 2px 9px; border-radius: 8px; font-size: 0.85rem;
         background: #F3F5F7; color: #5A6573; margin-right: 4px; }
 .chip.neg { background: #F9ECEC; color: #8E3434; }
-.section-title { font-size: 1.15rem; font-weight: 600; margin: 18px 0 8px; color: #26313D; }
-.soft { color: #6A7684; font-size: 0.92rem; }
+.section-title { font-size: 1.2rem; font-weight: 600; margin: 26px 0 10px; color: #26313D; }
+.intro { color: #4A5664; font-size: 1rem; margin: 4px 0 14px; max-width: 900px; }
+.soft { color: #6A7684; font-size: 0.95rem; }
 
 table.crit { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 table.crit td { padding: 10px 8px; border-bottom: 1px solid #EEF1F4; vertical-align: top; }
 table.crit td.pts { white-space: nowrap; }
-table.crit .src { color: #8A94A0; font-size: 0.82rem; }
-table.crit .hint { color: #8A6214; font-size: 0.82rem; }
+table.crit .src { color: #8A94A0; font-size: 0.85rem; }
+table.crit .hint { color: #8A6214; font-size: 0.85rem; }
 </style>
 """
 
@@ -148,7 +151,7 @@ CSS_EXTRA = """
 .sbar > div { height: 14px; }
 .sbar.mini { height: 8px; border-radius: 4px; margin-top: 12px; }
 .sbar.mini > div { height: 8px; }
-.slegend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 0.82rem;
+.slegend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 0.85rem;
            color: #5A6573; }
 .slegend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px;
              margin-right: 5px; vertical-align: -1px; }
@@ -159,18 +162,18 @@ CSS_EXTRA = """
 .tor .neg { display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
 .tor .pos { display: flex; justify-content: flex-start; align-items: center; gap: 6px; }
 .tor .b { height: 14px; border-radius: 3px; }
-.tor .v { font-size: 0.78rem; color: #6A7684; white-space: nowrap; }
+.tor .v { font-size: 0.85rem; color: #6A7684; white-space: nowrap; }
 .tor .mid { border-left: 1px solid #C9D3DD; }
 .flip { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .flip td, .flip th { padding: 8px 8px; border-bottom: 1px solid #EEF1F4; text-align: left; }
-.flip th { color: #6A7684; font-weight: 500; font-size: 0.82rem; }
+.flip th { color: #6A7684; font-weight: 500; font-size: 0.85rem; }
 .cmp { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .cmp td { padding: 8px 8px; border-bottom: 1px solid #EEF1F4; vertical-align: top; width: 40%; }
 .cmp td.k { width: 20%; color: #6A7684; font-size: 0.85rem; }
 .cmp td.win { background: #F3F7FB; }
 .links a { display: inline-block; margin: 0 8px 6px 0; padding: 4px 10px; border-radius: 8px;
            background: #F3F5F7; color: #2F4A66; text-decoration: none; font-size: 0.85rem; }
-.links .g { font-size: 0.8rem; color: #8A94A0; margin: 6px 0 4px; }
+.links .g { font-size: 0.85rem; color: #8A94A0; margin: 6px 0 4px; }
 </style>
 """
 
@@ -244,7 +247,7 @@ def links_block(links: list[dict]) -> str:
 # ===================================================================== шкалы P · D · M
 CSS_EVIDENCE = """
 <style>
-.scale { background:#FFF; border:1px solid #E6EAEE; border-radius:18px; padding:16px 18px; height:100%; }
+.scale { background:#FFF; border:1px solid #E6EAEE; border-radius:16px; padding:16px 18px; height:100%; }
 .scale .t { font-size:0.85rem; color:#6A7684; }
 .scale .v { font-size:1.7rem; font-weight:700; color:#1F2A36; margin-top:2px; }
 .scale .v small { font-size:0.9rem; font-weight:500; color:#6A7684; }
@@ -253,11 +256,11 @@ CSS_EVIDENCE = """
 .ibar .r { position:absolute; top:0; height:12px; background:#9DB6CE; border-radius:6px; }
 .ibar .p { position:absolute; top:-3px; width:3px; height:18px; background:#1F2A36; border-radius:2px; }
 .ibar .c { position:absolute; top:-3px; width:1px; height:18px; background:#C26A3D; opacity:.7; }
-.iaxis { display:flex; justify-content:space-between; font-size:0.72rem; color:#9AA4AF; margin-top:3px; }
-.rec { border-radius:18px; padding:16px 20px; margin:12px 0; }
+.iaxis { display:flex; justify-content:space-between; font-size:0.85rem; color:#9AA4AF; margin-top:3px; }
+.rec { border-radius:16px; padding:16px 20px; margin:12px 0; }
 .rec .h { font-size:1.2rem; font-weight:700; }
 .rec ul { margin:6px 0 0 0; padding-left:20px; font-size:0.9rem; }
-.st { display:inline-block; padding:1px 8px; border-radius:7px; font-size:0.76rem; }
+.st { display:inline-block; padding:1px 8px; border-radius:7px; font-size:0.85rem; }
 </style>
 """
 STATUS_STYLE = {"FACT": ("#E6F2EA", "#2E6B45"), "CALCULATED": ("#E6EEF7", "#2F4A66"),
@@ -287,13 +290,18 @@ def fnum(v, nd=1) -> str:
     return "—" if v is None else f"{v:.{nd}f}".replace(".", ",")
 
 
-def scale_card(title: str, point, lo, hi, lines: list[str], cuts=(), note: str = "") -> str:
-    val = (f"{fnum(point)} <small>/ 100</small>" if point is not None
-           else "нет точки <small>— только диапазон</small>")
+def scale_card(title: str, point, lo, hi, lines: list[str], cuts=(), note: str = "",
+               approx=None) -> str:
+    if point is not None:
+        val = f"{fnum(point)} <small>/ 100</small>"
+    elif approx is not None:
+        val = f"≈ {fnum(approx)} <small>/ 100 · {fnum(lo, 0)}–{fnum(hi, 0)}</small>"
+    else:
+        val = "нет оценки <small>— диапазон 0–100</small>"
     rng = f"диапазон {fnum(lo)}–{fnum(hi)}" if lo is not None else "диапазон 0–100: не оценено"
     body = "<br>".join([rng] + lines)
     return (f'<div class="scale"><div class="t">{esc(title)}</div><div class="v">{val}</div>'
-            f'{interval_bar(lo, hi, point, cuts)}<div class="m">{body}'
+            f'{interval_bar(lo, hi, point if point is not None else approx, cuts)}<div class="m">{body}'
             + (f'<br><span style="color:#8A6214">{esc(note)}</span>' if note else "")
             + "</div></div>")
 

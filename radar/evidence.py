@@ -288,6 +288,25 @@ def key_trial(mol: dict) -> dict | None:
     return max(trials, key=rank) if trials else None
 
 
+def auto_domain(domain: str, trial: dict | None, tool: dict) -> tuple[str, str]:
+    """Домен GRADE, который можно предварительно оценить по записи реестра.
+    Возвращает (суждение, почему) или ("", "") — домен остаётся неизвестным (расширяет диапазон)."""
+    if not trial:
+        return "", ""
+    n = trial.get("enrollment") or 0
+    if domain == "R":
+        if tool["tool"] == "неприменим":
+            return "серьёзные", "одногрупповое: нет контрольной группы"
+        if tool["tool"] == "ROBINS-I":
+            return "серьёзные", "нерандомизированное сравнение: риск смешивания"
+    if domain == "I":
+        if n and n < 100:
+            return "серьёзные", f"мало участников (n={n}): широкий доверительный интервал"
+        if n >= 300 and trial.get("randomized"):
+            return "нет серьёзных", f"крупное РКИ (n={n})"
+    return "", ""
+
+
 def outcome_credibility(group: str, store: dict, mol: dict) -> dict:
     """Один исход: категория GRADE эксперта + домены → [D_l; D_u] (Протокол, ф. 10–11)."""
     def val(k):
@@ -301,11 +320,20 @@ def outcome_credibility(group: str, store: dict, mol: dict) -> dict:
     grade = val("grade") or None
     if grade not in GRADE_LEVELS:
         grade = None
+    # Эксперт ещё не оценил исход → предварительная оценка по записи реестра: стартовый
+    # уровень GRADE по дизайну и домены, которые видны из реестра. Это диапазон, не точка.
+    grade_auto = grade is None and tool["start"] is not None
+    if grade_auto:
+        grade = tool["start"]
+        if grade == "High" and not (trial or {}).get("has_results"):
+            grade = "Moderate"      # РКИ без опубликованных в реестре результатов — на уровень ниже
     q_items = []
     for d, name, w in GRADE_DOMAINS:
-        j = val(d)
+        j, why = val(d), ""
+        if not j and grade_auto:
+            j, why = auto_domain(d, trial, tool)
         q_items.append({"id": d, "name": name, "weight": w, "judgement": j or None,
-                        "q": GRADE_JUDGE.get(j)})
+                        "q": GRADE_JUDGE.get(j), "auto": bool(why), "why": why})
     known = [x for x in q_items if x["q"] is not None]
     ql = sum(x["weight"] * x["q"] for x in known)
     qu = ql + 100 * sum(x["weight"] for x in q_items if x["q"] is None)
@@ -319,7 +347,7 @@ def outcome_credibility(group: str, store: dict, mol: dict) -> dict:
     return {"group": group, "outcome": val("outcome") or (trial or {}).get("primary_outcome", ""),
             "trial": trial, "tool": tool, "rob": rob,
             "rob_domains": {d: val(f"rob.{d}") or None for d, _ in ROB_DOMAINS},
-            "grade": grade, "grade_preliminary": grade is None and tool["start"] is not None,
+            "grade": grade, "grade_preliminary": grade_auto,
             "domains": q_items, "Ql": ql, "Qu": qu, "coverage": cov,
             "lower": dl, "upper": du, "point": point}
 
@@ -333,11 +361,21 @@ def credibility(mol: dict, store: dict) -> dict:
     point = (sum(b * outs[g]["point"] for g, _, b in GROUPS)
              if all(outs[g]["point"] is not None for g, _, _ in GROUPS) else None)
     missing = [name for g, name, _ in GROUPS if outs[g]["grade"] is None]
-    return {"outcomes": outs, "lower": lo, "upper": hi, "point": point,
-            "missing_groups": missing,
-            "note": ("сводная точка не выводится: не оценены — " + "; ".join(missing))
-            if missing else ("" if point is not None else
-                             "сводная точка не выводится: домены GRADE оценены не полностью")}
+    prelim = [name for g, name, _ in GROUPS if outs[g]["grade_preliminary"]]
+    known = len(missing) < len(GROUPS)
+    approx = point if point is not None else ((lo + hi) / 2 if known else None)
+    if point is not None:
+        note = ""
+    elif not known:
+        note = "нет исследований для оценки — диапазон 0–100"
+    elif prelim:
+        note = ("≈ середина диапазона, предварительно: уровень GRADE взят по дизайну "
+                "исследования из реестра, домены — по числу участников и наличию контроля. "
+                "Точное значение ставит эксперт (RoB 2 / GRADE)")
+    else:
+        note = "≈ середина диапазона: домены GRADE оценены не полностью"
+    return {"outcomes": outs, "lower": lo, "upper": hi, "point": point, "approx": approx,
+            "preliminary": bool(prelim), "missing_groups": missing, "note": note}
 
 
 # ===================================================================== M: рынок РФ
@@ -517,14 +555,19 @@ def recommendation(P: dict, D: dict, M: dict) -> dict:
     p_cat = _band(P["pre"], P["pre"], (45, 70)) if P["pre"] is not None else None
     d_cat = (_band(D["point"], D["point"], (50, 75)) if D["point"] is not None
              else _band(D["lower"], D["upper"], (50, 75)))
+    d_approx = False
+    if d_cat is None and D.get("approx") is not None:       # интервал пересекает порог
+        d_cat, d_approx = _band(D["approx"], D["approx"], (50, 75)), True
     if d_cat is None:
         reasons.append("достоверность не определена: " + (D["note"] or "интервал пересекает пороги"))
     if reasons or p_cat is None:
         return {"category": "Экспертная проверка / сбор данных", "p_cat": p_cat, "d_cat": d_cat,
                 "reasons": reasons or ["P не рассчитана"], "market": M.get("band"),
                 "market_flags": M["flags"]}
-    return {"category": MATRIX[(d_cat, p_cat)], "p_cat": p_cat, "d_cat": d_cat, "reasons": [],
-            "market": M.get("band"), "market_flags": M["flags"]}
+    notes = ["достоверность приблизительная (середина диапазона) — уточнить RoB 2 / GRADE"] \
+        if d_approx or D.get("preliminary") else []
+    return {"category": MATRIX[(d_cat, p_cat)], "p_cat": p_cat, "d_cat": d_cat, "reasons": notes,
+            "market": M.get("band"), "market_flags": M["flags"], "preliminary": bool(notes)}
 
 
 def evaluate(mol: dict, store_rows: dict, all_mols: list[dict] | None = None,
