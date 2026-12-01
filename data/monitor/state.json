@@ -135,6 +135,22 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT06991738"
  },
+ "177lu-pnt2002": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06322576|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 23.6,
+  "synonyms": [
+   "177lu psma",
+   "177lu-pnt2002"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06322576"
+ },
  "177lu-psma-617": {
   "areas": [
    "Онкология"
@@ -235,6 +251,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07169630"
  },
+ "1r 4s": {
+  "areas": [],
+  "events": [
+   "NCT07965711|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "1r 4s",
+   "lb100",
+   "pp2a inhibitor lb-100"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07965711"
+ },
  "20-valent pneumococcal conjugate vaccine · NCT07573462": {
   "areas": [],
   "events": [
@@ -303,6 +334,25 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07954843"
  },
+ "4-demethoxydaunomycin": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT03330821|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "4-demethoxydaunomycin",
+   "4-demethoxydaunorubicin",
+   "4-dmdr",
+   "idarubicin"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT03330821"
+ },
  "5-fluorouracil": {
   "areas": [
    "Онкология"
@@ -310,16 +360,20 @@
   "events": [
    "NCT00082706|Результаты",
    "NCT03899155|Обновление записи",
+   "NCT04361708|Обновление записи",
+   "NCT05379595|Обновление записи",
    "NCT05412082|Обновление записи",
    "NCT06469944|Обновление записи",
    "NCT06586515|Обновление записи",
+   "NCT06662786|Обновление записи",
    "NCT06770582|Обновление записи",
    "NCT06780111|Обновление записи",
    "NCT07043400|Обновление записи",
+   "NCT07733180|Обновление записи",
    "NCT07844187|Начало набора"
   ],
-  "hidden": false,
-  "score": 47.0,
+  "hidden": true,
+  "score": 60.0,
   "synonyms": [
    "5-fluoro-2 -pyrimidinedione",
    "5-fluorouracil",
@@ -333,13 +387,29 @@
    "fluoro uracil"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07043400"
+  "url": "https://clinicaltrials.gov/study/NCT07733180"
+ },
+ "5-flurouracil": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07276399|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 44.0,
+  "synonyms": [
+   "5-flurouracil"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07276399"
  },
  "6-mercaptopurine": {
   "areas": [
    "Онкология"
   ],
   "events": [
+   "NCT03571321|Обновление записи",
    "NCT06124157|Обновление записи",
    "NCT06317662|Обновление записи"
   ],
@@ -358,7 +428,23 @@
    "azathiopurine"
   ],
   "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT06317662"
+  "url": "https://clinicaltrials.gov/study/NCT03571321"
+ },
+ "68-gallium dotatate": {
+  "areas": [
+   "Онкология",
+   "Эндокринология"
+  ],
+  "events": [
+   "NCT04074135|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "68-gallium dotatate"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04074135"
  },
  "68-gallium-dotatate-pet": {
   "areas": [
@@ -466,6 +552,19 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07173803"
  },
+ "aavb039": {
+  "areas": [],
+  "events": [
+   "NCT07161544|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 17.0,
+  "synonyms": [
+   "aavb039"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07161544"
+ },
  "abatacept": {
   "areas": [
    "Трансплантология"
@@ -527,6 +626,36 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07954960"
  },
+ "abbv155": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06934889|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "abbv155"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06934889"
+ },
+ "abbv637": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06934889|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "abbv637"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06934889"
+ },
  "abbv701": {
   "areas": [
    "Иммунология и аутоиммунные"
@@ -562,6 +691,7 @@
    "Онкология"
   ],
   "events": [
+   "NCT04802759|Обновление записи",
    "NCT05563220|Обновление записи",
    "NCT06380751|Обновление записи",
    "NCT07174336|Обновление записи",
@@ -575,7 +705,7 @@
    "verzenio"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06380751"
+  "url": "https://clinicaltrials.gov/study/NCT04802759"
  },
  "abiraterone": {
   "areas": [
@@ -611,6 +741,21 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07965373"
+ },
+ "absk211": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07718165|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "absk211"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07718165"
  },
  "acalabrutinib": {
   "areas": [
@@ -705,6 +850,20 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06288451"
  },
+ "active": {
+  "areas": [],
+  "events": [
+   "NCT07601425|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 28.0,
+  "synonyms": [
+   "active",
+   "atv1601"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07601425"
+ },
  "actonel": {
   "areas": [],
   "events": [
@@ -732,6 +891,24 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06332339"
+ },
+ "adagrasib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07543172|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "adagrasib",
+   "kras g12c inhibitor mrtx849",
+   "krazati",
+   "mrtx849"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07543172"
  },
  "adalimumab": {
   "areas": [
@@ -786,6 +963,19 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05675410"
  },
+ "adderall": {
+  "areas": [],
+  "events": [
+   "NCT07664631|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "adderall"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07664631"
+ },
  "adg126": {
   "areas": [
    "Онкология"
@@ -814,6 +1004,19 @@
   ],
   "track": "Клеточный",
   "url": "https://clinicaltrials.gov/study/NCT04392206"
+ },
+ "adjuvanted rsvpref3 vaccine · NCT07092865": {
+  "areas": [],
+  "events": [
+   "NCT07092865|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 17.0,
+  "synonyms": [
+   "adjuvanted rsvpref3 vaccine"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07092865"
  },
  "admsc": {
   "areas": [],
@@ -951,27 +1154,12 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06588855"
  },
- "afinitor": {
-  "areas": [
-   "Онкология"
-  ],
-  "events": [
-   "NCT05563220|Обновление записи"
-  ],
-  "hidden": false,
-  "score": 38.6,
-  "synonyms": [
-   "afinitor",
-   "everolimus"
-  ],
-  "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT05563220"
- },
  "aflibercept": {
   "areas": [],
   "events": [
    "NCT05407636|Обновление записи",
    "NCT07317934|Обновление записи",
+   "NCT07440225|Обновление записи",
    "NCT07496567|Обновление записи"
   ],
   "hidden": false,
@@ -981,7 +1169,7 @@
    "eylea"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07317934"
+  "url": "https://clinicaltrials.gov/study/NCT07440225"
  },
  "ag181": {
   "areas": [],
@@ -1042,27 +1230,6 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06980038"
- },
- "ags-22m6e": {
-  "areas": [
-   "Онкология"
-  ],
-  "events": [
-   "NCT07815665|Обновление записи",
-   "NCT07822373|Начало набора",
-   "NCT07964281|Новый протокол / новое исследование"
-  ],
-  "hidden": false,
-  "score": 40.0,
-  "synonyms": [
-   "ags-22m6e",
-   "anti-nectin-4 monoclonal antibody-drug conjugate ags-22m6e",
-   "enfortumab vedotin",
-   "ev",
-   "padcev"
-  ],
-  "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07964281"
  },
  "albuterol inhaler": {
   "areas": [],
@@ -1371,30 +1538,6 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05101187"
  },
- "ametycine": {
-  "areas": [
-   "Онкология"
-  ],
-  "events": [
-   "NCT06770582|Обновление записи"
-  ],
-  "hidden": false,
-  "score": 38.6,
-  "synonyms": [
-   "ametycine",
-   "jelmyto",
-   "mito",
-   "mito-c",
-   "mito-medac",
-   "mitocin",
-   "mitocin-c",
-   "mitolem",
-   "mitomycin",
-   "mitomycin c"
-  ],
-  "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT06770582"
- },
  "amino acid": {
   "areas": [
    "Онкология",
@@ -1411,20 +1554,49 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT04086485"
  },
+ "aminohippurate": {
+  "areas": [
+   "Эндокринология",
+   "Кардиология"
+  ],
+  "events": [
+   "NCT05065372|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "4-amino hippurate",
+   "aminohippurate",
+   "aminohippuric acid",
+   "para-aminohippurate"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05065372"
+ },
  "amivantamab": {
   "areas": [
    "Онкология"
   ],
   "events": [
-   "NCT07042295|Обновление записи"
+   "NCT05379595|Обновление записи",
+   "NCT05498428|Обновление записи",
+   "NCT06385080|Обновление записи",
+   "NCT06662786|Обновление записи",
+   "NCT07042295|Обновление записи",
+   "NCT07107230|Обновление записи",
+   "NCT07227025|Обновление записи",
+   "NCT07276399|Обновление записи",
+   "NCT07586202|Обновление записи"
   ],
   "hidden": false,
-  "score": 32.0,
+  "score": 40.0,
   "synonyms": [
-   "amivantamab"
+   "amivantamab",
+   "jnj-61186372",
+   "rybrevant"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07042295"
+  "url": "https://clinicaltrials.gov/study/NCT07586202"
  },
  "amivantamab hyaluronidase-lpuj": {
   "areas": [],
@@ -1441,19 +1613,37 @@
   "track": "Лицензия",
   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=761433"
  },
+ "aml": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07572006|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "aml"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07572006"
+ },
  "amlitelimab": {
   "areas": [],
   "events": [
-   "NCT05492578|Обновление записи"
+   "NCT05492578|Обновление записи",
+   "NCT05769777|Обновление записи",
+   "NCT06241118|Обновление записи",
+   "NCT06407934|Обновление записи"
   ],
   "hidden": false,
-  "score": 23.0,
+  "score": 28.0,
   "synonyms": [
    "amlitelimab",
    "sar445229"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05492578"
+  "url": "https://clinicaltrials.gov/study/NCT06407934"
  },
  "amrubicin": {
   "areas": [
@@ -1528,15 +1718,18 @@
    "Иммунология и аутоиммунные"
   ],
   "events": [
-   "NCT05440422|Обновление записи"
+   "NCT05440422|Обновление записи",
+   "NCT06374212|Результаты"
   ],
   "hidden": false,
-  "score": 27.0,
+  "score": 30.0,
   "synonyms": [
-   "anifrolumab"
+   "anifrolumab",
+   "anifrolumab-fnia",
+   "saphnelo"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05440422"
+  "url": "https://clinicaltrials.gov/study/NCT06374212"
  },
  "anisodine hydrobromide": {
   "areas": [
@@ -1564,6 +1757,7 @@
    "NCT06682780|Обновление записи",
    "NCT07355855|Обновление записи",
    "NCT07646080|Обновление записи",
+   "NCT07703228|Обновление записи",
    "NCT07917949|Новый протокол / новое исследование"
   ],
   "hidden": false,
@@ -1572,7 +1766,20 @@
    "anlotinib"
   ],
   "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT07355855"
+  "url": "https://clinicaltrials.gov/study/NCT07703228"
+ },
+ "anpd001": {
+  "areas": [],
+  "events": [
+   "NCT06344026|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 12.0,
+  "synonyms": [
+   "anpd001"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06344026"
  },
  "anti-cancer": {
   "areas": [
@@ -1636,6 +1843,22 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT01087294"
+ },
+ "anti-egfr antibody · NCT04009681": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04009681|Остановка исследования"
+  ],
+  "hidden": true,
+  "score": 23.6,
+  "synonyms": [
+   "anti-egfr antibody",
+   "cetuximab"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04009681"
  },
  "anti-ox40 antibody pf-04518600 · NCT03092856": {
   "areas": [
@@ -1716,12 +1939,43 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07504588"
  },
+ "antiretroviral combinations": {
+  "areas": [],
+  "events": [
+   "NCT06630299|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 34.0,
+  "synonyms": [
+   "antiretroviral combinations"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06630299"
+ },
+ "anvumetostat": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06333951|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "amg193",
+   "anvumetostat"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06333951"
+ },
  "apalutamide": {
   "areas": [
    "Онкология"
   ],
   "events": [
-   "NCT07611110|Обновление записи"
+   "NCT06095089|Обновление записи",
+   "NCT07611110|Обновление записи",
+   "NCT07745361|Обновление записи"
   ],
   "hidden": false,
   "score": 42.0,
@@ -1730,7 +1984,7 @@
    "erleada"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07611110"
+  "url": "https://clinicaltrials.gov/study/NCT07745361"
  },
  "apatinib": {
   "areas": [
@@ -1823,16 +2077,20 @@
  "aripiprazole": {
   "areas": [],
   "events": [
+   "NCT05545891|Обновление записи",
    "NCT07565428|Обновление записи",
+   "NCT07703956|Обновление записи",
    "NDA211448|Регистрация: новое показание"
   ],
   "hidden": false,
   "score": 36.0,
   "synonyms": [
+   "abilify",
+   "active comparator",
    "aripiprazole"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07565428"
+  "url": "https://clinicaltrials.gov/study/NCT07703956"
  },
  "aro-ang3": {
   "areas": [
@@ -1896,6 +2154,21 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05719441"
+ },
+ "asa": {
+  "areas": [
+   "Кардиология"
+  ],
+  "events": [
+   "NCT07966140|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 35.0,
+  "synonyms": [
+   "asa"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07966140"
  },
  "asp2020": {
   "areas": [],
@@ -2006,9 +2279,11 @@
  },
  "astx727": {
   "areas": [
-   "Онкология"
+   "Онкология",
+   "Гематология"
   ],
   "events": [
+   "NCT03906695|Обновление записи",
    "NCT07472322|Начало набора"
   ],
   "hidden": false,
@@ -2086,8 +2361,10 @@
    "NCT04449874|Обновление записи",
    "NCT04729959|Обновление записи",
    "NCT04770896|Обновление записи",
+   "NCT04802759|Обновление записи",
    "NCT06066138|Обновление записи",
    "NCT06287775|Обновление записи",
+   "NCT06646276|Обновление записи",
    "NCT07388524|Обновление записи",
    "NCT07472517|Обновление записи"
   ],
@@ -2103,7 +2380,7 @@
    "tecentriq"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06066138"
+  "url": "https://clinicaltrials.gov/study/NCT06646276"
  },
  "atg": {
   "areas": [
@@ -2120,6 +2397,33 @@
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT05156710"
+ },
+ "ati045": {
+  "areas": [],
+  "events": [
+   "NCT07011706|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 28.0,
+  "synonyms": [
+   "ati045"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07011706"
+ },
+ "aticaprant": {
+  "areas": [],
+  "events": [
+   "NCT07615426|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "aticaprant",
+   "jnj-67953964"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07615426"
  },
  "atomoxetine": {
   "areas": [],
@@ -2331,6 +2635,24 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT06194929"
  },
+ "axicabtagene ciloleucel · NCT05077527": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05077527|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 52.0,
+  "synonyms": [
+   "axicabtagene ciloleucel",
+   "kte-c19 car",
+   "ktec19",
+   "yescarta"
+  ],
+  "track": "Клеточный",
+  "url": "https://clinicaltrials.gov/study/NCT05077527"
+ },
  "axitinib": {
   "areas": [
    "Онкология"
@@ -2355,13 +2677,15 @@
   ],
   "events": [
    "NCT02677922|Обновление записи",
+   "NCT03173248|Обновление записи",
    "NCT05520567|Обновление записи",
    "NCT05554393|Обновление записи",
    "NCT05564390|Обновление записи",
    "NCT06445907|Обновление записи",
    "NCT06454409|Обновление записи",
    "NCT06694454|Приостановка исследования",
-   "NCT07581002|Обновление записи"
+   "NCT07581002|Обновление записи",
+   "NCT07965776|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 32.0,
@@ -2378,7 +2702,20 @@
    "azc"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06694454"
+  "url": "https://clinicaltrials.gov/study/NCT07965776"
+ },
+ "azd3974": {
+  "areas": [],
+  "events": [
+   "NCT07290283|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "azd3974"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07290283"
  },
  "azd6244": {
   "areas": [],
@@ -2440,14 +2777,16 @@
  },
  "azithromycin": {
   "areas": [
+   "Трансплантология",
    "Эндокринология"
   ],
   "events": [
    "NCT04677569|Обновление записи",
+   "NCT06082037|Обновление записи",
    "NCT06488781|Обновление записи"
   ],
   "hidden": false,
-  "score": 39.0,
+  "score": 42.0,
   "synonyms": [
    "azi",
    "azithromycin",
@@ -2455,7 +2794,7 @@
    "zithromax"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06488781"
+  "url": "https://clinicaltrials.gov/study/NCT06082037"
  },
  "b12": {
   "areas": [],
@@ -2469,6 +2808,36 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07961863"
+ },
+ "b4t2-001 autologous car t cells · NCT05621486": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05621486|Остановка исследования"
+  ],
+  "hidden": true,
+  "score": 37.0,
+  "synonyms": [
+   "b4t2-001 autologous car t cells"
+  ],
+  "track": "Клеточный",
+  "url": "https://clinicaltrials.gov/study/NCT05621486"
+ },
+ "b4t2-001 autologous car-t · NCT06072989": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06072989|Остановка исследования"
+  ],
+  "hidden": true,
+  "score": 37.0,
+  "synonyms": [
+   "b4t2-001 autologous car-t"
+  ],
+  "track": "Клеточный",
+  "url": "https://clinicaltrials.gov/study/NCT06072989"
  },
  "b6n": {
   "areas": [
@@ -2515,16 +2884,33 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07861074"
  },
+ "baitouweng decoction": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT06421818|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 43.0,
+  "synonyms": [
+   "baitouweng decoction",
+   "baitouweng tang"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06421818"
+ },
  "baricitinib": {
   "areas": [
    "Иммунология и аутоиммунные"
   ],
   "events": [
    "NCT03773965|Обновление записи",
-   "NCT07262983|Обновление записи"
+   "NCT07262983|Обновление записи",
+   "NCT07779642|Начало набора"
   ],
   "hidden": false,
-  "score": 32.0,
+  "score": 39.0,
   "synonyms": [
    "baricitinib",
    "ly3009104"
@@ -2564,6 +2950,36 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07192952"
  },
+ "bbo10203": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06343402|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "bbo10203"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06343402"
+ },
+ "bbo8520": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06343402|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "bbo8520"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06343402"
+ },
  "bcg": {
   "areas": [
    "Онкология"
@@ -2578,6 +2994,19 @@
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07206225"
+ },
+ "bcx17725": {
+  "areas": [],
+  "events": [
+   "NCT06539507|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "bcx17725"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06539507"
  },
  "bdtx4933": {
   "areas": [
@@ -2612,6 +3041,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT04643002"
  },
+ "belimumab": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT06576271|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 22.0,
+  "synonyms": [
+   "belimumab"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06576271"
+ },
  "belinostat": {
   "areas": [
    "Онкология",
@@ -2628,25 +3072,6 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT06406465"
  },
- "belrapzo": {
-  "areas": [
-   "Онкология",
-   "Гематология"
-  ],
-  "events": [
-   "NCT07634471|Обновление записи"
-  ],
-  "hidden": true,
-  "score": 60.0,
-  "synonyms": [
-   "belrapzo",
-   "bendamustine",
-   "bendeka",
-   "treanda"
-  ],
-  "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT07634471"
- },
  "belumosudil": {
   "areas": [
    "Онкология",
@@ -2654,7 +3079,9 @@
   ],
   "events": [
    "NCT04643002|Обновление записи",
-   "NCT06143891|Обновление записи"
+   "NCT06082037|Обновление записи",
+   "NCT06143891|Обновление записи",
+   "NCT07116031|Обновление записи"
   ],
   "hidden": false,
   "score": 40.0,
@@ -2665,7 +3092,7 @@
    "sar445761 kd025"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06143891"
+  "url": "https://clinicaltrials.gov/study/NCT07116031"
  },
  "belzutifan": {
   "areas": [
@@ -2689,6 +3116,26 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07700758"
  },
+ "bendamustine": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT06846671|Обновление записи",
+   "NCT07634471|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 60.0,
+  "synonyms": [
+   "belrapzo",
+   "bendamustine",
+   "bendeka",
+   "treanda"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06846671"
+ },
  "benmelstobart": {
   "areas": [
    "Онкология"
@@ -2704,6 +3151,34 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05582499"
  },
+ "bepirovirsen": {
+  "areas": [],
+  "events": [
+   "NCT06497504|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "bepirovirsen"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06497504"
+ },
+ "berahyaluronidase alfa": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07829783|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 40.0,
+  "synonyms": [
+   "berahyaluronidase alfa"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07829783"
+ },
  "bevacizumab": {
   "areas": [
    "Онкология"
@@ -2711,6 +3186,7 @@
   "events": [
    "NCT00977574|Обновление записи",
    "NCT02203526|Обновление записи",
+   "NCT03571321|Обновление записи",
    "NCT03740165|Обновление записи",
    "NCT03899155|Обновление записи",
    "NCT04449874|Обновление записи",
@@ -2718,13 +3194,16 @@
    "NCT05584670|Обновление записи",
    "NCT05956821|Обновление записи",
    "NCT06427941|Обновление записи",
+   "NCT06663319|Обновление записи",
    "NCT06682780|Обновление записи",
    "NCT06717347|Обновление записи",
+   "NCT06846671|Обновление записи",
    "NCT06890884|Обновление записи",
    "NCT06943872|Обновление записи",
    "NCT07221357|Обновление записи",
    "NCT07504588|Обновление записи",
    "NCT07634471|Обновление записи",
+   "NCT07662928|Обновление записи",
    "NCT07724457|Обновление записи",
    "NCT07743164|Обновление записи",
    "NCT07756840|Обновление записи",
@@ -2746,7 +3225,7 @@
    "avegra"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07963618"
+  "url": "https://clinicaltrials.gov/study/NCT07756840"
  },
  "bezuclastinib": {
   "areas": [],
@@ -2878,6 +3357,21 @@
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT04973163"
+ },
+ "bi1703880": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05471856|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "bi1703880"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT05471856"
  },
  "bi1815368": {
   "areas": [],
@@ -3079,6 +3573,24 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05026983"
  },
+ "bl-b01d1": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07680790|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 44.0,
+  "synonyms": [
+   "bl-b01d1",
+   "bms986507",
+   "iza-bren",
+   "izalontamab brengitecan"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07680790"
+ },
  "black pepper extract · NCT07961863": {
   "areas": [],
   "events": [
@@ -3116,6 +3628,21 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05675410"
+ },
+ "bleximenib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07223814|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 44.0,
+  "synonyms": [
+   "bleximenib"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07223814"
  },
  "blinatumomab": {
   "areas": [
@@ -3197,6 +3724,34 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07325136"
  },
+ "bms986540": {
+  "areas": [],
+  "events": [
+   "NCT07967791|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "bms986540"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07967791"
+ },
+ "bms986554": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07967778|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 29.0,
+  "synonyms": [
+   "bms986554"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07967778"
+ },
  "bnc": {
   "areas": [],
   "events": [
@@ -3255,6 +3810,29 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07963943"
+ },
+ "bortezomib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT01078454|Остановка исследования",
+   "NCT06577025|Обновление записи",
+   "NCT07665450|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 32.0,
+  "synonyms": [
+   "-3-methyl-1- -1-oxo-3-phenyl-2- amino propyl amino butyl boronic acid",
+   "bortezomib",
+   "boruzu",
+   "ldp341",
+   "mln341",
+   "ps341",
+   "velcade"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07665450"
  },
  "bpl1357": {
   "areas": [],
@@ -3360,6 +3938,38 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06225596"
  },
+ "btk inhibitor · NCT07966803": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07966803|Новый протокол / новое исследование"
+  ],
+  "hidden": true,
+  "score": 41.0,
+  "synonyms": [
+   "acalabrutinib",
+   "btk inhibitor",
+   "or pirtobrutinib",
+   "orelabrutinib",
+   "zanubrutinib"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07966803"
+ },
+ "bupivacaine hci without epinephrine · NCT04911062": {
+  "areas": [],
+  "events": [
+   "NCT04911062|Результаты"
+  ],
+  "hidden": true,
+  "score": 24.0,
+  "synonyms": [
+   "bupivacaine hci without epinephrine"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT04911062"
+ },
  "buprenorphine": {
   "areas": [],
   "events": [
@@ -3417,6 +4027,20 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07524530"
+ },
+ "bydureon": {
+  "areas": [],
+  "events": [
+   "NCT05610800|Результаты"
+  ],
+  "hidden": false,
+  "score": 27.0,
+  "synonyms": [
+   "bydureon",
+   "exenatide milligram"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05610800"
  },
  "c13": {
   "areas": [
@@ -3541,6 +4165,22 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06288451"
  },
+ "cam2029": {
+  "areas": [
+   "Онкология",
+   "Эндокринология"
+  ],
+  "events": [
+   "NCT05050942|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 44.0,
+  "synonyms": [
+   "cam2029"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05050942"
+ },
  "camizestrant": {
   "areas": [
    "Онкология"
@@ -3604,20 +4244,37 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT05043649"
  },
+ "canakinumab": {
+  "areas": [
+   "Кардиология"
+  ],
+  "events": [
+   "NCT05467800|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 22.0,
+  "synonyms": [
+   "canakinumab"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05467800"
+ },
  "cannabidiol": {
   "areas": [],
   "events": [
    "NCT06192589|Обновление записи",
+   "NCT07148206|Обновление записи",
    "NCT07527338|Обновление записи"
   ],
   "hidden": false,
-  "score": 31.0,
+  "score": 35.0,
   "synonyms": [
    "cannabidiol",
-   "epidiolex"
+   "epidiolex",
+   "epidiolex ml"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07527338"
+  "url": "https://clinicaltrials.gov/study/NCT07148206"
  },
  "capecitabine": {
   "areas": [
@@ -3629,7 +4286,9 @@
    "NCT06393374|Обновление записи",
    "NCT06469944|Обновление записи",
    "NCT07007559|Обновление записи",
-   "NCT07043400|Обновление записи"
+   "NCT07043400|Обновление записи",
+   "NCT07801352|Обновление записи",
+   "NCT07829783|Обновление записи"
   ],
   "hidden": false,
   "score": 44.0,
@@ -3638,7 +4297,7 @@
    "xeloda"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07043400"
+  "url": "https://clinicaltrials.gov/study/NCT07829783"
  },
  "capivasertib": {
   "areas": [
@@ -3670,58 +4329,6 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07965373"
  },
- "carboplatin": {
-  "areas": [
-   "Онкология",
-   "Эндокринология"
-  ],
-  "events": [
-   "NCT00977574|Обновление записи",
-   "NCT01352962|Обновление записи",
-   "NCT03604991|Обновление записи",
-   "NCT03740165|Обновление записи",
-   "NCT04092283|Обновление записи",
-   "NCT04267848|Обновление записи",
-   "NCT04410796|Обновление записи",
-   "NCT04991025|Обновление записи",
-   "NCT05068232|Обновление записи",
-   "NCT05136677|Результаты",
-   "NCT05410145|Обновление записи",
-   "NCT05582499|Обновление записи",
-   "NCT06161441|Обновление записи",
-   "NCT06172296|Обновление записи",
-   "NCT06452277|Обновление записи",
-   "NCT06694454|Приостановка исследования",
-   "NCT06788912|Обновление записи",
-   "NCT06915025|Обновление записи",
-   "NCT07174583|Обновление записи",
-   "NCT07195734|Обновление записи",
-   "NCT07281417|Обновление записи",
-   "NCT07472517|Обновление записи",
-   "NCT07504588|Обновление записи",
-   "NCT07680764|Обновление записи",
-   "NCT07720167|Обновление записи",
-   "NCT07724457|Обновление записи",
-   "NCT07743164|Обновление записи",
-   "NCT07916389|Новый протокол / новое исследование"
-  ],
-  "hidden": false,
-  "score": 32.0,
-  "synonyms": [
-   "blastocarb",
-   "carboplat",
-   "carboplatin",
-   "carboplatin hexal",
-   "carboplatino",
-   "carboplatinum",
-   "carbosin",
-   "carbosol",
-   "carbotec",
-   "cbdca"
-  ],
-  "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07743164"
- },
  "carfilzomib": {
   "areas": [
    "Онкология"
@@ -3738,6 +4345,21 @@
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07715903"
+ },
+ "cbd-os": {
+  "areas": [],
+  "events": [
+   "NCT07233239|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 16.0,
+  "synonyms": [
+   "cbd-os",
+   "gwp42003-p",
+   "jzp926"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07233239"
  },
  "cd123 targeted car-nk cells · NCT06006403": {
   "areas": [
@@ -3784,6 +4406,36 @@
   "track": "Клеточный",
   "url": "https://clinicaltrials.gov/study/NCT07763938"
  },
+ "cd19-cd34t metabolically programmed car transduced t-cells · NCT05702853": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05702853|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 27.0,
+  "synonyms": [
+   "cd19-cd34t metabolically programmed car transduced t-cells"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05702853"
+ },
+ "cd22 car-transduced cells · NCT07328503": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07328503|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 27.0,
+  "synonyms": [
+   "cd22 car-transduced cells"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07328503"
+ },
  "cd22cart · NCT06340737": {
   "areas": [
    "Онкология"
@@ -3806,17 +4458,21 @@
    "Гематология"
   ],
   "events": [
+   "NCT04817241|Обновление записи",
    "NCT05564390|Обновление записи",
    "NCT06661915|Обновление записи",
-   "NCT07437950|Обновление записи"
+   "NCT07437950|Обновление записи",
+   "NCT07965724|Новый протокол / новое исследование",
+   "NCT07965776|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 40.0,
+  "score": 43.0,
   "synonyms": [
-   "cedazuridine"
+   "cedazuridine",
+   "cytidine deaminase inhibitor"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07437950"
+  "url": "https://clinicaltrials.gov/study/NCT07965776"
  },
  "cediranib": {
   "areas": [
@@ -3897,6 +4553,7 @@
   ],
   "events": [
    "NCT04315701|Обновление записи",
+   "NCT04722523|Обновление записи",
    "NCT06161441|Обновление записи",
    "NCT06900595|Обновление записи",
    "NCT06980038|Обновление записи",
@@ -3915,7 +4572,7 @@
    "regn2810"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07281417"
+  "url": "https://clinicaltrials.gov/study/NCT04722523"
  },
  "cephalexin": {
   "areas": [],
@@ -3975,6 +4632,22 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07426822"
  },
+ "cetrelimab": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06311578|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 24.0,
+  "synonyms": [
+   "cetrelimab",
+   "jnj-63723283"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06311578"
+ },
  "cetuximab": {
   "areas": [
    "Онкология",
@@ -3983,19 +4656,24 @@
   "events": [
    "NCT01810913|Приостановка исследования",
    "NCT04449874|Обновление записи",
+   "NCT04722523|Обновление записи",
+   "NCT04956640|Обновление записи",
    "NCT05410145|Обновление записи",
    "NCT05584670|Обновление записи",
    "NCT05786924|Обновление записи",
+   "NCT06005324|Обновление записи",
    "NCT06586515|Обновление записи",
+   "NCT06662786|Обновление записи",
    "NCT06935188|Обновление записи",
    "NCT07042295|Обновление записи",
    "NCT07672483|Начало набора",
    "NCT07702032|Обновление записи",
    "NCT07882888|Начало набора",
-   "NCT07926334|Новый протокол / новое исследование"
+   "NCT07926334|Новый протокол / новое исследование",
+   "NCT07963059|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 23.0,
+  "score": 25.0,
   "synonyms": [
    "c225",
    "cetuxa",
@@ -4009,7 +4687,7 @@
    "chimeric monoclonal antibody c225"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05584670"
+  "url": "https://clinicaltrials.gov/study/NCT06662786"
  },
  "cevostamab": {
   "areas": [
@@ -4040,6 +4718,22 @@
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07383506"
+ },
+ "checkpoint inhibitor · NCT04009681": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04009681|Остановка исследования"
+  ],
+  "hidden": true,
+  "score": 23.6,
+  "synonyms": [
+   "checkpoint inhibitor",
+   "pembrolizumab"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04009681"
  },
  "chf10196": {
   "areas": [],
@@ -4082,6 +4776,62 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05880849"
  },
+ "cilta-cel · NCT06577025": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06577025|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 49.0,
+  "synonyms": [
+   "cilta-cel",
+   "jnj-68284528 ciltacabtagene autoleucel"
+  ],
+  "track": "Клеточный",
+  "url": "https://clinicaltrials.gov/study/NCT06577025"
+ },
+ "cilta-cel · NCT07149857": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07149857|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 44.0,
+  "synonyms": [
+   "cilta-cel",
+   "jnj-68284528"
+  ],
+  "track": "Клеточный",
+  "url": "https://clinicaltrials.gov/study/NCT07149857"
+ },
+ "cimavax": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05642195|Приостановка исследования",
+   "NCT07543172|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 12.0,
+  "synonyms": [
+   "center of molecular immunology epidermal growth factor vaccine",
+   "cimavax",
+   "cimavax egf",
+   "cimavax epidermal growth factor vaccine",
+   "cimavax vaccine",
+   "cimavax-egf",
+   "isa51",
+   "recombinant human egf-p64k montanide vaccine",
+   "registered trademark"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07543172"
+ },
  "cinacalcet rescue": {
   "areas": [],
   "events": [
@@ -4108,9 +4858,13 @@
    "NCT04092283|Обновление записи",
    "NCT04267848|Обновление записи",
    "NCT04628767|Обновление записи",
+   "NCT04700124|Результаты",
+   "NCT04722523|Обновление записи",
+   "NCT04956640|Обновление записи",
    "NCT04991025|Обновление записи",
    "NCT05136677|Результаты",
    "NCT05410145|Обновление записи",
+   "NCT06005324|Обновление записи",
    "NCT06161441|Обновление записи",
    "NCT06172296|Обновление записи",
    "NCT06406465|Обновление записи",
@@ -4120,13 +4874,18 @@
    "NCT06770582|Обновление записи",
    "NCT06788912|Обновление записи",
    "NCT06858735|Обновление записи",
+   "NCT06952504|Обновление записи",
    "NCT07043400|Обновление записи",
    "NCT07195734|Обновление записи",
+   "NCT07219212|Обновление записи",
+   "NCT07276399|Обновление записи",
    "NCT07281417|Обновление записи",
    "NCT07321912|Обновление записи",
    "NCT07325539|Обновление записи",
    "NCT07680764|Обновление записи",
+   "NCT07680790|Обновление записи",
    "NCT07720167|Обновление записи",
+   "NCT07829783|Обновление записи",
    "NCT07952347|Новый протокол / новое исследование"
   ],
   "hidden": false,
@@ -4144,7 +4903,7 @@
    "cis-platinous diamine dichloride"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07325539"
+  "url": "https://clinicaltrials.gov/study/NCT07829783"
  },
  "cisplatin or carboplatin · NCT06225596": {
   "areas": [
@@ -4160,6 +4919,20 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06225596"
+ },
+ "claseprubart": {
+  "areas": [],
+  "events": [
+   "NCT07647510|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 28.0,
+  "synonyms": [
+   "claseprubart",
+   "dnth103"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07647510"
  },
  "clazakizumab": {
   "areas": [
@@ -4178,6 +4951,21 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07783802"
+ },
+ "cll sll": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07572006|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "cll sll"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07572006"
  },
  "cln049": {
   "areas": [
@@ -4228,6 +5016,7 @@
    "Онкология"
   ],
   "events": [
+   "NCT07519772|Обновление записи",
    "NCT07570173|Обновление записи",
    "NCT07634471|Обновление записи"
   ],
@@ -4238,7 +5027,7 @@
    "mk1045"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07634471"
+  "url": "https://clinicaltrials.gov/study/NCT07519772"
  },
  "cobimetinib": {
   "areas": [
@@ -4286,6 +5075,22 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07961863"
+ },
+ "copper64": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07688187|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "copper64",
+   "pd32766d"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07688187"
  },
  "corticosteroids": {
   "areas": [
@@ -4337,16 +5142,35 @@
   ],
   "events": [
    "NCT04603807|Обновление записи",
-   "NCT05987332|Обновление записи"
+   "NCT05987332|Обновление записи",
+   "NCT06140836|Обновление записи"
   ],
   "hidden": false,
-  "score": 42.0,
+  "score": 44.0,
   "synonyms": [
    "crizotinib",
    "xalkori"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT04603807"
+  "url": "https://clinicaltrials.gov/study/NCT06140836"
+ },
+ "cromolyn": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT07142291|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 33.0,
+  "synonyms": [
+   "bid",
+   "cromoglycate",
+   "cromolyn",
+   "phenogene-1a"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07142291"
  },
  "cs5007": {
   "areas": [
@@ -4430,55 +5254,150 @@
    "Иммунология и аутоиммунные"
   ],
   "events": [
+   "NCT00781612|Обновление записи",
+   "NCT00977574|Обновление записи",
    "NCT01174121|Обновление записи",
+   "NCT01352962|Обновление записи",
    "NCT02133196|Обновление записи",
    "NCT02166463|Обновление записи",
    "NCT02306161|Обновление записи",
+   "NCT02316002|Обновление записи",
+   "NCT02502266|Обновление записи",
    "NCT02625480|Результаты",
+   "NCT02965716|Обновление записи",
+   "NCT03486873|Обновление записи",
+   "NCT03571321|Обновление записи",
+   "NCT03604991|Обновление записи",
+   "NCT03609359|Обновление записи",
+   "NCT03698019|Обновление записи",
+   "NCT03740165|Обновление записи",
+   "NCT03899155|Обновление записи",
+   "NCT03995147|Обновление записи",
+   "NCT04092283|Обновление записи",
+   "NCT04267848|Обновление записи",
+   "NCT04295863|Обновление записи",
    "NCT04301076|Приостановка исследования",
+   "NCT04410796|Обновление записи",
    "NCT04416984|Обновление записи",
    "NCT04545762|Обновление записи",
+   "NCT04579224|Обновление записи",
+   "NCT04628767|Обновление записи",
+   "NCT04657991|Обновление записи",
+   "NCT04700124|Результаты",
+   "NCT04722523|Обновление записи",
+   "NCT04956640|Обновление записи",
    "NCT04980222|Обновление записи",
+   "NCT04991025|Обновление записи",
+   "NCT05068232|Обновление записи",
+   "NCT05077527|Обновление записи",
+   "NCT05136677|Результаты",
+   "NCT05155033|Обновление записи",
+   "NCT05156268|Результаты",
+   "NCT05410145|Обновление записи",
+   "NCT05436418|Обновление записи",
+   "NCT05471856|Обновление записи",
+   "NCT05498428|Обновление записи",
    "NCT05582499|Обновление записи",
    "NCT05621759|Обновление записи",
+   "NCT05630209|Остановка исследования",
    "NCT05675410|Обновление записи",
+   "NCT05702853|Обновление записи",
+   "NCT05777603|Обновление записи",
+   "NCT05786924|Обновление записи",
+   "NCT05856981|Обновление записи",
+   "NCT05977998|Обновление записи",
+   "NCT05987332|Обновление записи",
+   "NCT06005324|Обновление записи",
    "NCT06058377|Обновление записи",
    "NCT06124157|Обновление записи",
+   "NCT06161025|Обновление записи",
+   "NCT06161441|Обновление записи",
+   "NCT06170788|Обновление записи",
    "NCT06172296|Обновление записи",
+   "NCT06225596|Обновление записи",
    "NCT06317662|Обновление записи",
+   "NCT06333951|Обновление записи",
+   "NCT06343402|Обновление записи",
+   "NCT06385080|Обновление записи",
+   "NCT06393374|Обновление записи",
+   "NCT06394492|Остановка исследования",
+   "NCT06422806|Обновление записи",
+   "NCT06452277|Обновление записи",
+   "NCT06465069|Обновление записи",
+   "NCT06469944|Обновление записи",
    "NCT06500273|Обновление записи",
+   "NCT06577025|Обновление записи",
+   "NCT06646276|Обновление записи",
+   "NCT06682780|Обновление записи",
+   "NCT06694454|Приостановка исследования",
    "NCT06717347|Обновление записи",
+   "NCT06770582|Обновление записи",
+   "NCT06780111|Обновление записи",
+   "NCT06788912|Обновление записи",
+   "NCT06845319|Обновление записи",
+   "NCT06890598|Обновление записи",
    "NCT06890884|Обновление записи",
+   "NCT06915025|Обновление записи",
+   "NCT06952504|Обновление записи",
+   "NCT07007559|Обновление записи",
    "NCT07085104|Обновление записи",
+   "NCT07149857|Обновление записи",
    "NCT07162038|Обновление записи",
+   "NCT07166601|Обновление записи",
+   "NCT07174583|Обновление записи",
+   "NCT07195734|Обновление записи",
+   "NCT07219212|Обновление записи",
+   "NCT07276399|Обновление записи",
+   "NCT07281417|Обновление записи",
    "NCT07321912|Обновление записи",
+   "NCT07328503|Обновление записи",
+   "NCT07361510|Обновление записи",
+   "NCT07388550|Обновление записи",
+   "NCT07419295|Обновление записи",
    "NCT07437963|Обновление записи",
+   "NCT07465757|Обновление записи",
+   "NCT07472517|Обновление записи",
+   "NCT07504588|Обновление записи",
    "NCT07524530|Обновление записи",
    "NCT07572136|Обновление записи",
    "NCT07573332|Обновление записи",
+   "NCT07586202|Обновление записи",
    "NCT07613788|Обновление записи",
    "NCT07634471|Обновление записи",
+   "NCT07662928|Обновление записи",
    "NCT07672483|Начало набора",
+   "NCT07680764|Обновление записи",
+   "NCT07680790|Обновление записи",
+   "NCT07720167|Обновление записи",
    "NCT07724457|Обновление записи",
+   "NCT07743164|Обновление записи",
+   "NCT07807163|Обновление записи",
+   "NCT07815665|Обновление записи",
+   "NCT07822373|Начало набора",
+   "NCT07829783|Обновление записи",
+   "NCT07900789|Начало набора",
+   "NCT07914309|Новый протокол / новое исследование",
    "NCT07916389|Новый протокол / новое исследование",
-   "NCT07960745|Новый протокол / новое исследование"
+   "NCT07960745|Новый протокол / новое исследование",
+   "NCT07967778|Новый протокол / новое исследование",
+   "NDA221093|Регистрация: одобрение"
   ],
   "hidden": false,
-  "score": 32.0,
+  "score": 13.0,
   "synonyms": [
    "-cyclophosphamide",
+   "12-naphthacenedione 10- oxy -7 10-tetrahydro-6 11-trihydroxy-8- -1-methoxy- -",
    "2h-1 2-oxazaphosphorine 2- bis amino tetrahydro- 2-oxide",
-   "asta b",
-   "b518",
-   "carloxan",
-   "ciclofosfamida",
-   "ciclofosfamide",
-   "cicloxal",
-   "clafen",
-   "claphene"
+   "adm",
+   "adriablastin",
+   "adriacin",
+   "adriamycin",
+   "adriamycin pfs",
+   "adriamycin rdf",
+   "adriamycine"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07634471"
+  "url": "https://clinicaltrials.gov/study/NCT07967778"
  },
  "cytarabine": {
   "areas": [
@@ -4487,14 +5406,20 @@
   ],
   "events": [
    "NCT02203526|Обновление записи",
+   "NCT03330821|Обновление записи",
+   "NCT03571321|Обновление записи",
+   "NCT03701308|Обновление записи",
+   "NCT04817241|Обновление записи",
    "NCT05554393|Обновление записи",
    "NCT05564390|Обновление записи",
    "NCT06124157|Обновление записи",
    "NCT06317662|Обновление записи",
-   "NCT07724457|Обновление записи"
+   "NCT07223814|Обновление записи",
+   "NCT07724457|Обновление записи",
+   "NCT07966803|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 44.0,
+  "score": 47.0,
   "synonyms": [
    "-pyrimidinone 4-amino-1 beta -d-arabinofuranosyl-",
    "-pyrimidinone 4-amino-1-beta-d-arabinofuranosyl-",
@@ -4508,7 +5433,7 @@
    "arabine"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06317662"
+  "url": "https://clinicaltrials.gov/study/NCT07966803"
  },
  "d-mannose": {
   "areas": [],
@@ -4618,17 +5543,38 @@
   "events": [
    "NCT03500445|Обновление записи",
    "NCT03899155|Обновление записи",
-   "NCT07393282|Обновление записи"
+   "NCT05552222|Обновление записи",
+   "NCT06577025|Обновление записи",
+   "NCT06768489|Обновление записи",
+   "NCT07393282|Обновление записи",
+   "NCT07665450|Обновление записи"
   ],
   "hidden": false,
   "score": 40.0,
   "synonyms": [
    "daratumumab",
    "darzalex",
-   "darzalex faspro"
+   "darzalex faspro",
+   "jnj-54767414"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT03899155"
+  "url": "https://clinicaltrials.gov/study/NCT07665450"
+ },
+ "daraxonrasib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07793253|Начало набора"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "daraxonrasib",
+   "rmc6236"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07793253"
  },
  "darolutamide": {
   "areas": [
@@ -4686,13 +5632,15 @@
    "Гематология"
   ],
   "events": [
+   "NCT03701308|Обновление записи",
+   "NCT04817241|Обновление записи",
    "NCT05554393|Обновление записи",
    "NCT05564390|Обновление записи",
    "NCT06124157|Обновление записи",
    "NCT06317662|Обновление записи"
   ],
   "hidden": false,
-  "score": 40.0,
+  "score": 47.0,
   "synonyms": [
    "cerubidin",
    "cerubidine",
@@ -4706,7 +5654,22 @@
    "daunorubicini hydrochloridum"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06317662"
+  "url": "https://clinicaltrials.gov/study/NCT04817241"
+ },
+ "daunorubicin or idarubicin · NCT07223814": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07223814|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 44.0,
+  "synonyms": [
+   "daunorubicin or idarubicin"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07223814"
  },
  "dcy636": {
   "areas": [],
@@ -4758,17 +5721,21 @@
   ],
   "events": [
    "NCT02204085|Обновление записи",
+   "NCT04817241|Обновление записи",
    "NCT05564390|Обновление записи",
    "NCT06661915|Обновление записи",
-   "NCT07437950|Обновление записи"
+   "NCT07437950|Обновление записи",
+   "NCT07965724|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 40.0,
+  "score": 43.0,
   "synonyms": [
-   "decitabine"
+   "dacogen",
+   "decitabine",
+   "demylocan"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07437950"
+  "url": "https://clinicaltrials.gov/study/NCT07965724"
  },
  "defactinib": {
   "areas": [
@@ -4800,6 +5767,19 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT06397703"
  },
+ "delafloxacin": {
+  "areas": [],
+  "events": [
+   "NCT07967297|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 16.0,
+  "synonyms": [
+   "delafloxacin"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07967297"
+ },
  "dendritic cell fusion vaccine · NCT01067287": {
   "areas": [
    "Онкология"
@@ -4820,6 +5800,8 @@
    "Иммунология и аутоиммунные"
   ],
   "events": [
+   "NCT05617677|Обновление записи",
+   "NCT05620407|Обновление записи",
    "NCT05946941|Обновление записи",
    "NCT07116967|Обновление записи"
   ],
@@ -4831,7 +5813,7 @@
    "sotyktu"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05946941"
+  "url": "https://clinicaltrials.gov/study/NCT05620407"
  },
  "deutenzalutamide": {
   "areas": [
@@ -4853,18 +5835,24 @@
    "Онкология"
   ],
   "events": [
+   "NCT01078454|Остановка исследования",
    "NCT02253316|Обновление записи",
    "NCT03500445|Обновление записи",
+   "NCT03571321|Обновление записи",
    "NCT04643002|Обновление записи",
+   "NCT05552222|Обновление записи",
    "NCT05977998|Обновление записи",
    "NCT06008795|Обновление записи",
    "NCT06136624|Обновление записи",
    "NCT06317662|Обновление записи",
    "NCT06351644|Остановка исследования",
+   "NCT06577025|Обновление записи",
    "NCT06788912|Обновление записи",
    "NCT07072234|Обновление записи",
    "NCT07570173|Обновление записи",
+   "NCT07665450|Обновление записи",
    "NCT07694089|Обновление записи",
+   "NCT07914309|Новый протокол / новое исследование",
    "NCT07962513|Новый протокол / новое исследование"
   ],
   "hidden": false,
@@ -4882,7 +5870,7 @@
    "amplidermis"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07694089"
+  "url": "https://clinicaltrials.gov/study/NCT07665450"
  },
  "dexmedetomidine": {
   "areas": [],
@@ -4896,6 +5884,21 @@
   ],
   "track": "Лицензия",
   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215390"
+ },
+ "dff332": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04895748|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 23.6,
+  "synonyms": [
+   "dff332"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04895748"
  },
  "dfmo": {
   "areas": [
@@ -4941,6 +5944,21 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05816226"
+ },
+ "dihydroartemisinin": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07801352|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 41.0,
+  "synonyms": [
+   "dihydroartemisinin"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07801352"
  },
  "dii235": {
   "areas": [],
@@ -4995,7 +6013,8 @@
   ],
   "events": [
    "NCT05977998|Обновление записи",
-   "NCT07570173|Обновление записи"
+   "NCT07570173|Обновление записи",
+   "NCT07914309|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 44.0,
@@ -5021,6 +6040,19 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07965009"
  },
+ "dnl126": {
+  "areas": [],
+  "events": [
+   "NCT06181136|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "dnl126"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06181136"
+ },
  "dnx2401": {
   "areas": [
    "Онкология"
@@ -5036,20 +6068,41 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07444606"
  },
+ "doac": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05498428|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "direct anticoagulant",
+   "doac"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT05498428"
+ },
  "docetaxel": {
   "areas": [
    "Онкология"
   ],
   "events": [
    "NCT00781612|Обновление записи",
+   "NCT01145508|Обновление записи",
    "NCT01810913|Приостановка исследования",
    "NCT03740165|Обновление записи",
+   "NCT04361708|Обновление записи",
    "NCT04386746|Обновление записи",
    "NCT04579224|Обновление записи",
+   "NCT04722523|Обновление записи",
+   "NCT05378763|Приостановка исследования",
    "NCT05997615|Обновление записи",
    "NCT06682780|Обновление записи",
    "NCT06780098|Обновление записи",
    "NCT06863272|Обновление записи",
+   "NCT06952504|Обновление записи",
    "NCT07419295|Обновление записи"
   ],
   "hidden": false,
@@ -5062,7 +6115,7 @@
    "taxotere concentrate"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06863272"
+  "url": "https://clinicaltrials.gov/study/NCT07419295"
  },
  "dofetilide": {
   "areas": [],
@@ -5120,47 +6173,6 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05700721"
  },
- "doxorubicin": {
-  "areas": [
-   "Онкология"
-  ],
-  "events": [
-   "NCT02166463|Обновление записи",
-   "NCT02306161|Обновление записи",
-   "NCT04301076|Приостановка исследования",
-   "NCT04628767|Обновление записи",
-   "NCT04980222|Обновление записи",
-   "NCT05630209|Остановка исследования",
-   "NCT05675410|Обновление записи",
-   "NCT06058377|Обновление записи",
-   "NCT06124157|Обновление записи",
-   "NCT06172296|Обновление записи",
-   "NCT06317662|Обновление записи",
-   "NCT06422806|Обновление записи",
-   "NCT06717347|Обновление записи",
-   "NCT06890884|Обновление записи",
-   "NCT07321912|Обновление записи",
-   "NCT07634471|Обновление записи",
-   "NCT07724457|Обновление записи",
-   "NDA221093|Регистрация: одобрение"
-  ],
-  "hidden": false,
-  "score": 17.0,
-  "synonyms": [
-   "12-naphthacenedione 10- oxy -7 10-tetrahydro-6 11-trihydroxy-8- -1-methoxy- -",
-   "adm",
-   "adriablastin",
-   "adriacin",
-   "adriamycin",
-   "adriamycin pfs",
-   "adriamycin rdf",
-   "adriamycine",
-   "adriblastina",
-   "adriblastine"
-  ],
-  "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07634471"
- },
  "doxycycline": {
   "areas": [],
   "events": [
@@ -5206,15 +6218,17 @@
  "dronabinol": {
   "areas": [],
   "events": [
+   "NCT07148206|Обновление записи",
    "NCT07176208|Обновление записи"
   ],
   "hidden": false,
-  "score": 21.0,
+  "score": 30.0,
   "synonyms": [
-   "dronabinol"
+   "dronabinol",
+   "marinol"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07176208"
+  "url": "https://clinicaltrials.gov/study/NCT07148206"
  },
  "drugs cyclophosphamide · NCT06807606": {
   "areas": [
@@ -5293,6 +6307,20 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06739122"
  },
+ "dupilumab": {
+  "areas": [],
+  "events": [
+   "NCT04362501|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 10.0,
+  "synonyms": [
+   "dupilumab",
+   "dupixent"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT04362501"
+ },
  "durvalumab": {
   "areas": [
    "Онкология",
@@ -5300,6 +6328,7 @@
   ],
   "events": [
    "BLA761069|Регистрация: новое показание",
+   "NCT03257761|Обновление записи",
    "NCT04092283|Обновление записи",
    "NCT04628767|Обновление записи",
    "NCT05061134|Обновление записи",
@@ -5343,10 +6372,26 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07489209"
  },
+ "efimosfermin": {
+  "areas": [],
+  "events": [
+   "NCT06920043|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 24.0,
+  "synonyms": [
+   "bos580",
+   "efimosfermin"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06920043"
+ },
  "efimosfermin alfa": {
   "areas": [],
   "events": [
-   "NCT07701993|Обновление записи"
+   "NCT07701993|Обновление записи",
+   "NCT07704892|Обновление записи",
+   "NCT07791043|Обновление записи"
   ],
   "hidden": false,
   "score": 32.0,
@@ -5354,7 +6399,24 @@
    "efimosfermin alfa"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07701993"
+  "url": "https://clinicaltrials.gov/study/NCT07791043"
+ },
+ "eflapegrastim": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04570423|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "eflapegrastim",
+   "rolontis",
+   "spi2012"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04570423"
  },
  "elacestrant": {
   "areas": [
@@ -5409,17 +6471,22 @@
    "Эндокринология"
   ],
   "events": [
+   "NCT06143956|Обновление записи",
+   "NCT07282600|Обновление записи",
+   "NCT07321886|Обновление записи",
+   "NCT07353931|Обновление записи",
+   "NCT07369011|Обновление записи",
    "NCT07589608|Обновление записи",
    "NCT07765511|Обновление записи"
   ],
   "hidden": false,
-  "score": 31.0,
+  "score": 35.0,
   "synonyms": [
    "eloralintide",
    "ly3841136"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07765511"
+  "url": "https://clinicaltrials.gov/study/NCT07369011"
  },
  "elritercept": {
   "areas": [
@@ -5490,6 +6557,7 @@
    "Кардиология"
   ],
   "events": [
+   "NCT05786443|Обновление записи",
    "NCT06424288|Обновление записи",
    "NCT06531824|Обновление записи",
    "NCT06935370|Обновление записи",
@@ -5498,10 +6566,24 @@
   "hidden": false,
   "score": 37.0,
   "synonyms": [
-   "empagliflozin"
+   "empagliflozin",
+   "jardiance"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06935370"
+  "url": "https://clinicaltrials.gov/study/NCT05786443"
+ },
+ "enantone": {
+  "areas": [],
+  "events": [
+   "NCT07755956|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 31.0,
+  "synonyms": [
+   "enantone"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07755956"
  },
  "enasidenib": {
   "areas": [
@@ -5655,16 +6737,23 @@
    "Онкология"
   ],
   "events": [
+   "NCT07662928|Обновление записи",
    "NCT07882173|Обновление записи",
    "NCT07963618|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 27.0,
+  "score": 32.0,
   "synonyms": [
-   "epcoritamab"
+   "anti-cd20 cd3 bispecific antibody gen3013",
+   "duobody-cd3xcd20",
+   "epcoritamab",
+   "epcoritamab-bysp",
+   "epkinly",
+   "gen3013",
+   "tepkinly"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07963618"
+  "url": "https://clinicaltrials.gov/study/NCT07882173"
  },
  "epirubicin": {
   "areas": [
@@ -5724,6 +6813,37 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT00977574"
+ },
+ "eras801": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06934889|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "eras801"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06934889"
+ },
+ "erdafitinib intravesical delivery system · NCT05567185": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05567185|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 38.6,
+  "synonyms": [
+   "erdafitinib intravesical delivery system",
+   "jnj-42756493"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT05567185"
  },
  "eribulin": {
   "areas": [
@@ -5803,8 +6923,10 @@
    "NCT05675410|Обновление записи",
    "NCT06172296|Обновление записи",
    "NCT06406465|Обновление записи",
+   "NCT06646276|Обновление записи",
    "NCT07321912|Обновление записи",
    "NCT07472517|Обновление записи",
+   "NCT07662928|Обновление записи",
    "NCT07724457|Обновление записи",
    "NCT07916389|Новый протокол / новое исследование"
   ],
@@ -5823,7 +6945,7 @@
    "vp16"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06406465"
+  "url": "https://clinicaltrials.gov/study/NCT07662928"
  },
  "eutectic mixture local anesthetics · NCT06223659": {
   "areas": [
@@ -5844,6 +6966,28 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT06223659"
  },
+ "ev": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04700124|Результаты",
+   "NCT07815665|Обновление записи",
+   "NCT07822373|Начало набора",
+   "NCT07964281|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 43.0,
+  "synonyms": [
+   "ags-22m6e",
+   "anti-nectin-4 monoclonal antibody-drug conjugate ags-22m6e",
+   "enfortumab vedotin",
+   "ev",
+   "padcev"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT04700124"
+ },
  "evenity": {
   "areas": [],
   "events": [
@@ -5858,6 +7002,27 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07811999"
+ },
+ "everolimus": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT01434602|Обновление записи",
+   "NCT04802759|Обновление записи",
+   "NCT04895748|Остановка исследования",
+   "NCT05563220|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "afinitor",
+   "everolimus",
+   "rad001",
+   "zortress"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT04895748"
  },
  "evolocumab": {
   "areas": [],
@@ -5924,21 +7089,38 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07706374"
  },
+ "exendin 9-39": {
+  "areas": [
+   "Эндокринология"
+  ],
+  "events": [
+   "NCT07806695|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "exendin 9-39"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07806695"
+ },
  "ezabenlimab": {
   "areas": [
    "Онкология"
   ],
   "events": [
+   "NCT05471856|Обновление записи",
    "NCT07395258|Приостановка исследования",
    "NCT07851103|Начало набора"
   ],
   "hidden": false,
-  "score": 5.0,
+  "score": 7.0,
   "synonyms": [
+   "bi754091",
    "ezabenlimab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07395258"
+  "url": "https://clinicaltrials.gov/study/NCT05471856"
  },
  "famitinib": {
   "areas": [
@@ -5962,13 +7144,15 @@
    "Онкология"
   ],
   "events": [
-   "NCT05977998|Обновление записи"
+   "NCT05977998|Обновление записи",
+   "NCT07914309|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 38.6,
   "synonyms": [
    "famotidine",
-   "pepcid"
+   "pepcid",
+   "zantac360"
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT05977998"
@@ -5988,6 +7172,29 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT03486873"
+ },
+ "fe": {
+  "areas": [],
+  "events": [
+   "NCT06105151|Обновление записи",
+   "NCT06504290|Обновление записи",
+   "NCT07240636|Обновление записи",
+   "NCT07703956|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 40.0,
+  "synonyms": [
+   "adult patients",
+   "fe",
+   "high-dose group",
+   "low-dose group",
+   "medium-dose group",
+   "sad",
+   "schizophrenia",
+   "vv119"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07703956"
  },
  "fecal microbiota": {
   "areas": [],
@@ -6113,19 +7320,21 @@
  },
  "filgrastim": {
   "areas": [
-   "Онкология"
+   "Онкология",
+   "Трансплантология"
   ],
   "events": [
+   "NCT05436418|Обновление записи",
    "NCT07916389|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 27.0,
+  "score": 29.0,
   "synonyms": [
    "filgrastim",
    "g-csf"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07916389"
+  "url": "https://clinicaltrials.gov/study/NCT05436418"
  },
  "fingolimod": {
   "areas": [
@@ -6160,6 +7369,7 @@
  "fludarabine": {
   "areas": [
    "Онкология",
+   "Трансплантология",
    "Эндокринология",
    "Гематология",
    "Иммунология и аутоиммунные"
@@ -6170,18 +7380,25 @@
    "NCT02625480|Результаты",
    "NCT04416984|Обновление записи",
    "NCT04545762|Обновление записи",
+   "NCT05077527|Обновление записи",
+   "NCT05436418|Обновление записи",
    "NCT05564390|Обновление записи",
+   "NCT05702853|Обновление записи",
    "NCT06500273|Обновление записи",
+   "NCT06577025|Обновление записи",
    "NCT06807606|Обновление записи",
    "NCT07072234|Обновление записи",
    "NCT07085104|Обновление записи",
+   "NCT07149857|Обновление записи",
    "NCT07162038|Обновление записи",
+   "NCT07328503|Обновление записи",
    "NCT07524530|Обновление записи",
    "NCT07572136|Обновление записи",
    "NCT07573332|Обновление записи",
    "NCT07613788|Обновление записи",
    "NCT07672483|Начало набора",
-   "NCT07960745|Новый протокол / новое исследование"
+   "NCT07960745|Новый протокол / новое исследование",
+   "NCT07967778|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 43.0,
@@ -6192,7 +7409,7 @@
    "fluradosa"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07572136"
+  "url": "https://clinicaltrials.gov/study/NCT07967778"
  },
  "fludrocortisone": {
   "areas": [
@@ -6254,6 +7471,26 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07961863"
  },
+ "fortamet": {
+  "areas": [
+   "Эндокринология",
+   "Кардиология"
+  ],
+  "events": [
+   "NCT05065372|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "fortamet",
+   "glucophage",
+   "glumetza",
+   "metformin tab",
+   "riomet"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05065372"
+ },
  "fostamatinib": {
   "areas": [
    "Трансплантология",
@@ -6271,6 +7508,21 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT06948097"
  },
+ "fostemsavir": {
+  "areas": [],
+  "events": [
+   "NCT07053384|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 23.0,
+  "synonyms": [
+   "fostemsavir",
+   "ftr",
+   "rukobia"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07053384"
+ },
  "four naloxone nasal spray doses · NCT04764630": {
   "areas": [],
   "events": [
@@ -6286,21 +7538,36 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT04764630"
  },
+ "frevecitinib": {
+  "areas": [],
+  "events": [
+   "NCT07532265|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 30.0,
+  "synonyms": [
+   "frevecitinib"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07532265"
+ },
  "frexalimab": {
   "areas": [
+   "Трансплантология",
    "Иммунология и аутоиммунные"
   ],
   "events": [
-   "NCT07325292|Обновление записи"
+   "NCT07325292|Обновление записи",
+   "NCT07412470|Обновление записи"
   ],
   "hidden": false,
-  "score": 31.0,
+  "score": 38.0,
   "synonyms": [
    "frexalimab",
    "sar441344"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07325292"
+  "url": "https://clinicaltrials.gov/study/NCT07412470"
  },
  "fulvestrant": {
   "areas": [
@@ -6420,6 +7687,24 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT04449874"
  },
+ "gdc4198": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04802759|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "gdc4198",
+   "rg6794",
+   "rgt419b",
+   "ro7840734"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04802759"
+ },
  "gdc6036": {
   "areas": [
    "Онкология"
@@ -6450,6 +7735,20 @@
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT03122717"
+ },
+ "gefurulimab": {
+  "areas": [],
+  "events": [
+   "NCT07968220|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 28.0,
+  "synonyms": [
+   "alxn1720",
+   "gefurulimab"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07968220"
  },
  "gefurulimab-gaks": {
   "areas": [],
@@ -6487,29 +7786,36 @@
    "NCT00082706|Результаты",
    "NCT01352962|Обновление записи",
    "NCT03816163|Обновление записи",
+   "NCT03910387|Обновление записи",
    "NCT04267848|Обновление записи",
    "NCT04386746|Обновление записи",
    "NCT04579224|Обновление записи",
    "NCT04616534|Обновление записи",
    "NCT04628767|Обновление записи",
+   "NCT04700124|Результаты",
    "NCT04991025|Обновление записи",
    "NCT06225596|Обновление записи",
+   "NCT06319820|Обновление записи",
    "NCT06460298|Обновление записи",
    "NCT06467357|Обновление записи",
    "NCT06586515|Обновление записи",
    "NCT06694454|Приостановка исследования",
+   "NCT06710288|Обновление записи",
    "NCT06770582|Обновление записи",
    "NCT06788912|Обновление записи",
    "NCT06858735|Обновление записи",
+   "NCT06919965|Обновление записи",
    "NCT07007559|Обновление записи",
    "NCT07325539|Обновление записи",
    "NCT07447076|Обновление записи",
    "NCT07504588|Обновление записи",
    "NCT07743164|Обновление записи",
-   "NCT07900789|Начало набора"
+   "NCT07829783|Обновление записи",
+   "NCT07900789|Начало набора",
+   "NCT07963059|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 42.0,
+  "score": 32.0,
   "synonyms": [
    "act50",
    "dfdc",
@@ -6519,8 +7825,8 @@
    "gem",
    "gemcitabine",
    "gemcitabine hci",
-   "gemzar",
-   "ly188011"
+   "gemcitabine hydrocholoride",
+   "gemzar"
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07900789"
@@ -6586,7 +7892,8 @@
   ],
   "events": [
    "NCT05520567|Обновление записи",
-   "NCT05564390|Обновление записи"
+   "NCT05564390|Обновление записи",
+   "NCT07965776|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 45.0,
@@ -6596,7 +7903,7 @@
    "xospata"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05520567"
+  "url": "https://clinicaltrials.gov/study/NCT07965776"
  },
  "gimistotug": {
   "areas": [
@@ -6617,17 +7924,34 @@
  "giredestran": {
   "areas": [],
   "events": [
-   "NDA220791|Регистрация: одобрение",
-   "NDA221325|Регистрация: одобрение"
+   "NDA220791|Регистрация: одобрение"
   ],
   "hidden": false,
   "score": 26.0,
   "synonyms": [
-   "giredestran",
-   "giredestrant"
+   "giredestran"
   ],
   "track": "Лицензия",
-  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221325"
+  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220791"
+ },
+ "giredestrant": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04802759|Обновление записи",
+   "NDA221325|Регистрация: одобрение"
+  ],
+  "hidden": false,
+  "score": 46.0,
+  "synonyms": [
+   "gdc9545",
+   "giredestrant",
+   "rg6171",
+   "ro7197597"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT04802759"
  },
  "gleostine": {
   "areas": [
@@ -6667,18 +7991,20 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07613788"
  },
- "glucocorticoids": {
+ "glucocorticoid": {
   "areas": [],
   "events": [
+   "NCT07190196|Обновление записи",
    "NCT07569081|Начало набора"
   ],
   "hidden": false,
   "score": 30.0,
   "synonyms": [
+   "glucocorticoid",
    "glucocorticoids"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07569081"
+  "url": "https://clinicaltrials.gov/study/NCT07190196"
  },
  "go-203-2c": {
   "areas": [
@@ -6735,10 +8061,75 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07965009"
  },
+ "gs0201": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06167317|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "gs0201"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06167317"
+ },
+ "gsk3862995b": {
+  "areas": [],
+  "events": [
+   "NCT07201051|Обновление записи",
+   "NCT07915791|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 28.0,
+  "synonyms": [
+   "gsk3862995b"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07201051"
+ },
+ "gsk4524101": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06077877|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 23.6,
+  "synonyms": [
+   "gsk4524101"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06077877"
+ },
+ "gsk4527363": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT06576271|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "gsk4527363"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06576271"
+ },
  "gsk5784283": {
   "areas": [],
   "events": [
-   "NCT07780669|Обновление записи"
+   "NCT07780643|Обновление записи",
+   "NCT07780656|Обновление записи",
+   "NCT07780669|Обновление записи",
+   "NCT07782957|Обновление записи",
+   "NCT07782970|Обновление записи",
+   "NCT07782996|Обновление записи",
+   "NCT07915791|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 32.0,
@@ -6746,7 +8137,22 @@
    "gsk5784283"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07780669"
+  "url": "https://clinicaltrials.gov/study/NCT07782996"
+ },
+ "guadecitabine": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT03257761|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "guadecitabine"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT03257761"
  },
  "guanfacine": {
   "areas": [],
@@ -6760,6 +8166,25 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06408246"
+ },
+ "guselkumab": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT06663332|Обновление записи",
+   "NCT07577843|Обновление записи",
+   "NCT07577856|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 35.0,
+  "synonyms": [
+   "cnto1959",
+   "guselkumab",
+   "tremfya"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07577856"
  },
  "gzr4": {
   "areas": [
@@ -6900,6 +8325,32 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06469944"
  },
+ "hfa134a": {
+  "areas": [],
+  "events": [
+   "NCT07645248|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 30.0,
+  "synonyms": [
+   "hfa134a"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07645248"
+ },
+ "hfa152a": {
+  "areas": [],
+  "events": [
+   "NCT07645248|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 30.0,
+  "synonyms": [
+   "hfa152a"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07645248"
+ },
  "hgg or ependymoma ages · NCT04978727": {
   "areas": [
    "Онкология"
@@ -6915,6 +8366,19 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT04978727"
  },
+ "hhk001": {
+  "areas": [],
+  "events": [
+   "NCT07755956|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 31.0,
+  "synonyms": [
+   "hhk001"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07755956"
+ },
  "hm2002": {
   "areas": [
    "Кардиология"
@@ -6929,6 +8393,22 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07961772"
+ },
+ "hm781-36": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05378763|Приостановка исследования"
+  ],
+  "hidden": false,
+  "score": 27.0,
+  "synonyms": [
+   "hm781-36",
+   "poziotinib"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05378763"
  },
  "hma": {
   "areas": [
@@ -7022,6 +8502,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05582499"
  },
+ "hrs5765": {
+  "areas": [
+   "Кардиология"
+  ],
+  "events": [
+   "NCT07551167|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 36.0,
+  "synonyms": [
+   "hrs5765"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07551167"
+ },
  "hrs6209": {
   "areas": [
    "Онкология"
@@ -7102,6 +8597,20 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07951931"
  },
+ "ht31-1": {
+  "areas": [],
+  "events": [
+   "NCT07449572|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "hcith3-mab humanized anti-citrullinated histone h3 monoclonal antibody",
+   "ht31-1"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07449572"
+ },
  "human cord blood mononuclear cells human umbilical cord mesenchymal stem cells · NCT01443689": {
   "areas": [],
   "events": [
@@ -7180,7 +8689,8 @@
    "NCT05816226|Обновление записи",
    "NCT06136624|Обновление записи",
    "NCT06317662|Обновление записи",
-   "NCT07796997|Начало набора"
+   "NCT07796997|Начало набора",
+   "NCT07909291|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 44.0,
@@ -7228,6 +8738,22 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07953413"
+ },
+ "hz su vaccine · NCT06890416": {
+  "areas": [],
+  "events": [
+   "NCT06890416|Результаты"
+  ],
+  "hidden": true,
+  "score": 33.0,
+  "synonyms": [
+   "hz su",
+   "hz su vaccine",
+   "rzv",
+   "shingrix"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06890416"
  },
  "i-dxd": {
   "areas": [
@@ -7341,7 +8867,8 @@
  },
  "ibrutinib": {
   "areas": [
-   "Онкология"
+   "Онкология",
+   "Гематология"
   ],
   "events": [
    "NCT02159755|Обновление записи",
@@ -7349,7 +8876,9 @@
    "NCT03223610|Обновление записи",
    "NCT03701282|Обновление записи",
    "NCT03737981|Обновление записи",
-   "NCT06649812|Обновление записи"
+   "NCT04273139|Обновление записи",
+   "NCT06649812|Обновление записи",
+   "NCT06788509|Обновление записи"
   ],
   "hidden": false,
   "score": 47.0,
@@ -7361,10 +8890,11 @@
    "cra032765",
    "ibrutinib",
    "imbruvica",
+   "jnj-54179060",
    "pci32765"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06649812"
+  "url": "https://clinicaltrials.gov/study/NCT06788509"
  },
  "ic01": {
   "areas": [
@@ -7380,6 +8910,22 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT03474861"
+ },
+ "icotrokinra": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT07196722|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 39.0,
+  "synonyms": [
+   "icotrokinra",
+   "jnj-77242113"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07196722"
  },
  "ide161": {
   "areas": [
@@ -7413,6 +8959,21 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07174583"
  },
+ "idelalisib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06846671|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 60.0,
+  "synonyms": [
+   "idelalisib"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06846671"
+ },
  "ifosfamide": {
   "areas": [
    "Онкология"
@@ -7439,6 +9000,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07724457"
  },
+ "il-18bp": {
+  "areas": [],
+  "events": [
+   "NCT03113760|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 33.0,
+  "synonyms": [
+   "il-18bp",
+   "r-hil-18bp",
+   "tadekinig alfa"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT03113760"
+ },
  "il12": {
   "areas": [
    "Онкология"
@@ -7453,6 +9029,22 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07672483"
+ },
+ "imaging": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07887971|Начало набора"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "64cu cu-aky-2519",
+   "imaging"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07887971"
  },
  "imatinib": {
   "areas": [
@@ -7530,35 +9122,58 @@
  "immunoglobulin": {
   "areas": [
    "Трансплантология",
-   "Кардиология"
+   "Кардиология",
+   "Гематология"
   ],
   "events": [
    "NCT05156710|Обновление записи",
-   "NCT05350774|Обновление записи"
+   "NCT05350774|Обновление записи",
+   "NCT06533098|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 40.0,
+  "synonyms": [
+   "immunoglobulin",
+   "immunoglobulins",
+   "ivig"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06533098"
+ },
+ "immunotherapy": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06974110|Обновление записи"
   ],
   "hidden": false,
   "score": 38.6,
   "synonyms": [
-   "immunoglobulin",
-   "ivig"
+   "immunotherapy"
   ],
   "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT05350774"
+  "url": "https://clinicaltrials.gov/study/NCT06974110"
  },
  "inavolisib": {
   "areas": [
    "Онкология"
   ],
   "events": [
-   "NCT04449874|Обновление записи"
+   "NCT04449874|Обновление записи",
+   "NCT04802759|Обновление записи"
   ],
   "hidden": false,
-  "score": 38.6,
+  "score": 40.0,
   "synonyms": [
-   "inavolisib"
+   "gdc0077",
+   "inavolisib",
+   "itovebi",
+   "rg6114",
+   "ro7113755"
   ],
-  "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT04449874"
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT04802759"
  },
  "inclisiran": {
   "areas": [
@@ -7566,17 +9181,20 @@
   ],
   "events": [
    "NCT05739383|Обновление записи",
-   "NCT06597006|Обновление записи"
+   "NCT06597006|Обновление записи",
+   "NCT06597019|Обновление записи",
+   "NCT07610278|Обновление записи"
   ],
   "hidden": false,
   "score": 37.0,
   "synonyms": [
    "inclisiran",
    "inclisiran ml",
-   "kjx839"
+   "kjx839",
+   "leqvio"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06597006"
+  "url": "https://clinicaltrials.gov/study/NCT07610278"
  },
  "incobotulinumtoxina": {
   "areas": [],
@@ -7608,17 +9226,21 @@
   "url": "https://clinicaltrials.gov/study/NCT06384157"
  },
  "inebilizumab": {
-  "areas": [],
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
   "events": [
+   "NCT04372615|Обновление записи",
    "NCT06987539|Обновление записи"
   ],
   "hidden": false,
-  "score": 17.0,
+  "score": 29.0,
   "synonyms": [
-   "inebilizumab"
+   "inebilizumab",
+   "uplizna"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06987539"
+  "url": "https://clinicaltrials.gov/study/NCT04372615"
  },
  "inhaled treprostinil": {
   "areas": [
@@ -7634,6 +9256,19 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07953413"
+ },
+ "insti-based art": {
+  "areas": [],
+  "events": [
+   "NCT07053384|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 23.0,
+  "synonyms": [
+   "insti-based art"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07053384"
  },
  "insulin degludec": {
   "areas": [
@@ -7663,12 +9298,44 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT04183491"
  },
+ "intraparenchymal db3-mimsh3": {
+  "areas": [],
+  "events": [
+   "NCT07965763|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 17.0,
+  "synonyms": [
+   "intraparenchymal db3-mimsh3",
+   "lts201"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07965763"
+ },
+ "iohexol ml injectable · NCT05065372": {
+  "areas": [
+   "Эндокринология",
+   "Кардиология"
+  ],
+  "events": [
+   "NCT05065372|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 26.0,
+  "synonyms": [
+   "iohexol ml injectable",
+   "omnipaque"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05065372"
+ },
  "iparomlimab": {
   "areas": [
    "Онкология"
   ],
   "events": [
-   "NCT07882888|Начало набора"
+   "NCT07882888|Начало набора",
+   "NCT07966127|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 37.0,
@@ -7676,7 +9343,25 @@
    "iparomlimab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07882888"
+  "url": "https://clinicaltrials.gov/study/NCT07966127"
+ },
+ "ipatasertib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04802759|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "gdc0068",
+   "ipatasertib",
+   "rg7440",
+   "ro5532961"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04802759"
  },
  "ipilimumab": {
   "areas": [
@@ -7685,6 +9370,8 @@
   ],
   "events": [
    "NCT02339571|Обновление записи",
+   "NCT03104439|Обновление записи",
+   "NCT03241186|Результаты",
    "NCT03604991|Обновление записи",
    "NCT03899155|Обновление записи",
    "NCT04079712|Обновление записи",
@@ -7705,7 +9392,7 @@
    "yervoy"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05584670"
+  "url": "https://clinicaltrials.gov/study/NCT03604991"
  },
  "iptacopan": {
   "areas": [],
@@ -7730,33 +9417,21 @@
    "Онкология"
   ],
   "events": [
+   "NCT04361708|Обновление записи",
+   "NCT05379595|Обновление записи",
    "NCT05412082|Обновление записи",
    "NCT06172296|Обновление записи",
-   "NCT06586515|Обновление записи"
+   "NCT06586515|Обновление записи",
+   "NCT06662786|Обновление записи",
+   "NCT06974110|Обновление записи"
   ],
   "hidden": false,
-  "score": 44.0,
+  "score": 40.0,
   "synonyms": [
    "irinotecan"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06172296"
- },
- "isa51": {
-  "areas": [
-   "Онкология"
-  ],
-  "events": [
-   "NCT05642195|Приостановка исследования"
-  ],
-  "hidden": false,
-  "score": 12.0,
-  "synonyms": [
-   "isa51",
-   "registered trademark"
-  ],
-  "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05642195"
+  "url": "https://clinicaltrials.gov/study/NCT06974110"
  },
  "isatuximab": {
   "areas": [
@@ -7790,6 +9465,19 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT02203526"
  },
+ "isl len": {
+  "areas": [],
+  "events": [
+   "NCT06630299|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 34.0,
+  "synonyms": [
+   "isl len"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06630299"
+ },
  "ismn": {
   "areas": [
    "Кардиология"
@@ -7805,6 +9493,19 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07957196"
+ },
+ "isunakinra": {
+  "areas": [],
+  "events": [
+   "NCT07965750|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "isunakinra"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07965750"
  },
  "itepekimab": {
   "areas": [],
@@ -7869,21 +9570,23 @@
  },
  "ivosidenib": {
   "areas": [
-   "Онкология"
+   "Онкология",
+   "Гематология"
   ],
   "events": [
    "NCT02677922|Обновление записи",
-   "NCT03155620|Обновление записи"
+   "NCT03155620|Обновление записи",
+   "NCT03173248|Обновление записи"
   ],
   "hidden": false,
-  "score": 43.0,
+  "score": 45.0,
   "synonyms": [
    "ag120",
    "ivosidenib",
    "tibsovo"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT02677922"
+  "url": "https://clinicaltrials.gov/study/NCT03173248"
  },
  "ixazomib": {
   "areas": [
@@ -7930,30 +9633,494 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT05445843"
  },
- "jnj": {
+ "jnj-101556143": {
   "areas": [
    "Онкология"
   ],
   "events": [
-   "NCT03155620|Обновление записи",
-   "NCT07332507|Обновление записи"
+   "NCT06095089|Обновление записи",
+   "NCT07832292|Обновление записи",
+   "NCT07906717|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 44.0,
+  "synonyms": [
+   "hld0915",
+   "jnj-101556143"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07906717"
+ },
+ "jnj-102299639": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06768489|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-102299639"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06768489"
+ },
+ "jnj-42847922": {
+  "areas": [],
+  "events": [
+   "NCT07573176|Обновление записи"
   ],
   "hidden": false,
   "score": 34.0,
   "synonyms": [
-   "balversa",
-   "erdafitinib",
-   "jnj",
-   "jnj-42756493",
-   "jnj-64007957",
-   "jnj42756493",
-   "jnj64007957",
-   "teclistamab",
-   "teclistamab-cqyv",
-   "tecvayli"
+   "jnj-42847922",
+   "seltorexant"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07332507"
+  "url": "https://clinicaltrials.gov/study/NCT07573176"
+ },
+ "jnj-64042056": {
+  "areas": [],
+  "events": [
+   "NCT06544616|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "jnj-64042056"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06544616"
+ },
+ "jnj-64264681": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT06788509|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-64264681"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06788509"
+ },
+ "jnj-64407564": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05552222|Обновление записи",
+   "NCT06577025|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 40.0,
+  "synonyms": [
+   "jnj-64407564",
+   "talquetamab"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06577025"
+ },
+ "jnj-64619178": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT06788509|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-64619178"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06788509"
+ },
+ "jnj-67856633": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT06788509|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-67856633",
+   "safimaltib"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06788509"
+ },
+ "jnj-67896049": {
+  "areas": [
+   "Кардиология"
+  ],
+  "events": [
+   "NCT05179876|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 27.0,
+  "synonyms": [
+   "jnj-67896049",
+   "selexipag"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05179876"
+ },
+ "jnj-67896062": {
+  "areas": [
+   "Кардиология"
+  ],
+  "events": [
+   "NCT05179876|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 27.0,
+  "synonyms": [
+   "jnj-67896062",
+   "macitentan"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05179876"
+ },
+ "jnj-70218902": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT06788509|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-70218902"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06788509"
+ },
+ "jnj-74856665": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT06788509|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-74856665"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06788509"
+ },
+ "jnj-75348780": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT06788509|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-75348780"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06788509"
+ },
+ "jnj-78934804": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT07577843|Обновление записи",
+   "NCT07577856|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 39.0,
+  "synonyms": [
+   "jnj-78934804",
+   "jnj4804"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07577856"
+ },
+ "jnj-79635322": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05652335|Обновление записи",
+   "NCT06768489|Обновление записи",
+   "NCT07258511|Обновление записи",
+   "NCT07589634|Обновление записи",
+   "NCT07665450|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 40.0,
+  "synonyms": [
+   "jnj-79635322",
+   "ramantamig"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07665450"
+ },
+ "jnj-80948543": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT05424822|Обновление записи",
+   "NCT06788509|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-80948543"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06788509"
+ },
+ "jnj-81201887": {
+  "areas": [],
+  "events": [
+   "NCT05811351|Обновление записи",
+   "NCT06635148|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 34.0,
+  "synonyms": [
+   "aavcagscd59",
+   "jnj-81201887"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06635148"
+ },
+ "jnj-86974680": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07319871|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-86974680"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07319871"
+ },
+ "jnj-87189401": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06095089|Обновление записи",
+   "NCT07082920|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-87189401",
+   "psmaxcd28"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07082920"
+ },
+ "jnj-87562761": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06604715|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-87562761"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06604715"
+ },
+ "jnj-87704916": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06311578|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-87704916"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06311578"
+ },
+ "jnj-87801493": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT06788509|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-87801493"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06788509"
+ },
+ "jnj-88549968": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06150157|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-88549968"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06150157"
+ },
+ "jnj-89402638": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06663319|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-89402638"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06663319"
+ },
+ "jnj-89862175": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07223125|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-89862175"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07223125"
+ },
+ "jnj-90301900": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07219212|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "functionalized hafnium oxide nanoparticles",
+   "jnj-90301900",
+   "nbtxr3"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07219212"
+ },
+ "jnj-95298177": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07082920|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "arx517",
+   "jnj-95298177"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07082920"
+ },
+ "jnj-95437446": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07107230|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-95437446"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07107230"
+ },
+ "jnj-95597528": {
+  "areas": [],
+  "events": [
+   "NCT07746687|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 30.0,
+  "synonyms": [
+   "jnj-95597528"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07746687"
+ },
+ "jnj-95804306": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07572006|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-95804306"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07572006"
+ },
+ "jnj-99245354": {
+  "areas": [],
+  "events": [
+   "NCT07807865|Обновление записи",
+   "NCT07856420|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 34.0,
+  "synonyms": [
+   "iti1284",
+   "jnj-99245354"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07856420"
  },
  "js207": {
   "areas": [
@@ -8094,7 +10261,8 @@
   "areas": [],
   "events": [
    "NCT05437575|Обновление записи",
-   "NCT06231563|Обновление записи"
+   "NCT06231563|Обновление записи",
+   "NCT06620042|Обновление записи"
   ],
   "hidden": false,
   "score": 34.0,
@@ -8102,7 +10270,7 @@
    "ketamine"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05437575"
+  "url": "https://clinicaltrials.gov/study/NCT06620042"
  },
  "kk2223": {
   "areas": [],
@@ -8151,32 +10319,33 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT03155620"
  },
- "l-pam": {
-  "areas": [
-   "Онкология",
-   "Гематология"
-  ],
+ "kr25102": {
+  "areas": [],
   "events": [
-   "NCT00114101|Обновление записи",
-   "NCT05564390|Обновление записи",
-   "NCT06172296|Обновление записи"
+   "NCT07966101|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 47.0,
+  "score": 31.0,
   "synonyms": [
-   "alanine nitrogen mustard",
-   "cb3025",
-   "l-pam",
-   "l-phenylalanine mustard",
-   "l-sarcolysin",
-   "l-sarcolysin phenylalanine mustard",
-   "l-sarcolysine",
-   "melphalan",
-   "melphalan injection-hepatic delivery system",
-   "melphalanum"
+   "kr25102"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05564390"
+  "url": "https://clinicaltrials.gov/study/NCT07966101"
+ },
+ "l-citrulline": {
+  "areas": [
+   "Кардиология"
+  ],
+  "events": [
+   "NCT07965828|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 33.0,
+  "synonyms": [
+   "l-citrulline"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07965828"
  },
  "lactobacillus plantarum": {
   "areas": [],
@@ -8203,6 +10372,22 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07961863"
+ },
+ "lanreotide atg": {
+  "areas": [
+   "Онкология",
+   "Эндокринология"
+  ],
+  "events": [
+   "NCT05050942|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 40.0,
+  "synonyms": [
+   "lanreotide atg"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05050942"
  },
  "laroprovstat": {
   "areas": [
@@ -8234,6 +10419,24 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07619131"
+ },
+ "lazertinib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05498428|Обновление записи",
+   "NCT07586202|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "jnj-73841937",
+   "jnj-73841937 yh25448",
+   "lazertinib"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07586202"
  },
  "lb2501": {
   "areas": [
@@ -8290,7 +10493,11 @@
    "NCT03223610|Обновление записи",
    "NCT03500445|Обновление записи",
    "NCT04301076|Приостановка исследования",
+   "NCT05552222|Обновление записи",
+   "NCT06577025|Обновление записи",
    "NCT06649812|Обновление записи",
+   "NCT06768489|Обновление записи",
+   "NCT07665450|Обновление записи",
    "NCT07960745|Новый протокол / новое исследование",
    "NCT07963618|Новый протокол / новое исследование"
   ],
@@ -8303,7 +10510,7 @@
    "revlimid"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07963618"
+  "url": "https://clinicaltrials.gov/study/NCT07665450"
  },
  "lenvatinib": {
   "areas": [
@@ -8357,6 +10564,8 @@
    "NCT00082706|Результаты",
    "NCT02839915|Обновление записи",
    "NCT03899155|Обновление записи",
+   "NCT04361708|Обновление записи",
+   "NCT05379595|Обновление записи",
    "NCT05412082|Обновление записи",
    "NCT06124157|Обновление записи",
    "NCT06317662|Обновление записи",
@@ -8364,10 +10573,11 @@
    "NCT06586515|Обновление записи",
    "NCT06780111|Обновление записи",
    "NCT07043400|Обновление записи",
+   "NCT07733180|Обновление записи",
    "NCT07844187|Начало набора"
   ],
-  "hidden": false,
-  "score": 47.0,
+  "hidden": true,
+  "score": 54.0,
   "synonyms": [
    "citrovorum",
    "folinate",
@@ -8377,7 +10587,22 @@
    "wellcovorin"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07043400"
+  "url": "https://clinicaltrials.gov/study/NCT07733180"
+ },
+ "leucovorin levoleucovorin": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06662786|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 44.0,
+  "synonyms": [
+   "leucovorin levoleucovorin"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06662786"
  },
  "leukine": {
   "areas": [
@@ -8385,13 +10610,15 @@
   ],
   "events": [
    "NCT02339571|Обновление записи",
+   "NCT03304821|Результаты",
    "NCT07437963|Обновление записи"
   ],
   "hidden": false,
-  "score": 40.0,
+  "score": 43.0,
   "synonyms": [
    "23-l-leucinecolony-stimulating factor",
    "drg0012",
+   "gm-csf",
    "leukine",
    "prokine",
    "rhu gm-cfs",
@@ -8400,7 +10627,7 @@
    "sargramostim"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07437963"
+  "url": "https://clinicaltrials.gov/study/NCT03304821"
  },
  "leuprolide": {
   "areas": [
@@ -8617,6 +10844,20 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06364176"
  },
+ "lotivibart": {
+  "areas": [],
+  "events": [
+   "NCT07053384|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 19.0,
+  "synonyms": [
+   "lotivibart",
+   "vh3810109"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07053384"
+ },
  "low-molecular-weight hyaluronic acid · NCT07961863": {
   "areas": [],
   "events": [
@@ -8629,6 +10870,21 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07961863"
+ },
+ "lpx-ti641": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT06982352|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "lpx-ti641"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06982352"
  },
  "ltp": {
   "areas": [
@@ -8660,6 +10916,38 @@
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT04086485"
+ },
+ "lu177": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06095089|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "lu177"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06095089"
+ },
+ "lumateperone": {
+  "areas": [],
+  "events": [
+   "NCT06372964|Обновление записи",
+   "NCT06690398|Обновление записи",
+   "NCT06706674|Обновление записи",
+   "NCT07747389|Начало набора"
+  ],
+  "hidden": false,
+  "score": 34.0,
+  "synonyms": [
+   "caplyta",
+   "lumateperone"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06706674"
  },
  "lurbinectedin": {
   "areas": [
@@ -8696,6 +10984,23 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05564390"
+ },
+ "lutetium lu dotatate · NCT06395402": {
+  "areas": [
+   "Онкология",
+   "Эндокринология"
+  ],
+  "events": [
+   "NCT06395402|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 38.6,
+  "synonyms": [
+   "lutathera",
+   "lutetium lu dotatate"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06395402"
  },
  "lutikizumab": {
   "areas": [
@@ -8756,6 +11061,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07317934"
  },
+ "ly3305677": {
+  "areas": [
+   "Эндокринология"
+  ],
+  "events": [
+   "NCT06143956|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 35.0,
+  "synonyms": [
+   "ly3305677"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06143956"
+ },
  "ly3457263": {
   "areas": [
    "Эндокринология"
@@ -8785,6 +11105,21 @@
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07169851"
+ },
+ "ly3549492": {
+  "areas": [
+   "Эндокринология"
+  ],
+  "events": [
+   "NCT06143956|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 35.0,
+  "synonyms": [
+   "ly3549492"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06143956"
  },
  "ly3962673": {
   "areas": [
@@ -8836,7 +11171,8 @@
    "Эндокринология"
   ],
   "events": [
-   "NCT07890376|Начало набора"
+   "NCT06143956|Обновление записи",
+   "NCT07890376|Обновление записи"
   ],
   "hidden": false,
   "score": 35.0,
@@ -8891,6 +11227,22 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07072234"
  },
+ "m-cenk": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06710288|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 27.0,
+  "synonyms": [
+   "autologous memory cytokine enriched natural killer",
+   "m-cenk"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06710288"
+ },
  "m0324": {
   "areas": [
    "Онкология"
@@ -8906,11 +11258,43 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07166601"
  },
+ "m7824": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04417660|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "m7824"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04417660"
+ },
+ "macitentan tadalafil fdc · NCT05179876": {
+  "areas": [
+   "Кардиология"
+  ],
+  "events": [
+   "NCT05179876|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 27.0,
+  "synonyms": [
+   "jnj-68150420",
+   "macitentan tadalafil fdc"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05179876"
+ },
  "macupatide": {
   "areas": [
    "Эндокринология"
   ],
   "events": [
+   "NCT06143956|Обновление записи",
    "NCT07589608|Обновление записи",
    "NCT07765511|Обновление записи"
   ],
@@ -8921,7 +11305,7 @@
    "macupatide"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07765511"
+  "url": "https://clinicaltrials.gov/study/NCT06143956"
  },
  "magtrace": {
   "areas": [
@@ -9031,6 +11415,32 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07525375"
  },
+ "mdi14": {
+  "areas": [],
+  "events": [
+   "NCT06283966|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 32.0,
+  "synonyms": [
+   "mdi14"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06283966"
+ },
+ "mdi320": {
+  "areas": [],
+  "events": [
+   "NCT06283966|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 32.0,
+  "synonyms": [
+   "mdi320"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06283966"
+ },
  "medi-tbs": {
   "areas": [],
   "events": [
@@ -9049,6 +11459,7 @@
    "Кардиология"
   ],
   "events": [
+   "NCT07302854|Обновление записи",
    "NCT07606807|Обновление записи"
   ],
   "hidden": false,
@@ -9057,7 +11468,37 @@
    "medical"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07606807"
+  "url": "https://clinicaltrials.gov/study/NCT07302854"
+ },
+ "melphalan": {
+  "areas": [
+   "Онкология",
+   "Трансплантология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT00114101|Обновление записи",
+   "NCT01078454|Остановка исследования",
+   "NCT05436418|Обновление записи",
+   "NCT05564390|Обновление записи",
+   "NCT06172296|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 32.0,
+  "synonyms": [
+   "alanine nitrogen mustard",
+   "cb3025",
+   "l-pam",
+   "l-phenylalanine mustard",
+   "l-sarcolysin",
+   "l-sarcolysin phenylalanine mustard",
+   "l-sarcolysine",
+   "melphalan",
+   "melphalan injection-hepatic delivery system",
+   "melphalanum"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05436418"
  },
  "memantine": {
   "areas": [],
@@ -9100,6 +11541,34 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT04183192"
+ },
+ "mer511": {
+  "areas": [],
+  "events": [
+   "NCT07305818|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 19.0,
+  "synonyms": [
+   "mer511"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07305818"
+ },
+ "mesna": {
+  "areas": [
+   "Трансплантология"
+  ],
+  "events": [
+   "NCT05436418|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "mesna"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT05436418"
  },
  "met097": {
   "areas": [
@@ -9176,21 +11645,25 @@
  },
  "methotrexate": {
   "areas": [
-   "Онкология"
+   "Онкология",
+   "Иммунология и аутоиммунные"
   ],
   "events": [
    "NCT02203526|Обновление записи",
+   "NCT03571321|Обновление записи",
    "NCT04628767|Обновление записи",
    "NCT04960579|Обновление записи",
    "NCT06124157|Обновление записи",
    "NCT06317662|Обновление записи",
    "NCT07321912|Обновление записи",
-   "NCT07724457|Обновление записи"
+   "NCT07724457|Обновление записи",
+   "NCT07895524|Начало набора"
   ],
   "hidden": false,
   "score": 44.0,
   "synonyms": [
    "abitrexate",
+   "administration",
    "alpha-methopterin",
    "amethopterin",
    "brimexate",
@@ -9198,20 +11671,50 @@
    "emtexate",
    "emthexat",
    "emthexate",
-   "farmitrexat",
-   "fauldexato"
+   "farmitrexat"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT04628767"
+  "url": "https://clinicaltrials.gov/study/NCT03571321"
  },
- "methylprednisolone": {
+ "methotrexate product": {
   "areas": [
    "Онкология"
   ],
   "events": [
+   "NCT03571321|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "methotrexate product"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT03571321"
+ },
+ "methylone": {
+  "areas": [],
+  "events": [
+   "NCT07836647|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 34.0,
+  "synonyms": [
+   "methylone",
+   "tsnd201"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07836647"
+ },
+ "methylprednisolone": {
+  "areas": [
+   "Онкология",
+   "Трансплантология"
+  ],
+  "events": [
    "NCT02166463|Обновление записи",
    "NCT06317662|Обновление записи",
-   "NCT06717347|Обновление записи"
+   "NCT06717347|Обновление записи",
+   "NCT07412470|Обновление записи"
   ],
   "hidden": false,
   "score": 47.0,
@@ -9228,7 +11731,7 @@
    "medlone"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06717347"
+  "url": "https://clinicaltrials.gov/study/NCT07412470"
  },
  "metronidazole": {
   "areas": [],
@@ -9274,6 +11777,22 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07492134"
  },
+ "microci 225ac-mti-201": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05496686|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "microci 225ac-mti-201",
+   "microci 225actinium-mti-201"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT05496686"
+ },
  "midazolam": {
   "areas": [
    "Онкология"
@@ -9304,6 +11823,25 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT03911505"
  },
+ "milvexian": {
+  "areas": [
+   "Кардиология"
+  ],
+  "events": [
+   "NCT05702034|Обновление записи",
+   "NCT05754957|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 39.0,
+  "synonyms": [
+   "bms986177",
+   "jnj-70033093",
+   "jnj-70033093 bms-986177",
+   "milvexian"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05754957"
+ },
  "mirabegron": {
   "areas": [
    "Эндокринология"
@@ -9324,15 +11862,20 @@
    "Онкология"
   ],
   "events": [
-   "NCT06876142|Приостановка исследования"
+   "NCT06876142|Приостановка исследования",
+   "NCT07061951|Обновление записи"
   ],
   "hidden": false,
   "score": 23.6,
   "synonyms": [
-   "mirdametinib"
+   "gomekli",
+   "mek inhibitor pd0325901",
+   "mirdametinib",
+   "pd0325901",
+   "pd901"
   ],
   "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT06876142"
+  "url": "https://clinicaltrials.gov/study/NCT07061951"
  },
  "mirikizumab": {
   "areas": [
@@ -9376,6 +11919,31 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07656415"
  },
+ "mitomycin": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06770582|Обновление записи",
+   "NCT06919965|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 42.0,
+  "synonyms": [
+   "ametycine",
+   "jelmyto",
+   "mito",
+   "mito-c",
+   "mito-medac",
+   "mitocin",
+   "mitocin-c",
+   "mitolem",
+   "mitomycin",
+   "mitomycin c"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06919965"
+ },
  "mk2140": {
   "areas": [
    "Онкология"
@@ -9409,6 +11977,38 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT03486873"
  },
+ "mk8690": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT07895524|Начало набора"
+  ],
+  "hidden": false,
+  "score": 31.0,
+  "synonyms": [
+   "mk8690",
+   "pra052"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07895524"
+ },
+ "mmc": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06319820|Обновление записи",
+   "NCT07829783|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 44.0,
+  "synonyms": [
+   "mmc"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07829783"
+ },
  "mobocertinib": {
   "areas": [
    "Онкология"
@@ -9426,19 +12026,67 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT03807778"
  },
- "momelotinib": {
+ "modzatinib": {
   "areas": [],
   "events": [
+   "NCT07935590|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 28.0,
+  "synonyms": [
+   "ati2138",
+   "modzatinib"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07935590"
+ },
+ "molecular weight heparin · NCT05498428": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05498428|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 38.6,
+  "synonyms": [
+   "lmwh",
+   "molecular weight heparin"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT05498428"
+ },
+ "moma341": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06974110|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "moma341"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06974110"
+ },
+ "momelotinib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06150157|Обновление записи",
    "NCT07569081|Начало набора"
   ],
   "hidden": false,
-  "score": 30.0,
+  "score": 42.0,
   "synonyms": [
    "gsk3070785",
    "momelotinib"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07569081"
+  "url": "https://clinicaltrials.gov/study/NCT06150157"
  },
  "mometasone furoate nasal spray · NCT06834347": {
   "areas": [],
@@ -9573,6 +12221,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07325292"
  },
+ "mrt2359": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07745361|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "mrt2359"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07745361"
+ },
  "mt201": {
   "areas": [],
   "events": [
@@ -9666,31 +12329,49 @@
    "Трансплантология"
   ],
   "events": [
-   "NCT05156710|Обновление записи"
+   "NCT05156710|Обновление записи",
+   "NCT07412470|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 42.0,
+  "synonyms": [
+   "mycophenolate"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07412470"
+ },
+ "mycophenolate mofeti": {
+  "areas": [
+   "Трансплантология"
+  ],
+  "events": [
+   "NCT05436418|Обновление записи"
   ],
   "hidden": false,
   "score": 38.6,
   "synonyms": [
-   "mycophenolate"
+   "mycophenolate mofeti"
   ],
   "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT05156710"
+  "url": "https://clinicaltrials.gov/study/NCT05436418"
  },
  "mycophenolate mofetil": {
   "areas": [
-   "Онкология"
+   "Онкология",
+   "Трансплантология"
   ],
   "events": [
    "NCT06807606|Обновление записи",
    "NCT07162038|Обновление записи",
+   "NCT07412470|Обновление записи",
    "NCT07524530|Обновление записи"
   ],
   "hidden": false,
-  "score": 38.6,
+  "score": 42.0,
   "synonyms": [
    "mycophenolate mofetil"
   ],
-  "track": "Субстанция",
+  "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07524530"
  },
  "n803": {
@@ -9699,14 +12380,15 @@
   ],
   "events": [
    "NCT05642195|Приостановка исследования",
+   "NCT06710288|Обновление записи",
    "NCT07574541|Обновление записи"
   ],
   "hidden": false,
-  "score": 23.6,
+  "score": 12.0,
   "synonyms": [
    "n803"
   ],
-  "track": "Субстанция",
+  "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07574541"
  },
  "nab paclitaxel": {
@@ -9730,16 +12412,21 @@
   ],
   "events": [
    "NCT03816163|Обновление записи",
+   "NCT03910387|Обновление записи",
    "NCT06586515|Обновление записи",
-   "NCT07958652|Новый протокол / новое исследование"
+   "NCT07958652|Новый протокол / новое исследование",
+   "NCT07963059|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 45.0,
+  "score": 49.0,
   "synonyms": [
-   "nab-paclitaxel"
+   "abi007",
+   "abraxane",
+   "nab-paclitaxel",
+   "nanoparticle albumin-bound paclitaxel"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT03816163"
+  "url": "https://clinicaltrials.gov/study/NCT03910387"
  },
  "nacresertib": {
   "areas": [
@@ -9896,6 +12583,21 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT07796373"
  },
+ "neo100": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06357377|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "neo100"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06357377"
+ },
  "nepafenac ophthalmic": {
   "areas": [],
   "events": [
@@ -9977,6 +12679,41 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06332339"
  },
+ "nicotine patch": {
+  "areas": [],
+  "events": [
+   "NCT05610800|Результаты"
+  ],
+  "hidden": false,
+  "score": 31.0,
+  "synonyms": [
+   "nicotine patch"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05610800"
+ },
+ "nipocalimab": {
+  "areas": [
+   "Кардиология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT05265273|Обновление записи",
+   "NCT05912517|Обновление записи",
+   "NCT06533098|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 33.0,
+  "synonyms": [
+   "jnj-80202135",
+   "jnj-86507083",
+   "m281",
+   "m281 jnj-80202135",
+   "nipocalimab"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06533098"
+ },
  "niraparib": {
   "areas": [
    "Онкология"
@@ -9984,17 +12721,18 @@
   "events": [
    "NCT03601923|Результаты",
    "NCT05700721|Обновление записи",
+   "NCT06077877|Остановка исследования",
    "NCT06915025|Обновление записи"
   ],
   "hidden": false,
-  "score": 47.0,
+  "score": 30.0,
   "synonyms": [
    "mk4827",
    "niraparib",
    "zejula"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05700721"
+  "url": "https://clinicaltrials.gov/study/NCT06077877"
  },
  "nispomeben": {
   "areas": [
@@ -10010,6 +12748,19 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05476276"
+ },
+ "nitric oxide ppm · NCT02498535": {
+  "areas": [],
+  "events": [
+   "NCT02498535|Остановка исследования"
+  ],
+  "hidden": true,
+  "score": 14.0,
+  "synonyms": [
+   "nitric oxide ppm"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT02498535"
  },
  "nitrous oxide sedation · NCT07964983": {
   "areas": [],
@@ -10034,9 +12785,12 @@
    "NCT02339571|Обновление записи",
    "NCT02393794|Обновление записи",
    "NCT02595944|Обновление записи",
+   "NCT03104439|Обновление записи",
+   "NCT03241186|Результаты",
    "NCT03604991|Обновление записи",
    "NCT03899155|Обновление записи",
    "NCT04079712|Обновление записи",
+   "NCT04295863|Обновление записи",
    "NCT04991025|Обновление записи",
    "NCT05136196|Обновление записи",
    "NCT05136677|Результаты",
@@ -10044,8 +12798,10 @@
    "NCT05675410|Обновление записи",
    "NCT05987332|Обновление записи",
    "NCT06362369|Обновление записи",
+   "NCT06646276|Обновление записи",
    "NCT06963905|Обновление записи",
    "NCT07219459|Обновление записи",
+   "NCT07221149|Обновление записи",
    "NCT07281924|Начало набора",
    "NCT07405164|Обновление записи",
    "NCT07902921|Обновление записи"
@@ -10054,18 +12810,33 @@
   "score": 43.0,
   "synonyms": [
    "abp206",
+   "atigotatug",
    "bcd263",
    "bms-936558-01",
    "bms936558",
+   "bms986489",
    "cmab819",
    "mdx1106",
    "nivo",
-   "nivolumab",
-   "nivolumab biosimilar abp",
-   "nivolumab biosimilar bcd-263"
+   "nivolumab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07281924"
+  "url": "https://clinicaltrials.gov/study/NCT07902921"
+ },
+ "nivolumab extended": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04295863|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 29.0,
+  "synonyms": [
+   "nivolumab extended"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT04295863"
  },
  "nmdae": {
   "areas": [],
@@ -10124,6 +12895,34 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07794878"
  },
+ "node-sparing": {
+  "areas": [],
+  "events": [
+   "NCT07230639|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 36.0,
+  "synonyms": [
+   "node-sparing"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07230639"
+ },
+ "node-sparing concurrent": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07279077|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 41.0,
+  "synonyms": [
+   "node-sparing concurrent"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07279077"
+ },
  "non-relapsed dipg post radiation-therapy ages · NCT04978727": {
   "areas": [
    "Онкология"
@@ -10152,6 +12951,36 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT00663611"
  },
+ "npx267": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT05958199|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 23.6,
+  "synonyms": [
+   "npx267"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT05958199"
+ },
+ "npx887": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06240728|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 23.6,
+  "synonyms": [
+   "npx887"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06240728"
+ },
  "nsaa": {
   "areas": [
    "Онкология"
@@ -10179,6 +13008,19 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05965700"
+ },
+ "nwrd09": {
+  "areas": [],
+  "events": [
+   "NCT07712692|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 34.0,
+  "synonyms": [
+   "nwrd09"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07712692"
  },
  "obinutuzumab": {
   "areas": [
@@ -10247,18 +13089,36 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07782827"
  },
+ "octreotide lar": {
+  "areas": [
+   "Онкология",
+   "Эндокринология"
+  ],
+  "events": [
+   "NCT05050942|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 40.0,
+  "synonyms": [
+   "octreotide lar"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05050942"
+ },
  "olanzapine": {
   "areas": [
    "Онкология"
   ],
   "events": [
    "NCT06338683|Обновление записи",
-   "NCT07565428|Обновление записи"
+   "NCT07565428|Обновление записи",
+   "NCT07914309|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 60.0,
   "synonyms": [
-   "olanzapine"
+   "olanzapine",
+   "zyprexa"
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT06338683"
@@ -10269,12 +13129,16 @@
    "Эндокринология"
   ],
   "events": [
+   "NCT02032823|Обновление записи",
    "NCT02502266|Обновление записи",
    "NCT03155620|Обновление записи",
    "NCT03486873|Обновление записи",
    "NCT03740165|Обновление записи",
+   "NCT03880019|Обновление записи",
    "NCT04086485|Обновление записи",
+   "NCT04515836|Обновление записи",
    "NCT04858334|Обновление записи",
+   "NCT05156268|Результаты",
    "NCT06915025|Обновление записи"
   ],
   "hidden": false,
@@ -10290,14 +13154,16 @@
    "parp inhibitor azd2281"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT03486873"
+  "url": "https://clinicaltrials.gov/study/NCT05156268"
  },
  "olomorasib": {
   "areas": [
    "Онкология"
   ],
   "events": [
-   "NCT06890598|Обновление записи"
+   "NCT04956640|Обновление записи",
+   "NCT06890598|Обновление записи",
+   "NCT07227025|Обновление записи"
   ],
   "hidden": false,
   "score": 44.0,
@@ -10306,7 +13172,7 @@
    "olomorasib"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06890598"
+  "url": "https://clinicaltrials.gov/study/NCT07227025"
  },
  "olorofim": {
   "areas": [],
@@ -10471,10 +13337,11 @@
    "NCT03122717|Обновление записи",
    "NCT03191149|Обновление записи",
    "NCT04410796|Обновление записи",
-   "NCT04743505|Обновление записи"
+   "NCT04743505|Обновление записи",
+   "NCT07680790|Обновление записи"
   ],
   "hidden": false,
-  "score": 40.0,
+  "score": 44.0,
   "synonyms": [
    "azd9291",
    "mereletinib",
@@ -10482,7 +13349,7 @@
    "tagrisso"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT03191149"
+  "url": "https://clinicaltrials.gov/study/NCT07680790"
  },
  "other therapeutic agents · NCT06598800": {
   "areas": [
@@ -10505,22 +13372,27 @@
   ],
   "events": [
    "NCT03899155|Обновление записи",
+   "NCT04361708|Обновление записи",
+   "NCT05379595|Обновление записи",
    "NCT05412082|Обновление записи",
    "NCT05593458|Обновление записи",
    "NCT06469944|Обновление записи",
    "NCT06586515|Обновление записи",
+   "NCT06662786|Обновление записи",
    "NCT06780111|Обновление записи",
    "NCT07043400|Обновление записи",
+   "NCT07733180|Обновление записи",
+   "NCT07801352|Обновление записи",
    "NCT07844187|Начало набора"
   ],
   "hidden": false,
-  "score": 44.0,
+  "score": 50.0,
   "synonyms": [
    "eloxatin",
    "oxaliplatin"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07043400"
+  "url": "https://clinicaltrials.gov/study/NCT07801352"
  },
  "oxybutynin": {
   "areas": [],
@@ -10579,53 +13451,6 @@
   "track": "Клеточный",
   "url": "https://clinicaltrials.gov/study/NCT04249947"
  },
- "paclitaxel": {
-  "areas": [
-   "Онкология"
-  ],
-  "events": [
-   "NCT00781612|Обновление записи",
-   "NCT00977574|Обновление записи",
-   "NCT02502266|Обновление записи",
-   "NCT03604991|Обновление записи",
-   "NCT03740165|Обновление записи",
-   "NCT04092283|Обновление записи",
-   "NCT04267848|Обновление записи",
-   "NCT04579224|Обновление записи",
-   "NCT04991025|Обновление записи",
-   "NCT05582499|Обновление записи",
-   "NCT05977998|Обновление записи",
-   "NCT06058377|Обновление записи",
-   "NCT06161025|Обновление записи",
-   "NCT06161441|Обновление записи",
-   "NCT06682780|Обновление записи",
-   "NCT06694454|Приостановка исследования",
-   "NCT06788912|Обновление записи",
-   "NCT06915025|Обновление записи",
-   "NCT07007559|Обновление записи",
-   "NCT07195734|Обновление записи",
-   "NCT07281417|Обновление записи",
-   "NCT07419295|Обновление записи",
-   "NCT07465757|Обновление записи",
-   "NCT07680764|Обновление записи",
-   "NCT07720167|Обновление записи",
-   "NCT07743164|Обновление записи",
-   "NCT07900789|Начало набора"
-  ],
-  "hidden": false,
-  "score": 32.0,
-  "synonyms": [
-   "anzatax",
-   "asotax",
-   "bristaxol",
-   "paclitaxel",
-   "praxel",
-   "taxol",
-   "taxol konzentrat"
-  ],
-  "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07900789"
- },
  "paclitaxel polymeric micelles · NCT07662746": {
   "areas": [
    "Онкология"
@@ -10680,6 +13505,7 @@
   "events": [
    "NCT02159755|Обновление записи",
    "NCT03155620|Обновление записи",
+   "NCT04802759|Обновление записи",
    "NCT05563220|Обновление записи",
    "NCT05683418|Обновление записи",
    "NCT06380751|Обновление записи",
@@ -10696,7 +13522,7 @@
    "pd991"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06380751"
+  "url": "https://clinicaltrials.gov/study/NCT04802759"
  },
  "palifermin": {
   "areas": [],
@@ -10717,15 +13543,16 @@
    "Эндокринология"
   ],
   "events": [
-   "NCT05786924|Обновление записи"
+   "NCT05786924|Обновление записи",
+   "NCT07963059|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 29.0,
+  "score": 38.0,
   "synonyms": [
    "panitumumab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05786924"
+  "url": "https://clinicaltrials.gov/study/NCT07963059"
  },
  "pantoprazole": {
   "areas": [],
@@ -10774,15 +13601,20 @@
    "Онкология"
   ],
   "events": [
+   "NCT06095089|Обновление записи",
+   "NCT07082920|Обновление записи",
+   "NCT07319871|Обновление записи",
    "NCT07945821|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 27.0,
+  "score": 31.0,
   "synonyms": [
+   "jnj-78278343",
+   "klk2-cd3",
    "pasritamig"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07945821"
+  "url": "https://clinicaltrials.gov/study/NCT07319871"
  },
  "paxalisib": {
   "areas": [
@@ -10858,6 +13690,49 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05675410"
  },
+ "pd-1 inhibitor · NCT07230639": {
+  "areas": [],
+  "events": [
+   "NCT07230639|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 36.0,
+  "synonyms": [
+   "pd-1 inhibitor"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07230639"
+ },
+ "pd-1 inhibitor · NCT07279077": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07279077|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 41.0,
+  "synonyms": [
+   "pd-1 inhibitor"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07279077"
+ },
+ "pd32766t": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07688187|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "pd32766t"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07688187"
+ },
  "pds implant": {
   "areas": [],
   "events": [
@@ -10876,6 +13751,7 @@
    "Онкология"
   ],
   "events": [
+   "NCT03571321|Обновление записи",
    "NCT06124157|Обновление записи"
   ],
   "hidden": false,
@@ -10892,23 +13768,25 @@
    "polyethylene glycol-l-asparaginase"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06124157"
+  "url": "https://clinicaltrials.gov/study/NCT03571321"
  },
  "pegenzileukin": {
   "areas": [
    "Онкология"
   ],
   "events": [
+   "NCT04009681|Остановка исследования",
    "NCT04643002|Обновление записи"
   ],
   "hidden": false,
-  "score": 32.0,
+  "score": 17.0,
   "synonyms": [
    "pegenzileukin",
-   "sar444245"
+   "sar444245",
+   "thor707"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT04643002"
+  "url": "https://clinicaltrials.gov/study/NCT04009681"
  },
  "peginterferon beta-1a": {
   "areas": [],
@@ -11060,63 +13938,6 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT05691504"
  },
- "pembrolizumab": {
-  "areas": [
-   "Онкология",
-   "Эндокринология"
-  ],
-  "events": [
-   "NCT01174121|Обновление записи",
-   "NCT02316002|Обновление записи",
-   "NCT02965716|Обновление записи",
-   "NCT03486873|Обновление записи",
-   "NCT03609359|Обновление записи",
-   "NCT03698019|Обновление записи",
-   "NCT03740165|Обновление записи",
-   "NCT03899155|Обновление записи",
-   "NCT04267848|Обновление записи",
-   "NCT04657991|Обновление записи",
-   "NCT05155033|Обновление записи",
-   "NCT05410145|Обновление записи",
-   "NCT05777603|Обновление записи",
-   "NCT05786924|Обновление записи",
-   "NCT05856981|Обновление записи",
-   "NCT05987332|Обновление записи",
-   "NCT06170788|Обновление записи",
-   "NCT06225596|Обновление записи",
-   "NCT06393374|Обновление записи",
-   "NCT06422806|Обновление записи",
-   "NCT06452277|Обновление записи",
-   "NCT06465069|Обновление записи",
-   "NCT06469944|Обновление записи",
-   "NCT06770582|Обновление записи",
-   "NCT06780111|Обновление записи",
-   "NCT06788912|Обновление записи",
-   "NCT06890598|Обновление записи",
-   "NCT07166601|Обновление записи",
-   "NCT07361510|Обновление записи",
-   "NCT07388550|Обновление записи",
-   "NCT07807163|Обновление записи",
-   "NCT07815665|Обновление записи",
-   "NCT07822373|Начало набора"
-  ],
-  "hidden": false,
-  "score": 43.0,
-  "synonyms": [
-   "bcd201",
-   "gme751",
-   "keytruda",
-   "keytruda mk-3475",
-   "lambrolizumab",
-   "mk3475",
-   "pembrolizumab",
-   "pembrolizumab biosimilar bcd-201",
-   "pembrolizumab biosimilar gme751",
-   "pembrolizumab biosimilar ql2107"
-  ],
-  "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07388550"
- },
  "pembrolizumab berahyaluronidase alfa · NCT03486873": {
   "areas": [
    "Онкология"
@@ -11133,6 +13954,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT03486873"
  },
+ "pembrolizumab extended": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04295863|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 29.0,
+  "synonyms": [
+   "pembrolizumab extended"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT04295863"
+ },
  "pemetrexed": {
   "areas": [
    "Онкология"
@@ -11142,14 +13978,20 @@
    "NCT04092283|Обновление записи",
    "NCT04267848|Обновление записи",
    "NCT04410796|Обновление записи",
+   "NCT04956640|Обновление записи",
    "NCT04991025|Обновление записи",
    "NCT05136677|Результаты",
    "NCT05410145|Обновление записи",
+   "NCT05471856|Обновление записи",
+   "NCT05498428|Обновление записи",
    "NCT06161441|Обновление записи",
+   "NCT06333951|Обновление записи",
    "NCT06452277|Обновление записи",
    "NCT06694454|Приостановка исследования",
    "NCT06788912|Обновление записи",
+   "NCT07586202|Обновление записи",
    "NCT07680764|Обновление записи",
+   "NCT07680790|Обновление записи",
    "NCT07720167|Обновление записи",
    "NCT07952347|Новый протокол / новое исследование"
   ],
@@ -11164,7 +14006,7 @@
    "pemetrexed disodium"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06788912"
+  "url": "https://clinicaltrials.gov/study/NCT07680790"
  },
  "penpulimab tislelizumab": {
   "areas": [
@@ -11214,6 +14056,24 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07702032"
  },
+ "pevonedistat": {
+  "areas": [
+   "Онкология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT03330821|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "mln4924",
+   "nedd8-activating enzyme inhibitor mln4924",
+   "pevonedistat"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT03330821"
+ },
  "pf-06801591": {
   "areas": [
    "Онкология"
@@ -11229,6 +14089,20 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07206225"
+ },
+ "pf-06939926": {
+  "areas": [],
+  "events": [
+   "NCT05429372|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 5.0,
+  "synonyms": [
+   "fordadistrogene movaparvovec",
+   "pf-06939926"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05429372"
  },
  "pf-07275315": {
   "areas": [],
@@ -11294,6 +14168,51 @@
   ],
   "track": "Лицензия",
   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215783"
+ },
+ "phesgo": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04802759|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "pertuzumab trastuzumab hyaluronidase-zzxf",
+   "ph fdc",
+   "phesgo",
+   "rg6264",
+   "ro7198574"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04802759"
+ },
+ "phosphate-containing replacement fluid · NCT07550894": {
+  "areas": [],
+  "events": [
+   "NCT07550894|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 42.0,
+  "synonyms": [
+   "phosphate-containing replacement fluid"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07550894"
+ },
+ "phosphate-free replacement fluid · NCT07550894": {
+  "areas": [],
+  "events": [
+   "NCT07550894|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 42.0,
+  "synonyms": [
+   "phosphate-free replacement fluid"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07550894"
  },
  "phylloquinone": {
   "areas": [],
@@ -11470,7 +14389,8 @@
    "Онкология"
   ],
   "events": [
-   "NCT04643002|Обновление записи"
+   "NCT04643002|Обновление записи",
+   "NCT06768489|Обновление записи"
   ],
   "hidden": false,
   "score": 38.6,
@@ -11479,7 +14399,7 @@
    "pomalyst"
   ],
   "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT04643002"
+  "url": "https://clinicaltrials.gov/study/NCT06768489"
  },
  "postoperative finotonlimab": {
   "areas": [
@@ -11542,30 +14462,37 @@
    "delta 1-hydrocortisone"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07634471"
+  "url": "https://clinicaltrials.gov/study/NCT05675410"
  },
  "prednisone": {
   "areas": [
    "Онкология",
-   "Трансплантология"
+   "Трансплантология",
+   "Кардиология",
+   "Гематология"
   ],
   "events": [
+   "NCT01145508|Обновление записи",
    "NCT02166463|Обновление записи",
    "NCT03223610|Обновление записи",
    "NCT04301076|Приостановка исследования",
    "NCT04980222|Обновление записи",
    "NCT05675410|Обновление записи",
+   "NCT05811351|Обновление записи",
    "NCT06124157|Обновление записи",
    "NCT06136624|Обновление записи",
    "NCT06143891|Обновление записи",
    "NCT06317662|Обновление записи",
+   "NCT06533098|Обновление записи",
    "NCT06624670|Обновление записи",
    "NCT06649812|Обновление записи",
    "NCT06717347|Обновление записи",
    "NCT06890884|Обновление записи",
    "NCT07005154|Обновление записи",
    "NCT07339267|Обновление записи",
+   "NCT07412470|Обновление записи",
    "NCT07634471|Обновление записи",
+   "NCT07662928|Обновление записи",
    "NCT07724457|Обновление записи",
    "NCT07963618|Новый протокол / новое исследование"
   ],
@@ -11584,7 +14511,7 @@
    "deltacortene"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07963618"
+  "url": "https://clinicaltrials.gov/study/NCT07662928"
  },
  "pregabalin": {
   "areas": [
@@ -11659,6 +14586,19 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT04777994"
  },
+ "prophylactic immunomodulatory": {
+  "areas": [],
+  "events": [
+   "NCT06181136|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 21.0,
+  "synonyms": [
+   "prophylactic immunomodulatory"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06181136"
+ },
  "propofol": {
   "areas": [],
   "events": [
@@ -11673,6 +14613,62 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07479550"
+ },
+ "prostvac": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT01145508|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 35.0,
+  "synonyms": [
+   "prostvac",
+   "prostvac-v",
+   "recombinant vaccinia-psa -tricom vaccine",
+   "recombinant vaccinia-psa tricom",
+   "recombinant vaccinia-psa tricom vaccine",
+   "rilimogene galvacirepvec",
+   "rvaccinia-prostate-specific antigen tricom vaccine",
+   "rvaccinia-psa -tricom vaccine"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT01145508"
+ },
+ "prostvac-f": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT01145508|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 35.0,
+  "synonyms": [
+   "prostvac-f",
+   "recombinant fowlpox-psa tricom vaccine",
+   "rfowlpox-psa tricom vaccine",
+   "rilimogene glafolivec"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT01145508"
+ },
+ "protocol": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT03995147|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "protocol",
+   "rituximab cyclophosphamide doxorubicin vincristine prednisone"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT03995147"
  },
  "prt13722": {
   "areas": [
@@ -11702,7 +14698,7 @@
    "usona institute"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07479550"
+  "url": "https://clinicaltrials.gov/study/NCT07721467"
  },
  "pt150": {
   "areas": [],
@@ -11736,6 +14732,7 @@
   ],
   "events": [
    "NCT07160725|Обновление записи",
+   "NCT07221149|Обновление записи",
    "NCT07221357|Обновление записи",
    "NCT07325136|Обновление записи",
    "NCT07361497|Обновление записи",
@@ -11752,7 +14749,7 @@
    "pumitamig"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07160725"
+  "url": "https://clinicaltrials.gov/study/NCT07221149"
  },
  "pvs230d1-epa matrix-m": {
   "areas": [],
@@ -11797,6 +14794,34 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT06445907"
  },
+ "qcz484": {
+  "areas": [
+   "Кардиология"
+  ],
+  "events": [
+   "NCT07610278|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 31.0,
+  "synonyms": [
+   "qcz484"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07610278"
+ },
+ "qp6211": {
+  "areas": [],
+  "events": [
+   "NCT07967648|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 36.0,
+  "synonyms": [
+   "qp6211"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07967648"
+ },
  "quetiapine": {
   "areas": [],
   "events": [
@@ -11830,6 +14855,19 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT05564390"
  },
+ "qx4533": {
+  "areas": [],
+  "events": [
+   "NCT07800104|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 31.0,
+  "synonyms": [
+   "qx4533"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07800104"
+ },
  "r-dxd": {
   "areas": [
    "Онкология"
@@ -11851,19 +14889,36 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07776691"
  },
+ "rabbit anti-thymocyte globulin · NCT07412470": {
+  "areas": [
+   "Трансплантология"
+  ],
+  "events": [
+   "NCT07412470|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 42.0,
+  "synonyms": [
+   "rabbit anti-thymocyte globulin"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07412470"
+ },
  "ranibizumab": {
   "areas": [],
   "events": [
-   "NCT04704921|Обновление записи"
+   "NCT04704921|Обновление записи",
+   "NCT05562947|Обновление записи"
   ],
   "hidden": false,
   "score": 30.0,
   "synonyms": [
    "lucentis",
+   "ml",
    "ranibizumab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT04704921"
+  "url": "https://clinicaltrials.gov/study/NCT05562947"
  },
  "ranibizumab ml": {
   "areas": [],
@@ -12150,6 +15205,24 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06963905"
  },
+ "remibrutinib": {
+  "areas": [],
+  "events": [
+   "NCT06799000|Обновление записи",
+   "NCT06840392|Обновление записи",
+   "NCT07665437|Обновление записи",
+   "NCT07700056|Обновление записи",
+   "NCT07811869|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 32.0,
+  "synonyms": [
+   "lou064",
+   "remibrutinib"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07811869"
+ },
  "remimazolam": {
   "areas": [],
   "events": [
@@ -12163,6 +15236,22 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07880548"
+ },
+ "repotrectinib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06140836|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 42.0,
+  "synonyms": [
+   "bms986472",
+   "repotrectinib"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06140836"
  },
  "rescue medication": {
   "areas": [
@@ -12191,7 +15280,8 @@
   ],
   "events": [
    "NCT06780098|Обновление записи",
-   "NCT07419295|Обновление записи"
+   "NCT07419295|Обновление записи",
+   "NCT07829783|Обновление записи"
   ],
   "hidden": false,
   "score": 44.0,
@@ -12199,7 +15289,7 @@
    "rescue medications"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06780098"
+  "url": "https://clinicaltrials.gov/study/NCT07829783"
  },
  "rescue medications sacituzumab tirumotecan · NCT07419295": {
   "areas": [
@@ -12229,6 +15319,22 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT04183192"
  },
+ "respiratory syncytial virus prefusion subunit vaccine · NCT06890416": {
+  "areas": [],
+  "events": [
+   "NCT06890416|Результаты"
+  ],
+  "hidden": true,
+  "score": 33.0,
+  "synonyms": [
+   "abrysvo",
+   "pf-06928316",
+   "respiratory syncytial virus prefusion subunit vaccine",
+   "rsvpref"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06890416"
+ },
  "resveratrol": {
   "areas": [],
   "events": [
@@ -12247,7 +15353,8 @@
    "Кардиология"
   ],
   "events": [
-   "NCT06383390|Обновление записи"
+   "NCT06383390|Обновление записи",
+   "NCT07165028|Обновление записи"
   ],
   "hidden": false,
   "score": 35.0,
@@ -12256,7 +15363,7 @@
    "retatrutide"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06383390"
+  "url": "https://clinicaltrials.gov/study/NCT07165028"
  },
  "reteplase units": {
   "areas": [
@@ -12304,6 +15411,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06340360"
  },
+ "rhil-7-hyfc": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT03687957|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 39.0,
+  "synonyms": [
+   "rhil-7-hyfc"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT03687957"
+ },
  "ribitol": {
   "areas": [],
   "events": [
@@ -12323,6 +15445,7 @@
    "Онкология"
   ],
   "events": [
+   "NCT04802759|Обновление записи",
    "NCT05563220|Обновление записи",
    "NCT05683418|Обновление записи",
    "NCT05996107|Обновление записи",
@@ -12337,7 +15460,7 @@
    "ribociclib"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06380751"
+  "url": "https://clinicaltrials.gov/study/NCT04802759"
  },
  "ribupatide": {
   "areas": [
@@ -12386,6 +15509,22 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06290128"
  },
+ "rilutek": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT07142291|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 33.0,
+  "synonyms": [
+   "rilutek",
+   "riluzole"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07142291"
+ },
  "rilvegostomig": {
   "areas": [
    "Онкология"
@@ -12400,6 +15539,25 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06467357"
+ },
+ "rilzabrutinib": {
+  "areas": [
+   "Кардиология",
+   "Гематология"
+  ],
+  "events": [
+   "NCT03395210|Обновление записи",
+   "NCT07190196|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.0,
+  "synonyms": [
+   "prn1008",
+   "rilzabrutinib",
+   "sar444671"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07190196"
  },
  "rimegepant": {
   "areas": [
@@ -12489,6 +15647,21 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07964229"
+ },
+ "rly4008": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04526106|Результаты"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "rly4008"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04526106"
  },
  "ro7497372": {
   "areas": [
@@ -12594,7 +15767,8 @@
  "ropivacaine": {
   "areas": [],
   "events": [
-   "NCT06008795|Обновление записи"
+   "NCT06008795|Обновление записи",
+   "NCT07967648|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 28.0,
@@ -12602,7 +15776,7 @@
    "ropivacaine"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06008795"
+  "url": "https://clinicaltrials.gov/study/NCT07967648"
  },
  "rosuvastatin": {
   "areas": [
@@ -12631,6 +15805,19 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT02484417"
+ },
+ "rsvpref3 oa vaccine · NCT06534892": {
+  "areas": [],
+  "events": [
+   "NCT06534892|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 28.0,
+  "synonyms": [
+   "rsvpref3 oa vaccine"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06534892"
  },
  "rucaparib": {
   "areas": [
@@ -12680,20 +15867,24 @@
  },
  "ruxolitinib": {
   "areas": [
+   "Онкология",
    "Кардиология"
   ],
   "events": [
+   "NCT03571321|Обновление записи",
+   "NCT06150157|Обновление записи",
    "NCT07357727|Обновление записи",
    "NCT07722611|Обновление записи"
   ],
   "hidden": false,
-  "score": 39.0,
+  "score": 44.0,
   "synonyms": [
    "inc424",
+   "jakafi",
    "ruxolitinib"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07722611"
+  "url": "https://clinicaltrials.gov/study/NCT07357727"
  },
  "rvx-scpd9": {
   "areas": [],
@@ -12766,9 +15957,12 @@
    "NCT06637423|Обновление записи",
    "NCT06780111|Обновление записи",
    "NCT06788912|Обновление записи",
+   "NCT06952504|Обновление записи",
    "NCT07419295|Обновление записи",
    "NCT07458113|Обновление записи",
-   "NCT07639086|Обновление записи"
+   "NCT07639086|Обновление записи",
+   "NCT07703228|Обновление записи",
+   "NCT07829783|Обновление записи"
   ],
   "hidden": false,
   "score": 40.0,
@@ -12779,7 +15973,7 @@
    "skb264"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06788912"
+  "url": "https://clinicaltrials.gov/study/NCT07829783"
  },
  "sal0139": {
   "areas": [],
@@ -12843,6 +16037,23 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT03155620"
  },
+ "samuraciclib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04802759|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "ct7001",
+   "icec0942",
+   "samuraciclib"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04802759"
+ },
  "sapablursen": {
   "areas": [],
   "events": [
@@ -12857,6 +16068,24 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07429266"
+ },
+ "sapanisertib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT03047213|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "ink128",
+   "mln0128",
+   "sapanisertib",
+   "tak228"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT03047213"
  },
  "sar439459": {
   "areas": [
@@ -13143,6 +16372,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05582499"
  },
+ "shr8203": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07769242|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "shr8203"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07769242"
+ },
  "shra1811": {
   "areas": [
    "Онкология"
@@ -13164,15 +16408,16 @@
   ],
   "events": [
    "NCT05582499|Обновление записи",
-   "NCT05765032|Обновление записи"
+   "NCT05765032|Обновление записи",
+   "NCT06394492|Остановка исследования"
   ],
   "hidden": false,
-  "score": 50.0,
+  "score": 39.0,
   "synonyms": [
    "shra1921"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05765032"
+  "url": "https://clinicaltrials.gov/study/NCT06394492"
  },
  "siaci cetuximab": {
   "areas": [
@@ -13192,15 +16437,16 @@
  "sibeprenlimab": {
   "areas": [],
   "events": [
+   "NCT07770815|Начало набора",
    "NCT07890909|Начало набора"
   ],
   "hidden": false,
-  "score": 21.0,
+  "score": 26.0,
   "synonyms": [
    "sibeprenlimab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07890909"
+  "url": "https://clinicaltrials.gov/study/NCT07770815"
  },
  "siltuximab": {
   "areas": [
@@ -13216,6 +16462,19 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07570173"
+ },
+ "simvastatin": {
+  "areas": [],
+  "events": [
+   "NCT07779642|Начало набора"
+  ],
+  "hidden": false,
+  "score": 30.0,
+  "synonyms": [
+   "simvastatin"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07779642"
  },
  "sintilimab": {
   "areas": [
@@ -13234,9 +16493,11 @@
  },
  "sirolimus": {
   "areas": [
-   "Онкология"
+   "Онкология",
+   "Трансплантология"
   ],
   "events": [
+   "NCT05436418|Обновление записи",
    "NCT06528301|Обновление записи",
    "NCT06876142|Приостановка исследования",
    "NCT07113743|Обновление записи",
@@ -13252,7 +16513,7 @@
    "sirolimus"
   ],
   "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT07113743"
+  "url": "https://clinicaltrials.gov/study/NCT06876142"
  },
  "sl-bup": {
   "areas": [],
@@ -13359,31 +16620,35 @@
    "Онкология"
   ],
   "events": [
-   "NCT06943872|Обновление записи"
+   "NCT06943872|Обновление записи",
+   "NCT07965724|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 60.0,
   "synonyms": [
+   "beqalzi",
    "bgb11417",
    "sonrotoclax"
   ],
   "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT06943872"
+  "url": "https://clinicaltrials.gov/study/NCT07965724"
  },
  "sorafenib": {
   "areas": [
    "Онкология"
   ],
   "events": [
+   "NCT01434602|Обновление записи",
    "NCT04770896|Обновление записи"
   ],
   "hidden": false,
-  "score": 42.0,
+  "score": 45.0,
   "synonyms": [
+   "nexavar",
    "sorafenib"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT04770896"
+  "url": "https://clinicaltrials.gov/study/NCT01434602"
  },
  "sotagliflozin": {
   "areas": [
@@ -13400,6 +16665,41 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07944326"
+ },
+ "sotorasib": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06333951|Обновление записи",
+   "NCT07543172|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "amg510",
+   "lumakras",
+   "lumykras",
+   "sotorasib"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07543172"
+ },
+ "spartalizumab": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04895748|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 23.6,
+  "synonyms": [
+   "pdr001",
+   "spartalizumab"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04895748"
  },
  "spesolimab": {
   "areas": [],
@@ -13557,15 +16857,16 @@
    "Иммунология и аутоиммунные"
   ],
   "events": [
-   "NCT07201558|Обновление записи"
+   "NCT07201558|Обновление записи",
+   "NCT07571746|Обновление записи"
   ],
   "hidden": false,
-  "score": 15.0,
+  "score": 20.0,
   "synonyms": [
    "surovatamig"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07201558"
+  "url": "https://clinicaltrials.gov/study/NCT07571746"
  },
  "surufatinib": {
   "areas": [
@@ -13626,6 +16927,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06444256"
  },
+ "sw682": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06251310|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "sw682"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06251310"
+ },
  "sx682": {
   "areas": [
    "Онкология"
@@ -13671,6 +16987,22 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07817121"
  },
+ "tacabrutideg": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06846671|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 60.0,
+  "synonyms": [
+   "bgb16673",
+   "tacabrutideg"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06846671"
+ },
  "tacrolimus": {
   "areas": [
    "Онкология",
@@ -13680,15 +17012,16 @@
    "NCT05156710|Обновление записи",
    "NCT05621759|Обновление записи",
    "NCT06807606|Обновление записи",
+   "NCT07412470|Обновление записи",
    "NCT07524530|Обновление записи"
   ],
   "hidden": false,
-  "score": 38.6,
+  "score": 42.0,
   "synonyms": [
    "orencia",
    "tacrolimus"
   ],
-  "track": "Субстанция",
+  "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07524530"
  },
  "tagmokitug": {
@@ -13738,6 +17071,22 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT03990896"
  },
+ "taminadenant": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT04895748|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 23.6,
+  "synonyms": [
+   "nir178",
+   "taminadenant"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT04895748"
+ },
  "tamoxifen": {
   "areas": [
    "Онкология"
@@ -13769,16 +17118,18 @@
    "Онкология"
   ],
   "events": [
-   "NCT05740566|Обновление записи"
+   "NCT05740566|Обновление записи",
+   "NCT07778316|Обновление записи"
   ],
   "hidden": false,
   "score": 43.0,
   "synonyms": [
    "amg757",
+   "imdelltra",
    "tarlatamab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05740566"
+  "url": "https://clinicaltrials.gov/study/NCT07778316"
  },
  "tau": {
   "areas": [],
@@ -13867,6 +17218,36 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06246149"
  },
+ "teclistamab": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT03155620|Обновление записи",
+   "NCT05552222|Обновление записи",
+   "NCT06319820|Обновление записи",
+   "NCT06577025|Обновление записи",
+   "NCT06919965|Обновление записи",
+   "NCT07258511|Обновление записи",
+   "NCT07332507|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 43.0,
+  "synonyms": [
+   "balversa",
+   "erdafitinib",
+   "jnj",
+   "jnj-42756493",
+   "jnj-64007957",
+   "jnj42756493",
+   "jnj64007957",
+   "tar210",
+   "teclistamab",
+   "teclistamab-cqyv"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07258511"
+ },
  "tedd": {
   "areas": [
    "Онкология"
@@ -13903,8 +17284,11 @@
   ],
   "events": [
    "NCT02152982|Обновление записи",
+   "NCT03687957|Обновление записи",
+   "NCT03880019|Обновление записи",
    "NCT03899155|Обновление записи",
-   "NCT06172296|Обновление записи"
+   "NCT06172296|Обновление записи",
+   "NCT06934889|Обновление записи"
   ],
   "hidden": false,
   "score": 47.0,
@@ -13921,7 +17305,7 @@
    "temodal"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT03899155"
+  "url": "https://clinicaltrials.gov/study/NCT06934889"
  },
  "temsirolimus": {
   "areas": [
@@ -13951,17 +17335,19 @@
   "events": [
    "NCT06949228|Обновление записи",
    "NCT07606807|Обновление записи",
-   "NCT07748039|Обновление записи"
+   "NCT07748039|Обновление записи",
+   "NCT07966140|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 45.0,
+  "score": 33.0,
   "synonyms": [
+   "metalyse",
    "rhtnk-tpa",
    "tenecteplase",
    "to maximum"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07606807"
+  "url": "https://clinicaltrials.gov/study/NCT07966140"
  },
  "tersolisib": {
   "areas": [
@@ -14011,6 +17397,22 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07965009"
  },
+ "tfhx": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT06005324|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "paclitaxel fluorouracil hydroxyurea",
+   "tfhx"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT06005324"
+ },
  "tgfbr-2 ko cd70 car nk · NCT07072234": {
   "areas": [
    "Онкология"
@@ -14039,11 +17441,28 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05641766"
  },
+ "therapeutic": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07887971|Начало набора"
+  ],
+  "hidden": false,
+  "score": 38.6,
+  "synonyms": [
+   "225ac ac-aky-2519",
+   "therapeutic"
+  ],
+  "track": "Субстанция",
+  "url": "https://clinicaltrials.gov/study/NCT07887971"
+ },
  "thioguanine": {
   "areas": [
    "Онкология"
   ],
   "events": [
+   "NCT03571321|Обновление записи",
    "NCT06124157|Обновление записи",
    "NCT06317662|Обновление записи"
   ],
@@ -14062,7 +17481,7 @@
    "6-amino-2-mercaptopurine"
   ],
   "track": "Субстанция",
-  "url": "https://clinicaltrials.gov/study/NCT06317662"
+  "url": "https://clinicaltrials.gov/study/NCT03571321"
  },
  "thiotepa": {
   "areas": [
@@ -14112,6 +17531,7 @@
  "tiespectus": {
   "areas": [],
   "events": [
+   "NCT07440225|Обновление записи",
    "NCT07496567|Обновление записи"
   ],
   "hidden": false,
@@ -14122,7 +17542,7 @@
    "tiespectus"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07496567"
+  "url": "https://clinicaltrials.gov/study/NCT07440225"
  },
  "tipifarnib": {
   "areas": [
@@ -14149,8 +17569,10 @@
    "Иммунология и аутоиммунные"
   ],
   "events": [
+   "NCT06143956|Обновление записи",
    "NCT06937086|Обновление записи",
    "NCT06937099|Обновление записи",
+   "NCT07165028|Обновление записи",
    "NCT07747805|Обновление записи"
   ],
   "hidden": false,
@@ -14160,7 +17582,7 @@
    "tirzepatide"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07747805"
+  "url": "https://clinicaltrials.gov/study/NCT07165028"
  },
  "tislelizumab": {
   "areas": [
@@ -14170,7 +17592,9 @@
    "NCT05661955|Остановка исследования",
    "NCT06427941|Обновление записи",
    "NCT06596473|Обновление записи",
-   "NCT07043400|Обновление записи"
+   "NCT07043400|Обновление записи",
+   "NCT07733180|Обновление записи",
+   "NCT07801352|Обновление записи"
   ],
   "hidden": false,
   "score": 35.0,
@@ -14181,7 +17605,7 @@
    "tislelizumab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07043400"
+  "url": "https://clinicaltrials.gov/study/NCT07801352"
  },
  "tivozanib": {
   "areas": [
@@ -14197,6 +17621,19 @@
   ],
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT04645160"
+ },
+ "tll018": {
+  "areas": [],
+  "events": [
+   "NCT07764003|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 38.0,
+  "synonyms": [
+   "tll018"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07764003"
  },
  "tmp smz": {
   "areas": [],
@@ -14223,7 +17660,8 @@
    "NCT04980222|Обновление записи",
    "NCT07113743|Обновление записи",
    "NCT07570173|Обновление записи",
-   "NCT07573332|Обновление записи"
+   "NCT07573332|Обновление записи",
+   "NCT07589634|Обновление записи"
   ],
   "hidden": false,
   "score": 43.0,
@@ -14240,7 +17678,7 @@
    "tocilizumab-anoh"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07113743"
+  "url": "https://clinicaltrials.gov/study/NCT07589634"
  },
  "topical calcineurin inhibitors · NCT05492578": {
   "areas": [],
@@ -14258,15 +17696,29 @@
  "topical corticosteroids": {
   "areas": [],
   "events": [
-   "NCT05492578|Обновление записи"
+   "NCT05492578|Обновление записи",
+   "NCT06241118|Обновление записи"
   ],
   "hidden": false,
-  "score": 27.0,
+  "score": 32.0,
   "synonyms": [
    "topical corticosteroids"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT05492578"
+  "url": "https://clinicaltrials.gov/study/NCT06241118"
+ },
+ "topical tacrolimus or pimecrolimus · NCT06241118": {
+  "areas": [],
+  "events": [
+   "NCT06241118|Обновление записи"
+  ],
+  "hidden": true,
+  "score": 32.0,
+  "synonyms": [
+   "topical tacrolimus or pimecrolimus"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06241118"
  },
  "topotecan": {
   "areas": [
@@ -14277,11 +17729,12 @@
    "NCT05740566|Обновление записи",
    "NCT06161025|Обновление записи",
    "NCT06172296|Обновление записи",
+   "NCT06394492|Остановка исследования",
    "NCT07321912|Обновление записи",
    "NCT07437963|Обновление записи"
   ],
   "hidden": false,
-  "score": 47.0,
+  "score": 32.0,
   "synonyms": [
    "evotopin",
    "hycamptamine",
@@ -14295,7 +17748,7 @@
    "topotecan"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07437963"
+  "url": "https://clinicaltrials.gov/study/NCT06394492"
  },
  "toripalimab": {
   "areas": [
@@ -14391,6 +17844,19 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT03899155"
  },
+ "transdermal estradiol": {
+  "areas": [],
+  "events": [
+   "NCT06191289|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 14.0,
+  "synonyms": [
+   "transdermal estradiol"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06191289"
+ },
  "trastuzumab": {
   "areas": [
    "Онкология"
@@ -14426,6 +17892,20 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06783309"
  },
+ "treprostinil palmitil inhalation powder · NCT07805785": {
+  "areas": [],
+  "events": [
+   "NCT07805785|Начало набора"
+  ],
+  "hidden": true,
+  "score": 34.0,
+  "synonyms": [
+   "ins1009",
+   "treprostinil palmitil inhalation powder"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07805785"
+ },
  "triadeno vaccine · NCT07574541": {
   "areas": [
    "Онкология"
@@ -14444,15 +17924,16 @@
  "triamcinolone": {
   "areas": [],
   "events": [
+   "NCT05811351|Обновление записи",
    "NCT07228104|Обновление записи"
   ],
   "hidden": false,
-  "score": 32.0,
+  "score": 34.0,
   "synonyms": [
    "triamcinolone"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07228104"
+  "url": "https://clinicaltrials.gov/study/NCT05811351"
  },
  "trimer": {
   "areas": [],
@@ -14490,6 +17971,7 @@
    "NCT04434040|Обновление записи",
    "NCT04579224|Обновление записи",
    "NCT05119907|Обновление записи",
+   "NCT06167317|Обновление записи",
    "NCT06963905|Обновление записи",
    "NCT07504588|Обновление записи"
   ],
@@ -14508,7 +17990,7 @@
    "trodelvy"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT03964727"
+  "url": "https://clinicaltrials.gov/study/NCT06167317"
  },
  "trontinemab": {
   "areas": [],
@@ -14578,7 +18060,8 @@
    "Онкология"
   ],
   "events": [
-   "NCT07882888|Начало набора"
+   "NCT07882888|Начало набора",
+   "NCT07966127|Новый протокол / новое исследование"
   ],
   "hidden": false,
   "score": 37.0,
@@ -14586,7 +18069,7 @@
    "tuvonralimab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07882888"
+  "url": "https://clinicaltrials.gov/study/NCT07966127"
  },
  "two naloxone nasal spray doses · NCT04764630": {
   "areas": [],
@@ -14656,7 +18139,9 @@
   "events": [
    "NCT04130997|Обновление записи",
    "NCT05877963|Обновление записи",
+   "NCT07103746|Обновление записи",
    "NCT07220252|Обновление записи",
+   "NCT07673744|Начало набора",
    "NCT07680946|Обновление записи"
   ],
   "hidden": false,
@@ -14667,7 +18152,7 @@
    "ublituximab"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07680946"
+  "url": "https://clinicaltrials.gov/study/NCT07673744"
  },
  "ulixertinib": {
   "areas": [
@@ -14748,6 +18233,22 @@
   "track": "Лицензия",
   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=211675"
  },
+ "uproleselan": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT03701308|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 45.0,
+  "synonyms": [
+   "gmi1271",
+   "uproleselan"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT03701308"
+ },
  "ustekinumab": {
   "areas": [
    "Иммунология и аутоиммунные"
@@ -14809,6 +18310,21 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT04871282"
+ },
+ "varenicline": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT02856581|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 28.0,
+  "synonyms": [
+   "varenicline"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT02856581"
  },
  "vascular endothelial growth factor receptor tyrosine kinase inhibitor · NCT04777994": {
   "areas": [
@@ -14890,6 +18406,8 @@
    "NCT03737981|Обновление записи",
    "NCT03751436|Остановка исследования",
    "NCT04269902|Обновление записи",
+   "NCT04273139|Обновление записи",
+   "NCT04817241|Обновление записи",
    "NCT05520567|Обновление записи",
    "NCT05554393|Обновление записи",
    "NCT05564390|Обновление записи",
@@ -14897,13 +18415,16 @@
    "NCT06445907|Обновление записи",
    "NCT06454409|Обновление записи",
    "NCT06649812|Обновление записи",
+   "NCT06846671|Обновление записи",
    "NCT06943872|Обновление записи",
    "NCT07437950|Обновление записи",
    "NCT07581002|Обновление записи",
-   "NCT07963618|Новый протокол / новое исследование"
+   "NCT07963618|Новый протокол / новое исследование",
+   "NCT07965776|Новый протокол / новое исследование",
+   "NCT07966803|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 32.0,
+  "score": 42.0,
   "synonyms": [
    "abt0199",
    "abt199",
@@ -14914,7 +18435,7 @@
    "venetoclax"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07963618"
+  "url": "https://clinicaltrials.gov/study/NCT07966803"
  },
  "venglustat": {
   "areas": [],
@@ -15019,6 +18540,19 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06935370"
  },
+ "vilobelimab": {
+  "areas": [],
+  "events": [
+   "NCT05964413|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 14.0,
+  "synonyms": [
+   "vilobelimab"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT05964413"
+ },
  "vim0423": {
   "areas": [],
   "events": [
@@ -15039,6 +18573,7 @@
   "events": [
    "NCT02166463|Обновление записи",
    "NCT02306161|Обновление записи",
+   "NCT03571321|Обновление записи",
    "NCT04301076|Приостановка исследования",
    "NCT04980222|Обновление записи",
    "NCT05675410|Обновление записи",
@@ -15048,6 +18583,7 @@
    "NCT06717347|Обновление записи",
    "NCT07321912|Обновление записи",
    "NCT07634471|Обновление записи",
+   "NCT07662928|Обновление записи",
    "NCT07724457|Обновление записи"
   ],
   "hidden": false,
@@ -15065,7 +18601,7 @@
    "vincristine"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT07634471"
+  "url": "https://clinicaltrials.gov/study/NCT07662928"
  },
  "vinflunine": {
   "areas": [
@@ -15109,6 +18645,21 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06332339"
+ },
+ "vitamin": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07967986|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 55.0,
+  "synonyms": [
+   "vitamin"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07967986"
  },
  "vitamin cap tab · NCT07668284": {
   "areas": [
@@ -15242,6 +18793,19 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05719441"
  },
+ "vrc-hivmab0121-00-ab": {
+  "areas": [],
+  "events": [
+   "NCT06585891|Остановка исследования"
+  ],
+  "hidden": false,
+  "score": 0.0,
+  "synonyms": [
+   "vrc-hivmab0121-00-ab"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06585891"
+ },
  "vrc-hivmab075-00-ab": {
   "areas": [],
   "events": [
@@ -15255,6 +18819,34 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05719441"
+ },
+ "vs7375": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT07963059|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 44.0,
+  "synonyms": [
+   "vs7375"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07963059"
+ },
+ "vv913": {
+  "areas": [],
+  "events": [
+   "NCT07372703|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 31.0,
+  "synonyms": [
+   "vv913"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07372703"
  },
  "vx-121 tezacaftor deutivacaftor": {
   "areas": [],
@@ -15324,6 +18916,21 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT03764748"
  },
+ "wd890": {
+  "areas": [
+   "Иммунология и аутоиммунные"
+  ],
+  "events": [
+   "NCT07968116|Новый протокол / новое исследование"
+  ],
+  "hidden": false,
+  "score": 43.0,
+  "synonyms": [
+   "wd890"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07968116"
+ },
  "whole egg": {
   "areas": [
    "Кардиология"
@@ -15367,6 +18974,22 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07737925"
  },
+ "xermelo": {
+  "areas": [
+   "Онкология"
+  ],
+  "events": [
+   "NCT03910387|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 39.0,
+  "synonyms": [
+   "telotristat ethyl",
+   "xermelo"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT03910387"
+ },
  "xofigo": {
   "areas": [
    "Онкология"
@@ -15395,6 +19018,19 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07958925"
+ },
+ "yb101": {
+  "areas": [],
+  "events": [
+   "NCT07682896|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 28.0,
+  "synonyms": [
+   "yb101"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT07682896"
  },
  "years": {
   "areas": [
@@ -15608,6 +19244,19 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT06858319"
  },
+ "zilretta": {
+  "areas": [],
+  "events": [
+   "NCT06269705|Обновление записи"
+  ],
+  "hidden": false,
+  "score": 32.0,
+  "synonyms": [
+   "zilretta"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT06269705"
+ },
  "zolbetuximab": {
   "areas": [
    "Онкология"
@@ -15686,5 +19335,19 @@
   ],
   "track": "Лицензия",
   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217369"
+ },
+ "zynrelef": {
+  "areas": [],
+  "events": [
+   "NCT04911062|Результаты"
+  ],
+  "hidden": false,
+  "score": 24.0,
+  "synonyms": [
+   "htx011",
+   "zynrelef"
+  ],
+  "track": "Лицензия",
+  "url": "https://clinicaltrials.gov/study/NCT04911062"
  }
 }
