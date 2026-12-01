@@ -9052,10 +9052,11 @@
   ],
   "events": [
    "NCT00070499|Обновление записи",
-   "NCT06124157|Обновление записи"
+   "NCT06124157|Обновление записи",
+   "NDA021588|Регистрация: новое показание"
   ],
   "hidden": false,
-  "score": 43.0,
+  "score": 45.0,
   "synonyms": [
    "cgp57148",
    "cgp57148b",
@@ -9068,7 +9069,7 @@
    "sti571"
   ],
   "track": "Лицензия",
-  "url": "https://clinicaltrials.gov/study/NCT06124157"
+  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021588"
  },
  "imipramine": {
   "areas": [],
@@ -16284,10 +16285,11 @@
  "sertraline": {
   "areas": [],
   "events": [
-   "NCT06408246|Обновление записи"
+   "NCT06408246|Обновление записи",
+   "NDA215133|Регистрация: новое показание"
   ],
   "hidden": false,
-  "score": 28.0,
+  "score": 34.0,
   "synonyms": [
    "sertraline"
   ],
