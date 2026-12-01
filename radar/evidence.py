@@ -314,6 +314,13 @@ def outcome_credibility(group: str, store: dict, mol: dict) -> dict:
     trial_id = val("trial")
     trial = next((t for t in mol.get("trials", []) if t["id"] == trial_id), None) \
         if trial_id else key_trial(mol)
+    if not trial_id and not val("grade"):
+        # предварительная оценка опирается на исследование с результатами, если оно есть:
+        # идущее без результатов исследование ещё не доказательство
+        with_res = [t for t in mol.get("trials", []) if t.get("has_results")
+                    and t.get("registry") != "Drugs@FDA"]
+        if with_res:
+            trial = key_trial({"trials": with_res})
     tool = tool_for(trial)
     rob = rob2_overall({d: val(f"rob.{d}") or None for d, _ in ROB_DOMAINS}) \
         if tool["tool"] == "RoB 2" else {"overall": None, "missing": [], "flag": ""}
