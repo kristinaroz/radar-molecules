@@ -168,6 +168,13 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4594293/"
  },
+ "amimestrocel": {
+  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=amimestrocel&limit=10",
+  "fetched_at": "2026-12-02T17:16:39",
+  "query": "amimestrocel",
+  "sources": [],
+  "status": "недоступен"
+ },
  "anlotinib": {
   "action_type": "INHIBITOR",
   "chembl_id": "CHEMBL4303201",
@@ -2012,6 +2019,30 @@
   "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/266052",
   "query": "vitamin",
   "smiles": "C1=CC=C(C=C1)C(C#N)OC2C(C(C(C(O2)C(=O)O)O)O)O",
+  "sources": [
+   "PubChem"
+  ],
+  "status": "ok"
+ },
+ "zanubrutinib": {
+  "chembl_error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=20)",
+  "fetched_at": "2026-12-02T17:16:17",
+  "inchikey": "RNOAOAWBMHREKO-QFIPXVFZSA-N",
+  "pubchem_props": {
+   "AtomStereoCount": 1,
+   "CID": 135565884,
+   "HBondAcceptorCount": 5,
+   "HBondDonorCount": 2,
+   "InChIKey": "RNOAOAWBMHREKO-QFIPXVFZSA-N",
+   "MolecularFormula": "C27H29N5O3",
+   "MolecularWeight": "471.5",
+   "RotatableBondCount": 6,
+   "TPSA": 102,
+   "XLogP": 3.5
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/135565884",
+  "query": "zanubrutinib",
+  "smiles": "C=CC(=O)N1CCC(CC1)[C@@H]2CCNC3=C(C(=NN23)C4=CC=C(C=C4)OC5=CC=CC=C5)C(=O)N",
   "sources": [
    "PubChem"
   ],
