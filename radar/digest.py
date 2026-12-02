@@ -153,3 +153,33 @@ def format_top(state: dict, *, n: int = 10, total: int, site_url: str = "") -> s
     if site_url:
         lines.append(f'<a href="{html.escape(site_url)}">Открыть радар</a>')
     return "\n".join(lines)
+
+
+def _matches(name: str, watch: list[str], state: dict) -> bool:
+    if name in watch:
+        return True
+    syn = set(state.get(name, {}).get("synonyms", []))
+    return any(w in syn or set(state.get(w, {}).get("synonyms", [])) & syn for w in watch)
+
+
+def filter_changes(ch: dict, watch: list[str], state: dict) -> dict:
+    """Только изменения по препаратам из списка чата (режим «только мой список» в боте)."""
+    return {k: [it for it in items if _matches(it["name"], watch, state)] for k, items in ch.items()}
+
+
+def format_watchlist(state: dict, watch: list[str], *, site_url: str = "") -> str:
+    """Текущие баллы препаратов из списка чата — вместо общего топа."""
+    lines = [f"⭐ <b>Ваш список</b> · {datetime.now():%d.%m.%Y %H:%M}"]
+    for name in watch:
+        it = state.get(name)
+        if it is None:
+            lines.append(f"⚪ <b>{html.escape(name)}</b> — нет в текущем срезе")
+            continue
+        e, w = badge(it["score"])
+        link = f' · <a href="{html.escape(it["url"])}">источник</a>' if it.get("url") else ""
+        lines.append(f"{e} <b>{html.escape(name)}</b> — {it['score']:g}, {w} "
+                     f"({html.escape(it['track'])}){link}")
+    lines.append(f"<i>{legend()}</i>")
+    if site_url:
+        lines.append(f'<a href="{html.escape(site_url)}">Открыть радар</a>')
+    return "\n".join(lines)

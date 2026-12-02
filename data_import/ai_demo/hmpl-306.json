@@ -1,0 +1,97 @@
+{
+ "molecule": "HMPL-306",
+ "names": [
+  "HMPL-306",
+  "ranosidenib",
+  "ранозидениб"
+ ],
+ "facts": [
+  {
+   "region": "CN",
+   "topic": "trials",
+   "statement": "В Китае идёт регистрационная III фаза RAPHAEL при рецидиве ОМЛ с IDH1/2; первый пациент получил препарат 11.05.2024.",
+   "date": "2024-05-11",
+   "source_url": "https://news.futunn.com/en/post/42321816/hutchmed-initiates-the-raphael-registrational-phase-iii-trial-of-hmpl",
+   "source_title": "HUTCHMED: старт RAPHAEL (GlobeNewswire, 14.05.2024)",
+   "quote": "The first patient received their first dose on May 11, 2024.",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "CN",
+   "topic": "trials",
+   "statement": "RAPHAEL: около 320 пациентов, первичная точка — общая выживаемость против спасительной химиотерапии.",
+   "date": "2024-05-14",
+   "source_url": "https://ca.marketscreener.com/quote/stock/HUTCHMED-CHINA-LIMITED-59660104/news/HUTCHMED-Limited-Initiates-the-RAPMichael-Registrational-Phase-III-Trial-of-HMPL-306-for-Patients-wi-46715769/",
+   "source_title": "MarketScreener: HUTCHMED начинает III фазу HMPL-306",
+   "quote": "looking to enroll approximately 320 patients for this registrational study",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "CN",
+   "topic": "analogues",
+   "statement": "В Китае одобрен один ингибитор IDH1 (2022 г.); двойных ингибиторов IDH1/2 нет.",
+   "date": "2022",
+   "source_url": "https://www.moomoo.com/hans/news/post/38065134/hutchmed-initiates-the-raphael-registrational-phase-iii-trial-of-hmpl",
+   "source_title": "HUTCHMED: пресс-релиз о RAPHAEL",
+   "quote": "In China one IDH1 inhibitor was approved in 2022.",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "GLOBAL",
+   "topic": "analogues",
+   "statement": "В мире нет одобренных двойных ингибиторов IDH1 и IDH2.",
+   "date": "2024-06-28",
+   "source_url": "https://synapse.patsnap.com/article/hutchmed-starts-raphael-phase-iii-trial-of-hmpl-306-for-idh1idh2-mutated-aml-in-china",
+   "source_title": "Patsnap Synapse, 28.06.2024",
+   "quote": "no dual inhibitors targeting both mutations exist",
+   "confidence": "medium",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "RU",
+   "topic": "analogues",
+   "statement": "В РФ зарегистрирован ивосидениб (Тибсово, Servier), РУ ЛП-№(012213)-(РГ-RU) от 23.10.2025; по инструкции ЕС — впервые выявленный ОМЛ с IDH1 вместе с азацитидином.",
+   "date": "2025-10-23",
+   "source_url": "https://www.vidal.ru/drugs/atc/l01xm02",
+   "source_title": "Видаль: L01XM02 Ивосидениб",
+   "quote": "РУ: ЛП-№(012213)-(РГ-RU) от 23.10.25",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "RU",
+   "topic": "orphan",
+   "statement": "ОМЛ (C92.0) указан как редкое заболевание в отчёте Всероссийского союза пациентов; входит ли он в официальный перечень Минздрава — проверить.",
+   "date": "",
+   "source_url": "https://vspru.ru/media/843593/otchet-pacientskie_final.pdf",
+   "source_title": "ВСП: отчёт о пациентах с редкими заболеваниями",
+   "quote": "новообразования – острый миелоидный лейкоз, С92.0",
+   "confidence": "medium",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  }
+ ],
+ "not_found": [
+  "Регистрация ранозидениба (HMPL-306) в ГРЛС не найдена — ожидаемо для препарата III фазы",
+  "Одобрений и исследований HMPL-306 в Японии не найдено",
+  "Сторонних производителей субстанции ранозидениба не найдено"
+ ],
+ "mode": "demo",
+ "model": "Claude (ИИ-ассистент с веб-поиском), демо-режим без ключа OpenAI",
+ "run_at": "2026-12-02 19:40",
+ "note": "Собрано заранее по тем же вопросам и правилам, что у агента: факт — ссылка — дословная цитата. Цитаты сверены с текстом страниц при сборе. В карточку и расчёт попадает только после «Принять»."
+}

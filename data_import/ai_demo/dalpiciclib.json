@@ -1,0 +1,97 @@
+{
+ "molecule": "dalpiciclib",
+ "names": [
+  "dalpiciclib",
+  "SHR-6390",
+  "далпициклиб"
+ ],
+ "facts": [
+  {
+   "region": "CN",
+   "topic": "registration",
+   "statement": "NMPA одобрил далпициклиб с фулвестрантом при HR+/HER2− распространённом РМЖ после эндокринной терапии (по DelveInsight — январь 2022 г.).",
+   "date": "2022-01",
+   "source_url": "https://www.delveinsight.com/esmo-conference-2022/article/hengruis-dalpiciclib-dawna-2",
+   "source_title": "DelveInsight",
+   "quote": "The National Medical Products Administration (NMPA) approved the New Drug Application (NDA) for dalpiciclib",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "CN",
+   "topic": "registration",
+   "statement": "В Китае одобрено третье показание — адъювантная терапия раннего РМЖ (DAWNA-A, 5274 пациентки).",
+   "date": "2026-07-09",
+   "source_url": "https://news.10jqka.com.cn/20260709/c678063528.shtml",
+   "source_title": "同花顺财经, 09.07.2026",
+   "quote": "此次达尔西利早期辅助适应证的获批",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "CN",
+   "topic": "registration",
+   "statement": "Всего у далпициклиба в Китае 3 одобренных показания.",
+   "date": "2026",
+   "source_url": "https://flcube.com/?p=68447",
+   "source_title": "FLCube",
+   "quote": "Total Approved Indications3 (including new adjuvant indication)",
+   "confidence": "medium",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "RU",
+   "topic": "analogues",
+   "statement": "В РФ зарегистрированы ингибиторы CDK4/6 и российские дженерики: палбоциклиб (Фармасинтез, Амедарт, Промомед, Химрар), рибоциклиб (Фармасинтез, Амедарт, Промомед), Абемациклиб-Промомед (РУ от 04.12.2025, производство Биохимик).",
+   "date": "2025-12-04",
+   "source_url": "https://www.vidal.ru/drugs/pharm-group/2515",
+   "source_title": "Видаль: ингибиторы CDK",
+   "quote": "РУ: ЛП-№(012697)-(РГ-RU) от 04.12.25",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "RU",
+   "topic": "reimbursement",
+   "statement": "Палбоциклиб есть в перечне ЖНВЛП на 2020 г.",
+   "date": "2020",
+   "source_url": "https://www.rosoncoweb.ru/standarts/RUSSCO/2020/2020-zhnvlp.pdf",
+   "source_title": "RUSSCO: перечень ЖНВЛП на 2020 год",
+   "quote": "акситиниб, алектиниб, бозутиниб, осимертиниб, палбоциклиб",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "RU",
+   "topic": "reimbursement",
+   "statement": "Рибоциклиб включён в перечень ЖНВЛП.",
+   "date": "",
+   "source_url": "https://pro.novartis.ru/node/1221/printable/pdf",
+   "source_title": "Novartis: сравнение ингибиторов CDK4/6",
+   "quote": "после включения рибоциклиба в перечень ЖНВЛП",
+   "confidence": "medium",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  }
+ ],
+ "not_found": [
+  "Регистрация далпициклиба в ГРЛС не найдена",
+  "Одобрения далпициклиба в Японии не найдено",
+  "Производители субстанции далпициклиба кроме Hengrui не найдены"
+ ],
+ "mode": "demo",
+ "model": "Claude (ИИ-ассистент с веб-поиском), демо-режим без ключа OpenAI",
+ "run_at": "2026-12-02 19:40",
+ "note": "Собрано заранее по тем же вопросам и правилам, что у агента: факт — ссылка — дословная цитата. Цитаты сверены с текстом страниц при сборе. В карточку и расчёт попадает только после «Принять»."
+}

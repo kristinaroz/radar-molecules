@@ -1,4 +1,4 @@
-"""Радар перспективных лекарственных молекул — версия 1.0. Запуск: streamlit run app.py"""
+"""Радар перспективных лекарственных молекул — версия 1.1. Запуск: streamlit run app.py"""
 import hashlib
 from dataclasses import asdict
 from datetime import date, timedelta
@@ -8,8 +8,10 @@ import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
-from radar import (backtest, dossier_doc, enrich, evidence, evidence_store, faq, globe, manual,
+from radar import (backtest, card, dossier_doc, enrich, evidence, evidence_store, faq, globe, manual,
                    market_ref, refdata, revenue, snapshots, telegram)
+from radar import ai_agent
+from radar import bot as bot_mod
 from radar.grls import build_index, load_grls
 from radar.links import search_links
 from radar.manual import FIELDS
@@ -112,7 +114,33 @@ with st.sidebar:
             (st.warning if bad else st.success)(
                 f"Срез сохранён. Недоступны: {', '.join(bad)}" if bad else "Срез сохранён")
 
-    with st.expander("Российские данные"):
+    with st.expander("🤖 ИИ-агент: ГРЛС, Япония, Китай"):
+        st.markdown("Ищет по каждому препарату регистрацию в РФ, Японии и Китае, аналоги, "
+                    "исследования и субстанцию — со ссылкой и цитатой. Результаты — во вкладке "
+                    "«Досье».")
+        if ai_agent.enabled():
+            st.success(f"Ключ задан · модель {ai_agent.config()['model']}")
+            n_ai = st.number_input("Сколько препаратов из топа", 1, 10, 5, key="ai_top_n")
+            if st.button("Обновить ИИ-данные для топа"):
+                st.session_state["ai_top_request"] = int(n_ai)   # выполнится, когда готов рейтинг
+        else:
+            st.info("Ключа OpenAI нет — показаны демо-находки по трём кандидатам. "
+                    "Ключ: Settings → Secrets → OPENAI_API_KEY.")
+        all_ai = ai_agent.all_results()
+        if all_ai:
+            st.download_button("Скачать все находки (Excel)", ai_agent.to_xlsx(all_ai),
+                               file_name="ИИ_находки_ГРЛС_Япония_Китай.xlsx")
+
+    with st.expander("Справочники: ГРЛС, Orange Book"):
+        if st.button("Скачать Orange Book с сайта FDA"):
+            try:
+                refdata.download_orange_book()
+                st.success("Orange Book обновлён с сайта FDA")
+            except Exception as e:
+                st.error(f"Не удалось скачать: {e}")
+        st.caption("Мониторинг сам обновляет Orange Book раз в месяц. Полная выгрузка ГРЛС с "
+                   "серверов вне РФ недоступна: по каждому препарату её заменяет ИИ-агент, а файл "
+                   "можно положить в репозиторий как data/grls.xlsx.")
         grls_file = st.file_uploader("Выгрузка ГРЛС", type=["xlsx", "xls", "csv"],
                                      help="Чтобы не загружать каждый раз и чтобы бот тоже её видел — "
                                           "положите файл в репозиторий как data/grls.xlsx")
@@ -129,6 +157,15 @@ with st.sidebar:
         penalty = {k: st.number_input(v, 0, 50, DEFAULT_PENALTIES[k]) for k, v in labels.items()}
 
     with st.expander("Уведомления в Telegram"):
+        st.markdown("**Бот в Telegram:** /top5 и /top10 — топ с кнопкой ⭐ «следить» у каждого "
+                    "препарата; /list — мой список; /only — уведомления только по нему, /all — "
+                    "снова все; /card название — карточка препарата с файлом Excel.")
+        subs = bot_mod.load_state()["chats"]
+        if subs:
+            st.caption("Выбор в чатах: " + "; ".join(
+                f"{cs.get('title') or cid}: " + (", ".join(cs["watch"]) if cs.get("mode") == "watch"
+                                                  and cs.get("watch") else "все уведомления")
+                for cid, cs in subs.items()))
         if telegram.configured():
             st.markdown("Бот подключён.")
             if st.button("Отправить тестовое сообщение"):
@@ -138,7 +175,10 @@ with st.sidebar:
                 except Exception as e:
                     st.error(str(e))
         else:
-            st.markdown("Бот не подключён: впишите токен и id чата в файл .env.")
+            st.markdown("Еженедельные уведомления отправляет бот через GitHub Actions — от сайта "
+                        "он не зависит. Кнопка «Отправить тестовое сообщение» появится здесь, если "
+                        "добавить TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID в файл .env (локальный запуск) "
+                        "или в Secrets приложения Streamlit.")
 
 grls_index, grls_sig = None, ""
 repo_grls = refdata.grls_file()            # data/grls.xlsx в репозитории — для всех сразу
@@ -192,6 +232,17 @@ def load_meta(name: str, sig: tuple) -> dict:
 result = compute_for(choice)
 snap_meta = load_meta(choice, file_sig(snapshots.SNAPSHOT_DIR / choice))
 mols, events = result["molecules"], result["events"]
+if st.session_state.pop("ai_top_request", 0):
+    n_req = int(st.session_state.get("ai_top_n", 5))
+    done = []
+    with st.spinner("ИИ-агент работает (1–3 мин на препарат)…"):
+        for mm in [x for x in mols if not x.get("hidden_reason")][:n_req]:
+            try:
+                ai_agent.run(mm["display"], mm.get("synonyms", [])[:8])
+                done.append(mm["display"])
+            except Exception as e:
+                st.sidebar.error(f"{mm['display']}: {e}")
+    st.sidebar.success("ИИ-данные обновлены: " + ", ".join(done) if done else "ИИ: ничего не обновлено")
 cache = enrich.load_cache()
 with top_r:
     st.markdown("<div style='height:1.9rem'></div>", unsafe_allow_html=True)
@@ -304,6 +355,17 @@ GROUP_RU = {g: name for g, name, _ in evidence.GROUPS}
 JUDGE_OPTS = ["", "нет серьёзных", "серьёзные", "очень серьёзные"]
 GRADE_OPTS = ["", "High", "Moderate", "Low", "Very low"]
 ROB_OPTS = ["", "Low", "Some concerns", "High", "NI"]
+
+
+def _blank(x: str) -> str:
+    """Пустой вариант в списках D показываем по-русски."""
+    return x or "не оценено"
+
+
+def _phase(p) -> str:
+    """'3' → 'фаза 3'; пусто → 'фаза не указана'."""
+    p = str(p or "").strip()
+    return f"фаза {p}" if p else "фаза не указана"
 KIND_OPTS = ["FACT", "CALCULATED", "PROXY", "FORECAST"]
 
 
@@ -412,7 +474,7 @@ def render_pd(m: dict) -> None:
             t = o["trial"]
             if t:
                 st.markdown(
-                    f"<div class='soft'>Исследование: <b>{esc(t['id'])}</b>, {esc(t.get('phase') or '')}, "
+                    f"<div class='soft'>Исследование: <b>{esc(t['id'])}</b>, {esc(_phase(t.get('phase')))}, "
                     f"{'рандомизированное' if t.get('randomized') else 'нерандомизированное'}"
                     f", дизайн {esc(t.get('design_model') or '—')}, ослепление "
                     f"{esc(t.get('masking') or '—')}, участников {esc(t.get('enrollment') or '—')}, "
@@ -440,18 +502,18 @@ def render_pd(m: dict) -> None:
                     for i, (dd, dname) in enumerate(evidence.ROB_DOMAINS):
                         v = cur(f"rob.{dd}")
                         rob[dd] = rc[i].selectbox(f"{dd} {dname}", ROB_OPTS,
-                                                  index=ROB_OPTS.index(v) if v in ROB_OPTS else 0,
+                                                  index=ROB_OPTS.index(v) if v in ROB_OPTS else 0, format_func=_blank,
                                                   key=f"d_{g}_{m['display']}_rob{dd}")
                 gc = st.columns(6)
                 v = cur("grade")
                 grade = gc[0].selectbox("GRADE", GRADE_OPTS,
-                                        index=GRADE_OPTS.index(v) if v in GRADE_OPTS else 0,
+                                        index=GRADE_OPTS.index(v) if v in GRADE_OPTS else 0, format_func=_blank,
                                         key=f"d_{g}_{m['display']}_grade")
                 dom = {}
                 for i, (dd, dname, w) in enumerate(evidence.GRADE_DOMAINS):
                     v = cur(dd)
                     dom[dd] = gc[i + 1].selectbox(f"{dd} {dname}", JUDGE_OPTS,
-                                                  index=JUDGE_OPTS.index(v) if v in JUDGE_OPTS else 0,
+                                                  index=JUDGE_OPTS.index(v) if v in JUDGE_OPTS else 0, format_func=_blank,
                                                   key=f"d_{g}_{m['display']}_{dd}")
                 src = st.text_input("Источник оценки", rows_ev.get(f"D.{g}.grade", {}).get("source", ""),
                                     key=f"d_{g}_{m['display']}_src")
@@ -528,6 +590,77 @@ with tabs[1]:
         man, auto = m["manual"], m["auto"]
         st.markdown(candidate_card(1, m).replace('<span class="rank">1</span>', ""),
                     unsafe_allow_html=True)
+
+        card_rows = ev_rows(m)
+        drug_card = card.build(m, card_rows, evidence.evaluate(m, card_rows, mols))
+        has_card = any(r["kind"] != "GAP" for s in drug_card["sections"] for r in s["rows"]
+                       if r["key"] in ("moa", "efficacy"))
+        with st.expander("🗂 Карточка препарата — формат компании, 17 пунктов", expanded=has_card):
+            c1, c2 = st.columns([3, 1])
+            c1.caption("Текст — из досье (источник и статус под каждой строкой), воронка и продажи — "
+                       "из модели «Расчёт по РФ», заключение — по правилу решения радара. "
+                       "«Нет данных» не заполняется догадкой: такую строку можно поручить ИИ-агенту ниже.")
+            c2.download_button("Скачать карточку (Excel)", card.to_xlsx(drug_card),
+                               file_name=card.filename(drug_card),
+                               mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                               key=f"card_xlsx_{m['display']}")
+            st.markdown(card.to_html(drug_card), unsafe_allow_html=True)
+
+        with st.expander("🤖 ИИ-агент: ГРЛС · Япония · Китай — найти, проверить, скачать",
+                         expanded=False):
+            ai_rec = ai_agent.load_for(m)
+            ai_live = ai_agent.enabled()
+            a1, a2, a3 = st.columns([2, 1, 1])
+            if ai_live:
+                if a1.button("Найти с ИИ сейчас (1–3 мин)", key=f"ai_run_{m['display']}",
+                             type="primary"):
+                    with st.spinner("ИИ-агент ищет: ГРЛС, PMDA, NMPA, реестры исследований…"):
+                        try:
+                            ai_rec = ai_agent.run(m["display"], m.get("synonyms", [])[:8])
+                            st.success(f"Найдено фактов: {len(ai_rec['facts'])}")
+                        except Exception as e:
+                            st.error(f"ИИ-агент не ответил: {e}")
+            else:
+                a1.info("Ключ OpenAI не задан — показаны демо-находки, собранные заранее по тем же "
+                        "правилам. Чтобы агент искал сам: Settings → Secrets → OPENAI_API_KEY.")
+            if ai_rec:
+                st.caption(f"{'Демо-режим' if ai_rec.get('mode') == 'demo' else 'ИИ-агент'} · "
+                           f"{ai_rec.get('model', '')} · собрано {ai_rec.get('run_at', '')} · фактов "
+                           f"{len(ai_rec['facts'])}, не найдено {len(ai_rec.get('not_found', []))}. "
+                           "Каждый факт — со ссылкой и дословной цитатой; радар проверяет, что цитата "
+                           "есть на странице. В карточку факт попадает только после «Принять».")
+                ai_tbl = pd.DataFrame(ai_agent.table([ai_rec]))
+                st.dataframe(ai_tbl[["region", "topic", "statement", "source_url", "quote", "check",
+                                  "accepted"]], hide_index=True, use_container_width=True,
+                             column_config={"region": "Регион", "topic": "Тема", "statement": "Факт",
+                                            "source_url": st.column_config.LinkColumn("Источник"),
+                                            "quote": "Цитата", "check": "Проверка цитаты",
+                                            "accepted": "Принят"})
+                a2.download_button("Скачать Excel", ai_agent.to_xlsx([ai_rec]),
+                                   file_name=f"ИИ_{ai_agent.slug(ai_rec['molecule'])}.xlsx",
+                                   key=f"ai_x_{m['display']}")
+                a3.download_button("Скачать CSV", ai_agent.to_csv([ai_rec]),
+                                   file_name=f"ИИ_{ai_agent.slug(ai_rec['molecule'])}.csv",
+                                   key=f"ai_c_{m['display']}")
+                ai_opts = [i for i, f in enumerate(ai_rec["facts"])
+                        if f["topic"] in ai_agent.CARD_FIELD and not f.get("accepted")]
+                if ai_opts:
+                    with st.form(f"ai_accept_{m['display']}"):
+                        ai_pick = st.multiselect(
+                            "Принять в карточку (сначала откройте ссылку и проверьте)", ai_opts,
+                            format_func=lambda i: f"{ai_agent.REGIONS[ai_rec['facts'][i]['region']]} · "
+                                                  f"{ai_agent.TOPICS[ai_rec['facts'][i]['topic']]}: "
+                                                  f"{ai_rec['facts'][i]['statement'][:90]}")
+                        ai_who = st.text_input("Кто проверил (имя)")
+                        if st.form_submit_button("Принять выбранные") and ai_pick:
+                            if not ai_who.strip():
+                                st.warning("Впишите, кто проверил факт.")
+                            else:
+                                ai_rows = ai_agent.accept(ai_rec, ai_pick, ai_who.strip())
+                                ai_n = evidence_store.set_values(m["display"], ai_rows)
+                                ai_agent.save_result(ai_rec)
+                                st.success(f"Принято, обновлено строк карточки: {ai_n}")
+                                st.rerun()
 
         st.markdown('<div class="section-title">Из чего сложился балл</div>',
                     unsafe_allow_html=True)
@@ -624,7 +757,8 @@ with tabs[1]:
                            dossier_doc.build(m, snapshot_label=f"срез {snapshots.human(choice)}",
                                              track_key=key,
                                              pdm=evidence.evaluate(m, evidence_store.for_molecule(
-                                                 evidence_store.load(), m), mols)),
+                                                 evidence_store.load(), m), mols),
+                                             drug_card=drug_card),
                            file_name=f"dossier_{m['display']}.docx", type="primary",
                            mime="application/vnd.openxmlformats-officedocument."
                                 "wordprocessingml.document")
@@ -1028,6 +1162,8 @@ with tabs[5]:
         st.markdown(faq.revenue_md())
     with st.expander("7. Решение по кандидату: одно правило для всех"):
         st.markdown(faq.decision_md())
+    with st.expander("8. Карточка препарата, ИИ-агент и бот: что откуда берётся"):
+        st.markdown(faq.tools_md())
 
 # ================================================================ данные
 with tabs[6]:

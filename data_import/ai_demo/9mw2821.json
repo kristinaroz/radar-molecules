@@ -1,0 +1,136 @@
+{
+ "molecule": "9MW2821",
+ "names": [
+  "9MW2821",
+  "bulumtatug fuvedotin",
+  "булумтатуг фуведотин"
+ ],
+ "facts": [
+  {
+   "region": "GLOBAL",
+   "topic": "registration",
+   "statement": "Препарат нигде не одобрен: год первого одобрения в мире — нет.",
+   "date": "",
+   "source_url": "https://db.antibodysociety.org/db0/178/",
+   "source_title": "Antibody Society (YAbS): bulumtatug fuvedotin",
+   "quote": "Year of first approval (global) None",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "CN",
+   "topic": "status",
+   "statement": "CDE NMPA присвоил статус прорывной терапии при уротелиальном раке после платины и PD-1/PD-L1.",
+   "date": "",
+   "source_url": "https://onclive.com/view/china-s-nmpa-grants-breakthrough-therapy-designation-to-9mw2821-in-advanced-urothelial-cancer",
+   "source_title": "OncLive",
+   "quote": "has received breakthrough therapy designation in China for pretreated, advanced urothelial carcinoma",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "CN",
+   "topic": "status",
+   "statement": "Прорывная терапия CDE и для комбинации с торипалимабом в 1-й линии уротелиального рака (январь 2025 г.).",
+   "date": "2025-01-09",
+   "source_url": "https://urologytimes.com/view/9mw2821-toripalimab-awarded-breakthrough-therapy-designation-in-china-for-muc",
+   "source_title": "Urology Times, 09.01.2025",
+   "quote": "has granted a breakthrough therapy designation (BTD) to the investigational Nectin-4 targeted",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "CN",
+   "topic": "trials",
+   "statement": "NMPA разрешил III фазу 9MW2821 с торипалимабом против химиотерапии в 1-й линии уротелиального рака.",
+   "date": "",
+   "source_url": "https://www.clinicaltrialsarena.com/?p=214960",
+   "source_title": "Clinical Trials Arena",
+   "quote": "to begin a Phase III clinical trial of 9MW2821 plus Toripalimab",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "CN",
+   "topic": "trials",
+   "statement": "Промежуточные анализы III фаз (уротелиальный рак — моно и комбинация, рак шейки матки) запланированы на 2026 г.",
+   "date": "2026",
+   "source_url": "https://www.utusan.com.my/?p=1356684",
+   "source_title": "Пресс-релиз Mabwell (Utusan)",
+   "quote": "Interim analysis for the Phase III clinical trials of urothelial carcinoma",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "GLOBAL",
+   "topic": "status",
+   "statement": "FDA: статус орфанного препарата для рака пищевода и Fast Track.",
+   "date": "",
+   "source_url": "https://www.clinicaltrialsarena.com/?p=214960",
+   "source_title": "Clinical Trials Arena",
+   "quote": "Orphan Drug Designation from the FDA for the treatment of oesophagal cancer",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "CN",
+   "topic": "substance",
+   "statement": "Производство у Mabwell — собственный завод в Тайчжоу.",
+   "date": "2025",
+   "source_url": "https://www.biospace.com/press-releases/highlights-in-oral-presentation-of-mabwells-9mw2821-at-2025-asco",
+   "source_title": "BioSpace: Mabwell на ASCO 2025",
+   "quote": "Mabwell's Taizhou factory possesses robust in-house manufacturing capability",
+   "confidence": "medium",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "RU",
+   "topic": "analogues",
+   "statement": "В РФ зарегистрирован энфортумаб ведотин (Падцев Онко, Astellas) — та же мишень нектин-4; РУ ЛП-№(002568)-(РГ-RU) от 20.06.2023, лиофилизат для инфузий.",
+   "date": "2023-06-20",
+   "source_url": "https://www.vidal.ru/drugs/padtsev-onko",
+   "source_title": "Видаль: Падцев Онко",
+   "quote": "РУ: ЛП-№(002568)-(РГ-RU) от 20.06.23 - Действующее",
+   "confidence": "high",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  },
+  {
+   "region": "RU",
+   "topic": "partner",
+   "statement": "Astellas весной 2022 г. приостановила новые клинические исследования в РФ.",
+   "date": "2022",
+   "source_url": "https://gxpnews.net/2023/07/lp-protiv-urotelialnoj-karczinomy-padczev-onko-poluchil-regudostoverenie-v-rf/",
+   "source_title": "GxP News, июль 2023",
+   "quote": "объявила о приостановке проведения новых клинических испытаний на территории РФ",
+   "confidence": "medium",
+   "cited": true,
+   "check": "found",
+   "accepted": false
+  }
+ ],
+ "not_found": [
+  "Регистрация 9MW2821 в ГРЛС не найдена",
+  "Одобрений и исследований 9MW2821 в Японии не найдено",
+  "Лекарственная форма 9MW2821 (лиофилизат или раствор) в открытых источниках не найдена"
+ ],
+ "mode": "demo",
+ "model": "Claude (ИИ-ассистент с веб-поиском), демо-режим без ключа OpenAI",
+ "run_at": "2026-12-02 19:40",
+ "note": "Собрано заранее по тем же вопросам и правилам, что у агента: факт — ссылка — дословная цитата. Цитаты сверены с текстом страниц при сборе. В карточку и расчёт попадает только после «Принять»."
+}

@@ -1,7 +1,7 @@
 """Каждый тест работает в своей временной папке данных — реальные срезы и кеш не трогаются."""
 import pytest
 
-from radar import digest, enrich, evidence_store, manual, snapshots, telegram
+from radar import ai_agent, bot, digest, enrich, evidence_store, manual, snapshots, telegram
 
 
 @pytest.fixture(autouse=True)
@@ -18,6 +18,10 @@ def isolated_data(tmp_path, monkeypatch):
     monkeypatch.setattr(evidence_store, "STORE", tmp_path / "evidence.csv")
     monkeypatch.setattr(evidence_store, "LOG", tmp_path / "evidence_log.csv")
     monkeypatch.setattr(telegram, "ENV_FILE", tmp_path / ".env")   # настоящий .env не читаем
+    monkeypatch.setattr(bot, "STATE", tmp_path / "bot" / "subscriptions.json")
+    monkeypatch.setattr(bot, "CARDS", tmp_path / "cards" / "cards.json")
+    monkeypatch.setattr(ai_agent, "AI_DIR", tmp_path / "ai")          # демо-находки остаются видны
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
     for k in ("RADAR_GITHUB_TOKEN", "RADAR_GITHUB_REPO", "RADAR_GITHUB_BRANCH"):

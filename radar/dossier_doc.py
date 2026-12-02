@@ -105,7 +105,7 @@ def _h(doc, text: str, level: int = 1) -> None:
 
 
 def build(m: dict, *, snapshot_label: str = "", track_key: str | None = None,
-          pdm: dict | None = None) -> bytes:
+          pdm: dict | None = None, drug_card: dict | None = None) -> bytes:
     """Собирает .docx и возвращает байты для кнопки «Скачать»."""
     doc = Document()
     sec = doc.sections[0]
@@ -204,6 +204,9 @@ def build(m: dict, *, snapshot_label: str = "", track_key: str | None = None,
     if pdm:
         _pdm_section(doc, pdm)
 
+    if drug_card:
+        _card_section(doc, drug_card)
+
     _h(doc, "Где проверить и дополнить данные")
     for ln in search_links(m):
         p = doc.add_paragraph(style="List Bullet")
@@ -266,3 +269,21 @@ def _pdm_section(doc, r: dict) -> None:
                        "официальная шкала Cochrane/GRADE. Статусы: "
                        + ", ".join(STATUS_RU.values()) + ".")
     run.font.size, run.font.color.rgb = Pt(8.5), MUTED
+
+
+def _card_section(doc, c: dict) -> None:
+    """Карточка препарата в формате компании: те же 17 пунктов, что на сайте и в Excel."""
+    from .card import source_line
+    _h(doc, f"Карточка препарата: {c['name']}")
+    doc.add_paragraph(f"Нозология: {c['nosology']} | Старт продаж в РФ: {c['start']}. "
+                      f"Патент: {c['patent']}.")
+    for s in c["sections"]:
+        _h(doc, s["title"], level=2)
+        _table(doc, ["№", "Пункт", "Значение", "Источник · статус"],
+               [[r["n"], r["label"], str(r["value"]), source_line(r)] for r in s["rows"]],
+               [1.0, 4.2, 7.6, 4.2])
+    _h(doc, "17. Итоговое заключение", level=2)
+    cc = c["conclusion"]
+    p = doc.add_paragraph(cc["summary"] + " " if cc["summary"] else "")
+    r = p.add_run(f"Рекомендация — {cc['recommendation']}.")
+    r.bold = True
