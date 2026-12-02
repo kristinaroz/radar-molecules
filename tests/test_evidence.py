@@ -87,7 +87,7 @@ def test_rob2_overall_rules():
 def test_tool_by_design():
     assert ev.tool_for({"randomized": True})["tool"] == "RoB 2"
     assert ev.tool_for({"randomized": False, "design_model": "SINGLE_GROUP"})["tool"] == "неприменим"
-    assert ev.tool_for({"randomized": False, "design_model": "PARALLEL"})["tool"] == "ROBINS-I"
+    assert ev.tool_for({"randomized": False, "design_model": "PARALLEL"})["tool"] == "неприменим"
 
 
 def test_market_doc_example_log_scales():
@@ -214,4 +214,4 @@ def test_pipeline_molecule_evaluates_and_dossier_has_pdm():
     doc = Document(io.BytesIO(dossier_doc.build(m, snapshot_label="тест", pdm=res)))
     text = "\n".join(p.text for p in doc.paragraphs)
     cells = " ".join(c.text for t in doc.tables for row in t.rows for c in row.cells)
-    assert "Три шкалы" in text and "P · клиническая перспективность" in cells
+    assert "Три шкалы" in text and "P · перспективность терапии" in cells

@@ -1,4 +1,4 @@
-"""Радар перспективных лекарственных молекул — версия 0.7. Запуск: streamlit run app.py"""
+"""Радар перспективных лекарственных молекул — версия 1.0. Запуск: streamlit run app.py"""
 import hashlib
 from dataclasses import asdict
 from datetime import date, timedelta
@@ -19,7 +19,7 @@ from radar.profile import AREAS, DEFAULT_BONUS, DEFAULT_PENALTIES
 from radar.scoring import TRACKS, compare_snapshots
 from radar.ui import (CSS, CSS_EXTRA, DIAGRAM, badge, candidate_card, criteria_table, esc,
                       hero, kpi, links_block, score_bar, tornado)
-from radar.ui import (CSS_EVIDENCE, fnum, items_table, rec_card, scale_card)
+from radar.ui import (CSS_EVIDENCE, decision_card, fnum, items_table, rec_card, scale_card)
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 LOGO = next((ASSETS / f"logo.{ext}" for ext in ("png", "jpg", "jpeg", "svg")
@@ -323,10 +323,12 @@ def render_pd(m: dict) -> None:
                 unsafe_allow_html=True)
     c1, c2 = st.columns(2)
     c1.markdown(scale_card(
-        "P · клиническая перспективность", P["pre"], P["lower"], P["upper"],
-        [f"полнота {fnum(P['coverage'], 0)}% · ранг-балл {fnum(P['rank'])}"],
+        "P · перспективность терапии", P["pre"], P["lower"], P["upper"],
+        [f"полнота {fnum(P['coverage'], 0)}% · ранг-балл {fnum(P['rank'])}",
+         f"из реестра: {', '.join(P['from_registry']) or '—'} · эксперт: "
+         f"{', '.join(P['from_expert']) or '—'}"],
         cuts=(45, 70),
-        note="" if P["ranking_allowed"] else "вне основного рейтинга: полнота < 70% или нет E1/S1"),
+        note="" if P["ranking_allowed"] else "только мониторинг: " + "; ".join(P["reasons"])),
         unsafe_allow_html=True)
     prim = D["outcomes"]["primary"]
     grade_txt = evidence.GRADE_RU.get(prim["grade"], "GRADE не оценён") + \
@@ -338,19 +340,44 @@ def render_pd(m: dict) -> None:
     st.markdown(rec_card(R["rec"]), unsafe_allow_html=True)
 
     # ---------------- P
-    with st.expander("P · клиническая перспективность: подкритерии и ввод", expanded=False):
+    with st.expander("P · перспективность терапии (IZVARIONO): факторы, реестр и ввод", expanded=False):
+        ct_ids = sorted({t["id"] for t in m.get("trials", [])
+                         if t.get("registry") == "ClinicalTrials.gov"})
+        loaded = P.get("n_records", 0)
+        st.markdown(f"<div class='soft'>Полные записи ClinicalTrials.gov загружены: {loaded} из "
+                    f"{len(ct_ids)}. Ключевое исследование для расчёта: "
+                    f"<b>{P.get('key_nct') or '—'}</b> (с результатами, рандомизированное, старшая "
+                    f"фаза, больше участников). Значения из реестра важнее баллов эксперта.</div>",
+                    unsafe_allow_html=True)
+        if ct_ids and st.button("Загрузить результаты из ClinicalTrials.gov",
+                                key=f"izv_fetch_{m['display']}"):
+            from radar import izvarino
+            with st.spinner("Загружаю полные записи…"):
+                errs = [n for n in ct_ids[:12]
+                        if izvarino.fetch_full(n).get("status") == "fetch_error"]
+            if errs:
+                st.warning("Не загружены: " + ", ".join(errs))
+            st.rerun()
         st.markdown(items_table(P["items"], evidence.STATUS_RU), unsafe_allow_html=True)
+        if P.get("gaps"):
+            st.markdown("<div class='soft'>Сильнее всего сузят диапазон: " + " · ".join(
+                f"{n} (до {fnum(v, 1)})" for n, v in P["gaps"][:3]) + "</div>",
+                unsafe_allow_html=True)
         st.markdown("<div class='soft' style='margin-top:8px'>Вводите 0–100, диапазон «60-80» "
                     "или «na» (неприменимо); пусто — нет данных. Шкалы: "
                     + " · ".join(f"<b>{k}</b>: {v}" for k, v in evidence.P_HINTS.items())
                     + "</div>", unsafe_allow_html=True)
+        if st.toggle("Показать шкалы-якоря: как перевести результат в балл",
+                     key=f"rub_{m['display']}"):
+            st.markdown(faq.rubric_md())
         with st.form(f"p_form_{m['display']}"):
             cols = st.columns(3)
             vals = {}
             for i, (iid, label, w) in enumerate(evidence.P_ITEMS):
                 cur = rows_ev.get(f"P.{iid}", {}).get("value", "")
-                vals[iid] = cols[i % 3].text_input(f"{iid} {label} ({w:.2f})", cur,
-                                                   key=f"p_{m['display']}_{iid}")
+                vals[iid] = cols[i % 3].text_input(f"{iid} {label} (вес {w})", cur,
+                                                   key=f"p_{m['display']}_{iid}",
+                                                   help=evidence.rubric_text(iid))
             flag = st.checkbox("Критический сигнал безопасности (блокирует рекомендацию)",
                                value=(rows_ev.get("P.flag_safety", {}).get("value") == "да"))
             src = st.text_input("Источник (публикация, NCT, клинические рекомендации)",
@@ -374,7 +401,7 @@ def render_pd(m: dict) -> None:
 
     # ---------------- D
     with st.expander("D · достоверность: RoB 2 и GRADE по группам исходов", expanded=False):
-        st.markdown("<div class='soft'>Сначала риск ошибки исследования (RoB 2 / ROBINS-I), затем "
+        st.markdown("<div class='soft'>Сначала риск ошибки исследования (RoB 2 для рандомизированных исследований), затем "
                     "уровень GRADE и пять доменов. Неоценённый домен расширяет диапазон.</div>",
                     unsafe_allow_html=True)
         trial_ids = [""] + [t["id"] for t in m["trials"] if t.get("registry") != "Drugs@FDA"]
@@ -562,6 +589,12 @@ with tabs[1]:
         render_pd(m)
 
         st.markdown('<div class="section-title">Решение</div>', unsafe_allow_html=True)
+        st.markdown("<div class='soft'>Одно правило для всех кандидатов: права → ниша в РФ → "
+                    "окупаемость → перспективность P → достоверность D. Первая непройденная "
+                    "проверка даёт решение. Подробно — «Методика», раздел 7.</div>",
+                    unsafe_allow_html=True)
+        dec = evidence.evaluate(m, ev_rows(m), mols)["decision"]
+        st.markdown(decision_card(dec), unsafe_allow_html=True)
         val = lambda f: man.get(f, {}).get("value", "")  # noqa: E731
         actions = ["", "Разработка", "Лицензия", "Производство", "Наблюдать",
                    "Снизить приоритет"]
@@ -570,7 +603,9 @@ with tabs[1]:
             cohort = a1.text_area("Когорта пациентов", val("cohort"),
                                   placeholder="mCRPC, после ARPI, BRCA1/2+")
             mech = a2.text_area("Мишень и механизм", val("mechanism") or m["mechanism"])
-            action = st.selectbox("Рекомендуемое действие", actions,
+            if val("dossier_action") and val("dossier_action") not in actions:
+                actions.append(val("dossier_action"))
+            action = st.selectbox("Действие команды (уточнение решения)", actions,
                                   index=actions.index(val("dossier_action"))
                                   if val("dossier_action") in actions else 0)
             basis = st.text_input("Главное основание (одна фраза с числом)", val("dossier_basis"))
@@ -607,7 +642,8 @@ with tabs[1]:
             "D диапазон": f"{fnum(r['D']['lower'], 0)}–{fnum(r['D']['upper'], 0)}",
                 "M": r["M"]["pre"], "M ранг": r["M"]["rank"],
                 "В рейтинге P": "да" if r["P"]["ranking_allowed"] else "нет",
-                "Рекомендация": r["rec"]["category"]})
+                "Клиническая категория": r["rec"]["category"],
+                "Решение": r["decision"]["action"]})
         tdf = pd.DataFrame(table)
         if not tdf.empty:
             tdf = tdf.sort_values(["В рейтинге P", "P ранг"], ascending=[False, False],
@@ -956,19 +992,20 @@ with tabs[4]:
 
 # ================================================================ методика
 with tabs[5]:
-    st.markdown("<div class='intro'><b>Это наша собственная методика оценки.</b> Её разработала "
-                "команда под профиль «Изварино Фармы». Три части: <b>балл радара</b> — 4 пути "
-                "вывода молекулы на рынок (лицензия, дженерик, субстанция, клеточная терапия); "
-                "<b>шкалы P · D · M</b> — клиническая перспективность, достоверность по стандартам "
-                "Cochrane (RoB 2, GRADE) и рынок РФ; <b>расчёт выручки</b> в рублях. Главный "
-                "принцип: пропуск в данных — не ноль, а диапазон.</div>", unsafe_allow_html=True)
+    st.markdown("<div class='intro'><b>Это наша собственная методика оценки</b> под профиль "
+                "«Изварино Фармы». Четыре шага: <b>балл радара</b> отбирает молекулы из реестров "
+                "по 4 путям вывода (лицензия, дженерик, субстанция, клеточная терапия); для "
+                "отобранных — <b>шкалы P · D · M</b>: перспективность терапии (методика IZVARIONO), "
+                "достоверность доказательств (RoB 2 и GRADE, Cochrane) и рынок РФ; <b>расчёт "
+                "выручки</b> в рублях; <b>одно правило решения</b> — что делать компании. "
+                "Главный принцип: пропуск в данных — не ноль, а диапазон.</div>", unsafe_allow_html=True)
     st.markdown('<div class="section-title">Путь данных</div>', unsafe_allow_html=True)
     st.graphviz_chart(DIAGRAM)
     with st.expander("Источники: что даёт каждый и на что влияет"):
         st.markdown("""
 | Источник | Что даёт | На что влияет | Как попадает |
 |---|---|---|---|
-| ClinicalTrials.gov | исследования США, Японии, Китая | клинические данные, зрелость, штрафы | автоматически |
+| ClinicalTrials.gov | исследования США, Японии, Китая и их результаты | клинические данные, зрелость, штрафы; E1 и S1 шкалы P | автоматически |
 | WHO ICTRP | японские и китайские реестры | то же | файл выгрузки |
 | Drugs@FDA | одобрения в США | клиническая зрелость | автоматически |
 | ChEMBL, PubChem | тип, механизм, структура, синонимы | технологичность, синтез, бонус, склейка | кнопка или бот |
@@ -976,12 +1013,21 @@ with tabs[5]:
 | Роспатент, ЕАПВ, Orange Book | сроки и тип патентов | патентный горизонт | вручную / файл |
 | ЕИС, «Курсор» | закупки в рублях | объём рынка РФ | вручную |
 """)
-    with st.expander("1. Балл радара: четыре трека — все критерии и веса", expanded=True):
+    with st.expander("1. Откуда данные: что берётся из ClinicalTrials.gov и куда идёт",
+                     expanded=True):
+        st.markdown(faq.data_md())
+    with st.expander("2. Как строится рейтинг — по шагам, с примером расчёта"):
+        st.markdown(faq.ranking_md())
+    with st.expander("3. Балл радара: четыре трека — все критерии и веса"):
         st.markdown(faq.total_md() + "\n" + faq.tracks_md())
-    with st.expander("2. Шкалы P · D · M: RoB 2, GRADE, матрица рекомендаций"):
+    with st.expander("4. Шкалы P · D · M: RoB 2, GRADE, матрица рекомендаций"):
         st.markdown(faq.pdm_md())
-    with st.expander("3. Расчёт выручки в РФ"):
+    with st.expander("5. Как считаются факторы P (IZVARIONO): формулы и шкалы"):
+        st.markdown(faq.rubric_md())
+    with st.expander("6. Расчёт выручки в РФ"):
         st.markdown(faq.revenue_md())
+    with st.expander("7. Решение по кандидату: одно правило для всех"):
+        st.markdown(faq.decision_md())
 
 # ================================================================ данные
 with tabs[6]:

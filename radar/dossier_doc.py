@@ -134,7 +134,10 @@ def build(m: dict, *, snapshot_label: str = "", track_key: str | None = None,
         ("Итоговый балл", f"{m['score']:g} из 100 · трек «{m['best_track_name']}»"),
         ("Почему такой балл", m["why"]),
         ("Полнота данных", f"{m['completeness']}%"),
-        ("Рекомендуемое действие", val("dossier_action")),
+        ("Решение по правилу радара", (pdm or {}).get("decision", {}).get("action", "")),
+        ("Путь проверок", " → ".join(f"{x['check']}: {x['value']}"
+                                     for x in (pdm or {}).get("decision", {}).get("steps", []))),
+        ("Действие команды", val("dossier_action")),
         ("Главное основание", val("dossier_basis")),
         ("Основной риск", val("dossier_risk")),
         ("Условие пересмотра", val("dossier_review")),
@@ -233,7 +236,7 @@ def _pdm_section(doc, r: dict) -> None:
     P, D, M, rec = r["P"], r["D"], r["M"], r["rec"]
     _h(doc, "Три шкалы: перспективность, достоверность, рынок РФ")
     _table(doc, ["Шкала", "Точка", "Диапазон", "Полнота", "Ранг-балл"], [
-        ["P · клиническая перспективность", _f(P["pre"]), f"{_f(P['lower'])}–{_f(P['upper'])}",
+        ["P · перспективность терапии (IZVARIONO)", _f(P["pre"]), f"{_f(P['lower'])}–{_f(P['upper'])}",
          f"{_f(P['coverage'], 0)}%", _f(P["rank"])],
         ["D · достоверность (RoB 2, GRADE)",
          _f(D["point"]) if D["point"] is not None else

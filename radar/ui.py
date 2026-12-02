@@ -266,7 +266,8 @@ CSS_EVIDENCE = """
 STATUS_STYLE = {"FACT": ("#E6F2EA", "#2E6B45"), "CALCULATED": ("#E6EEF7", "#2F4A66"),
                 "PROXY": ("#FBF1E1", "#8A6214"), "FORECAST": ("#EFEAF7", "#5B3F8A"),
                 "MISSING": ("#F3F5F7", "#8A94A0"), "NOT_APPLICABLE": ("#F3F5F7", "#8A94A0"),
-                "CONFLICT": ("#F9ECEC", "#8E3434")}
+                "CONFLICT": ("#F9ECEC", "#8E3434"), "REGISTRY": ("#E6F2EA", "#2E6B45"),
+                "BOUNDED": ("#E6EEF7", "#2F4A66"), "EXPERT": ("#FBF1E1", "#8A6214")}
 
 
 def status_chip(status: str, label: str) -> str:
@@ -325,6 +326,25 @@ def rec_card(rec: dict) -> str:
             + "</div>")
 
 
+DECISION_STYLE = {"take": ("#E6F2EA", "#1F5A30"), "option": ("#E6EEF7", "#1F3A57"),
+                  "watch": ("#FBF1E1", "#6B4A0E"), "stop": ("#F3F5F7", "#38434F"),
+                  "data": ("#FBF1E1", "#6B4A0E")}
+
+
+def decision_card(dec: dict) -> str:
+    """Решение по правилу radar/decision.py и путь проверок до него."""
+    bg, fg = DECISION_STYLE.get(dec["kind"], DECISION_STYLE["data"])
+    mark = {True: "✓", False: "✗", None: "?"}
+    rows = "".join(
+        f"<tr><td style='width:28px;font-weight:700'>{mark[s['passed']]}</td>"
+        f"<td>{esc(s['check'])}</td><td class='soft'>{esc(s['value'])}</td></tr>"
+        for s in dec["steps"])
+    return (f'<div class="rec" style="background:{bg};color:{fg}"><div class="h">'
+            f'{esc(dec["action"])}</div><div style="font-size:0.95rem;margin-top:4px">'
+            f'{esc(dec["why"])}</div></div>'
+            f"<table class='flip' style='margin-top:6px'>{rows}</table>")
+
+
 def items_table(items, status_ru: dict) -> str:
     rows = []
     for it in items:
@@ -338,7 +358,7 @@ def items_table(items, status_ru: dict) -> str:
             v = "—"
         src = esc(" · ".join(x for x in (it.source, "подставлено кодом" if it.auto else "") if x))
         rows.append(f"<tr><td><b>{esc(it.id)}</b> {esc(it.label)}</td>"
-                    f"<td style='white-space:nowrap'>{it.weight:.2f}</td><td>{v}</td>"
+                    f"<td style='white-space:nowrap'>{fnum(it.weight, 0) if it.weight >= 1 else f'{it.weight:.2f}'}</td><td>{v}</td>"
                     f"<td>{status_chip(it.status, status_ru.get(it.status, it.status))}</td>"
                     f"<td class='soft'>{src}<br>{esc(it.note)}</td></tr>")
     return ("<table class='flip'><tr><th>Подкритерий</th><th>Вес</th><th>Балл</th>"
