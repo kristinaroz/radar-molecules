@@ -32,8 +32,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           OPENFDA_API_KEY: ${{ secrets.OPENFDA_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}       # необязательно: ИИ-агент для топ-3
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          YANDEX_API_KEY: ${{ secrets.YANDEX_API_KEY }}       # необязательно: ИИ-агент (YandexGPT) для топ-3
+          YANDEX_FOLDER_ID: ${{ secrets.YANDEX_FOLDER_ID }}
+          YANDEX_MODEL: ${{ vars.YANDEX_MODEL }}
         run: python monitor.py --days 30 --keep 30 --save-every 24 --site-url "${{ vars.SITE_URL }}" --top "${{ inputs.top || 0 }}" --ai 3
       - name: Сохранить срезы и состояние
         run: |
