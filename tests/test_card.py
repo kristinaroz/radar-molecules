@@ -56,11 +56,12 @@ def test_xlsx_layout_like_company_example():
     c = card.build({"display": "dalpiciclib", "synonyms": ["dalpiciclib"]})
     wb = load_workbook(io.BytesIO(card.to_xlsx(c)))
     ws = wb.active
-    texts = [str(ws.cell(row=i, column=1).value or "") for i in range(1, ws.max_row + 1)]
+    texts = [str(c.value or "") for row in ws.iter_rows() for c in row]
     assert texts[0] == "КАРТОЧКА ПРЕПАРАТА"
     assert any(t.startswith("7–12. Воронка пациентов") for t in texts)
     assert any(t.startswith("14в) Каналы закупок") for t in texts)
     assert any("17. Итоговое заключение" == t for t in texts)
+    assert "Далпициклиб" in ws["A2"].value
     assert card.filename(c) == "Карточка_dalpiciclib.xlsx"
 
 

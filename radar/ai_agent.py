@@ -12,10 +12,14 @@
 сам открывает страницу и проверяет, что цитата там есть. В карточку и расчёт факт попадает только
 после того, как человек нажмёт «Принять». Найденное можно скачать в Excel или CSV.
 
-Подключение: ключ OPENAI_API_KEY (Streamlit → Settings → Secrets, GitHub → Secrets или .env).
-Необязательно: OPENAI_MODEL (по умолчанию gpt-5.5), OPENAI_BASE_URL — свой адрес совместимого
-сервиса (например, корпоративный шлюз компании). Без ключа раздел показывает демо-данные,
-собранные заранее с теми же правилами (data_import/ai_demo/).
+Модель — YandexGPT в Yandex AI Studio: Responses API со встроенным веб-поиском по индексу Яндекса,
+оплата в рублях. Настройки (Streamlit → Settings → Secrets, GitHub → Secrets или .env):
+  YANDEX_API_KEY    — API-ключ сервисного аккаунта Yandex Cloud (роль ai.languageModels.user);
+  YANDEX_FOLDER_ID  — идентификатор каталога Yandex Cloud;
+  YANDEX_MODEL      — модель, по умолчанию yandexgpt.
+Другая российская модель с тем же форматом запросов (Responses API + web_search) подключается
+настройками RADAR_LLM_BASE_URL, RADAR_LLM_API_KEY, RADAR_LLM_MODEL. Без ключа раздел показывает
+демо-данные, собранные заранее по тем же правилам (data_import/ai_demo/).
 
   python -m radar.ai_agent HMPL-306 --names ranosidenib     # один препарат
   python -m radar.ai_agent --top 5                          # топ-5 из мониторинга
@@ -39,8 +43,8 @@ from .names import clean_name
 ROOT = Path(__file__).resolve().parent.parent
 AI_DIR = ROOT / "data" / "ai"
 DEMO_DIR = ROOT / "data_import" / "ai_demo"
-DEFAULT_MODEL = "gpt-5.5"
-DEFAULT_BASE = "https://api.openai.com/v1"
+DEFAULT_MODEL = "yandexgpt"
+YANDEX_BASE = "https://ai.api.cloud.yandex.net/v1"
 REGIONS = {"RU": "Россия (ГРЛС)", "JP": "Япония", "CN": "Китай", "GLOBAL": "Мир"}
 TOPICS = {"registration": "регистрация", "analogues": "аналоги в стране", "reimbursement": "ЖНВЛП",
           "orphan": "орфанный перечень", "trials": "исследования", "status": "статус заявки",
@@ -95,21 +99,34 @@ PROMPT = """Ты — аналитик фармкомпании. Найди в и
 
 
 # ------------------------------------------------------------------ настройки
-def config() -> dict:
-    from .telegram import load_env
-    load_env()
-    cfg = {"key": os.environ.get("OPENAI_API_KEY", ""),
-           "model": os.environ.get("OPENAI_MODEL", "") or DEFAULT_MODEL,
-           "base": (os.environ.get("OPENAI_BASE_URL", "") or DEFAULT_BASE).rstrip("/")}
-    if not cfg["key"]:
+def _setting(name: str) -> str:
+    v = os.environ.get(name, "")
+    if not v:
         try:                                         # Streamlit Cloud: Settings → Secrets
             import streamlit as st
-            cfg["key"] = str(st.secrets.get("OPENAI_API_KEY", ""))
-            cfg["model"] = str(st.secrets.get("OPENAI_MODEL", "")) or cfg["model"]
-            cfg["base"] = (str(st.secrets.get("OPENAI_BASE_URL", "")) or cfg["base"]).rstrip("/")
+            v = str(st.secrets.get(name, ""))
         except Exception:
-            pass
-    return cfg
+            v = ""
+    return v.strip()
+
+
+def config() -> dict:
+    """YandexGPT (Yandex AI Studio) по умолчанию; иначе — совместимый сервис из RADAR_LLM_*."""
+    from .telegram import load_env
+    load_env()
+    if _setting("YANDEX_API_KEY"):
+        folder = _setting("YANDEX_FOLDER_ID")
+        model = _setting("YANDEX_MODEL") or DEFAULT_MODEL
+        return {"provider": "YandexGPT", "key": _setting("YANDEX_API_KEY"), "base": YANDEX_BASE,
+                "folder": folder, "model": model if model.startswith("gpt://") else f"gpt://{folder}/{model}"}
+    return {"provider": "совместимый сервис", "key": _setting("RADAR_LLM_API_KEY"),
+            "base": (_setting("RADAR_LLM_BASE_URL") or YANDEX_BASE).rstrip("/"), "folder": "",
+            "model": _setting("RADAR_LLM_MODEL") or DEFAULT_MODEL}
+
+
+def label() -> str:
+    c = config()
+    return f"{c['provider']} · {c['model'].split('/')[-1] if c['model'] else ''}"
 
 
 def enabled() -> bool:
@@ -126,13 +143,15 @@ def ask(name: str, names: list[str], cfg: dict | None = None, session=None,
     """Один запрос Responses API с веб-поиском и строгой JSON-схемой ответа."""
     cfg = cfg or config()
     if not cfg["key"]:
-        raise RuntimeError("Не задан OPENAI_API_KEY")
+        raise RuntimeError("Не задан ключ ИИ-агента (YANDEX_API_KEY)")
     http = session or requests
-    body = {"model": cfg["model"], "tools": [{"type": "web_search"}],
+    body = {"model": cfg["model"], "tools": [{"type": "web_search", "search_context_size": "high"}],
             "input": PROMPT.format(name=name, names=", ".join(names) or name),
             "text": {"format": {"type": "json_schema", "name": "radar_facts",
                                 "schema": SCHEMA, "strict": True}}}
     headers = {"Authorization": f"Bearer {cfg['key']}", "Content-Type": "application/json"}
+    if cfg.get("folder"):
+        headers["x-project"] = cfg["folder"]          # Yandex AI Studio: каталог Yandex Cloud
     r = http.post(f"{cfg['base']}/responses", json=body, timeout=timeout, headers=headers)
     if r.status_code == 400 and ("format" in r.text or "schema" in r.text):
         body.pop("text")              # модель или шлюз без строгой схемы: JSON просим в тексте
@@ -140,6 +159,12 @@ def ask(name: str, names: list[str], cfg: dict | None = None, session=None,
     if r.status_code >= 400:
         raise RuntimeError(f"LLM ответил {r.status_code}: {r.text[:300]}")
     return parse_response(r.json())
+
+
+def _host(url: str) -> str:
+    """Хост ссылки без схемы и www: Yandex отдаёт в ссылках только адрес сайта."""
+    h = re.sub(r"^[a-z]+://", "", str(url).strip().lower()).split("/")[0]
+    return h[4:] if h.startswith("www.") else h
 
 
 def parse_response(resp: dict) -> dict:
@@ -158,8 +183,9 @@ def parse_response(resp: dict) -> dict:
     data = json.loads(m.group(0)) if m else {"facts": [], "not_found": []}
     data.setdefault("facts", [])
     data.setdefault("not_found", [])
+    hosts = {_host(u) for u in cited}
     for f in data["facts"]:
-        f["cited"] = f.get("source_url") in cited
+        f["cited"] = f.get("source_url") in cited or _host(f.get("source_url", "")) in hosts
     data["usage"] = resp.get("usage", {})
     return data
 
@@ -201,6 +227,7 @@ def run(name: str, names: list[str] | None = None, *, cfg: dict | None = None, s
         f["accepted"] = False
     rec = {"molecule": name, "names": names, "mode": "live", "model": (cfg or config())["model"],
            "run_at": datetime.now().strftime("%Y-%m-%d %H:%M"), **data}
+    rec["model"] = f"{(cfg or config())['provider']} · {rec['model'].split('/')[-1]}"
     if save:
         save_result(rec)
     return rec
@@ -344,7 +371,7 @@ def _cli() -> int:
     p.add_argument("--top", type=int, default=0, help="топ-N из мониторинга")
     a = p.parse_args()
     if not enabled():
-        print("Нет OPENAI_API_KEY — агент не запущен.")
+        print("Нет YANDEX_API_KEY — агент не запущен.")
         return 1
     targets = []
     if a.name:

@@ -43,17 +43,19 @@ class Session:
         return Resp(self.status, text=self.page)
 
 
-CFG = {"key": "sk-test", "model": "gpt-5.5", "base": "https://llm.example/v1"}
+CFG = {"provider": "YandexGPT", "key": "AQVN-test", "model": "gpt://b1gfolder/yandexgpt",
+       "base": "https://ai.api.cloud.yandex.net/v1", "folder": "b1gfolder"}
 
 
 def test_request_uses_web_search_and_strict_schema():
     s = Session()
     data = ai_agent.ask("HMPL-306", ["ranosidenib"], CFG, s)
     url, body, headers = s.posts[0]
-    assert url == "https://llm.example/v1/responses"
-    assert body["tools"] == [{"type": "web_search"}]
+    assert url == "https://ai.api.cloud.yandex.net/v1/responses"
+    assert body["tools"][0]["type"] == "web_search" and body["model"] == "gpt://b1gfolder/yandexgpt"
+    assert headers["x-project"] == "b1gfolder"
     assert body["text"]["format"]["type"] == "json_schema" and body["text"]["format"]["strict"]
-    assert headers["Authorization"] == "Bearer sk-test"
+    assert headers["Authorization"] == "Bearer AQVN-test"
     assert "ranosidenib" in body["input"]
     assert data["facts"][0]["cited"] is True and data["facts"][1]["cited"] is False
     assert data["not_found"] == ["Япония"]
@@ -104,12 +106,6 @@ def test_demo_findings_follow_the_rules():
     assert ai_agent.load_for({"display": "Ранозидениб", "synonyms": ["ranosidenib"]})["molecule"] == "HMPL-306"
 
 
-def test_no_key_means_demo_mode(monkeypatch):
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-    monkeypatch.setattr(ai_agent, "config", lambda: {"key": "", "model": "m", "base": "b"})
-    assert ai_agent.enabled() is False
-
-
 def test_orange_book_downloads_and_unpacks(tmp_path, monkeypatch):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
@@ -126,3 +122,18 @@ def test_orange_book_downloads_and_unpacks(tmp_path, monkeypatch):
     pat, prod = refdata.download_orange_book(session=S())
     assert pat.read_text().startswith("Appl_No") and refdata.orange_files() == (pat, prod)
     assert refdata.orange_age_days() < 1
+
+
+def test_no_key_means_demo_mode_yandex_key_enables(monkeypatch):
+    monkeypatch.delenv("YANDEX_API_KEY", raising=False)
+    assert ai_agent.enabled() is False
+    monkeypatch.setenv("YANDEX_API_KEY", "AQVN-x")
+    monkeypatch.setenv("YANDEX_FOLDER_ID", "b1gabc")
+    c = ai_agent.config()
+    assert c["provider"] == "YandexGPT" and c["model"] == "gpt://b1gabc/yandexgpt"
+    assert c["base"] == "https://ai.api.cloud.yandex.net/v1" and ai_agent.enabled()
+    resp = {"output": [{"type": "message", "content": [{"type": "output_text",
+            "text": json.dumps({"facts": [{**FACT, "source_url": "https://www.rbc.ru/news/1"}],
+                                "not_found": []}),
+            "annotations": [{"type": "url_citation", "url": "www.rbc.ru", "title": ""}]}]}]}
+    assert ai_agent.parse_response(resp)["facts"][0]["cited"] is True

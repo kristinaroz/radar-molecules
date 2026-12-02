@@ -119,29 +119,29 @@ with st.sidebar:
                     "исследования и субстанцию — со ссылкой и цитатой. Результаты — во вкладке "
                     "«Досье».")
         if ai_agent.enabled():
-            st.success(f"Ключ задан · модель {ai_agent.config()['model']}")
+            st.success(f"Подключено: {ai_agent.label()}")
             n_ai = st.number_input("Сколько препаратов из топа", 1, 10, 5, key="ai_top_n")
             if st.button("Обновить ИИ-данные для топа"):
                 st.session_state["ai_top_request"] = int(n_ai)   # выполнится, когда готов рейтинг
         else:
-            st.info("Ключа OpenAI нет — показаны демо-находки по трём кандидатам. "
-                    "Ключ: Settings → Secrets → OPENAI_API_KEY.")
+            st.info("Демо-режим: показаны находки по трём кандидатам, собранные заранее. "
+                    "Чтобы агент искал сам, подключите YandexGPT: Settings → Secrets → "
+                    "YANDEX_API_KEY и YANDEX_FOLDER_ID.")
         all_ai = ai_agent.all_results()
         if all_ai:
             st.download_button("Скачать все находки (Excel)", ai_agent.to_xlsx(all_ai),
                                file_name="ИИ_находки_ГРЛС_Япония_Китай.xlsx")
 
-    with st.expander("Справочники: ГРЛС, Orange Book"):
+    with st.expander("Справочники: Orange Book и файлы"):
         if st.button("Скачать Orange Book с сайта FDA"):
             try:
                 refdata.download_orange_book()
                 st.success("Orange Book обновлён с сайта FDA")
             except Exception as e:
                 st.error(f"Не удалось скачать: {e}")
-        st.caption("Мониторинг сам обновляет Orange Book раз в месяц. Полная выгрузка ГРЛС с "
-                   "серверов вне РФ недоступна: по каждому препарату её заменяет ИИ-агент, а файл "
-                   "можно положить в репозиторий как data/grls.xlsx.")
-        grls_file = st.file_uploader("Выгрузка ГРЛС", type=["xlsx", "xls", "csv"],
+        st.caption("Мониторинг сам обновляет Orange Book раз в месяц. Данные по России ищет "
+                   "ИИ-агент; полную выгрузку реестра можно положить в репозиторий как data/grls.xlsx.")
+        grls_file = st.file_uploader("Файл реестра РФ (xlsx)", type=["xlsx", "xls", "csv"],
                                      help="Чтобы не загружать каждый раз и чтобы бот тоже её видел — "
                                           "положите файл в репозиторий как data/grls.xlsx")
         ob_pat = st.file_uploader("Orange Book: patent.txt", type=["txt"])
@@ -621,8 +621,8 @@ with tabs[1]:
                         except Exception as e:
                             st.error(f"ИИ-агент не ответил: {e}")
             else:
-                a1.info("Ключ OpenAI не задан — показаны демо-находки, собранные заранее по тем же "
-                        "правилам. Чтобы агент искал сам: Settings → Secrets → OPENAI_API_KEY.")
+                a1.info("Демо-режим: находки собраны заранее по тем же правилам. Чтобы агент искал "
+                        "сам, подключите YandexGPT: Settings → Secrets → YANDEX_API_KEY и YANDEX_FOLDER_ID.")
             if ai_rec:
                 st.caption(f"{'Демо-режим' if ai_rec.get('mode') == 'demo' else 'ИИ-агент'} · "
                            f"{ai_rec.get('model', '')} · собрано {ai_rec.get('run_at', '')} · фактов "

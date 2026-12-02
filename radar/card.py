@@ -246,6 +246,9 @@ def build(mol: dict, store: dict | None = None, evaluation: dict | None = None,
         "patent": text("patent")["value"],
         "sections": sections,
         "conclusion": {"summary": summary, "recommendation": rec, "kind": kind, "why": why},
+        "metrics": ({k: f[k] for k in ("pool", "access", "share", "started", "on_therapy",
+                                         "packs_peak", "price", "peak_year", "launch_year")}
+                    | {"scenarios": f["scenarios"]}) if f else None,
         "score": mol.get("score"), "track": mol.get("best_track_name", ""),
         "date": (today or date.today()).strftime("%d.%m.%Y"),
     }
@@ -279,53 +282,151 @@ def to_text(card: dict) -> str:
     return "\n".join(lines)
 
 
+# ------------------------------------------------------------------ фирменный вид
+NAVY, BLUE, SKY, PALE, LINE, TEXT, MUTED = ("#0B2E59", "#1565C0", "#2E8BD8", "#EDF5FC", "#DCE8F3",
+                                             "#2E3F52", "#56677A")
+CHIP = {"FACT": ("#E6F2EA", "#1F5A30"), "CALC": ("#E3EEFA", "#1F4E8C"),
+        "ESTIMATE": ("#FBF1E1", "#7A4E0A"), "FORECAST": ("#FBF1E1", "#7A4E0A"),
+        "EXPERT": ("#EFEAFB", "#4B2E83"), "PROXY": ("#FBF1E1", "#7A4E0A"),
+        "AI": ("#FDEBE7", "#8A2A12"), "GAP": ("#FFFFFF", "#B26B00")}
+SECTION_NUM = ["01", "02", "03", "04"]
+
+
+def _kpis(card: dict) -> list[tuple[str, str]]:
+    m = card.get("metrics")
+    peak = f"{_mln(m['scenarios']['Базовый'])} млн ₽" if m else "нет расчёта"
+    rng = (f"{_mln(m['scenarios']['Низкий'])}–{_mln(m['scenarios']['Высокий'])} млн ₽ по сценариям"
+           if m else "заполнить «Расчёт по РФ»")
+    pat = card["patent"]
+    return [("Старт продаж в РФ", card["start"], "допущение досье"),
+            ("Пик продаж, базовый", peak, rng),
+            ("Пациенты на пике", f"{fmt_int(m['on_therapy'])} чел." if m else "—",
+             f"начинают {fmt_int(m['started'])} в год" if m else ""),
+            ("Патент", pat.split(";")[0].split("(")[0].strip()[:28] or "—", "")]
+
+
+def _funnel_html(m: dict) -> str:
+    steps = [("Пул нозологии в год", m["pool"]), ("Доступ к терапии", m["pool"] * m["access"]),
+             ("Начинают наш препарат", m["started"]), ("На терапии одновременно", m["on_therapy"])]
+    top = max(steps[0][1], 1)
+    rows = []
+    for i, (lab, v) in enumerate(steps):
+        w = max(14.0, 100 * (v / top) ** 0.5)          # корень: малые ступени остаются видны
+        shade = ["#CFE5F8", "#9CCBF2", "#4FA3E3", BLUE][i]
+        fg = NAVY if i < 2 else "#FFFFFF"
+        rows.append(f'<div class="fr"><div class="fl">{html.escape(lab)}</div><div class="ft">'
+                    f'<div class="fb" style="width:{w:.0f}%;background:{shade};color:{fg}">'
+                    f'{fmt_int(v)}</div></div></div>')
+    sc = m["scenarios"]
+    hi = max(sc.values()) or 1
+    bars = "".join(
+        f'<div class="sc"><div class="sv">{_mln(v)}</div><div class="sbar" style="height:{max(8, 70 * v / hi):.0f}px;'
+        f'background:{c}"></div><div class="sn">{n}</div></div>'
+        for (n, v), c in zip(sc.items(), ["#9CCBF2", BLUE, NAVY]))
+    return (f'<div class="viz"><div class="funnel"><div class="vh">Воронка пациентов, РФ</div>{"".join(rows)}'
+            f'<div class="vn">× {fmt_int(m["packs_peak"] / max(m["on_therapy"], 1e-9))} уп. на пациента в год = '
+            f'{fmt_int(m["packs_peak"])} уп. × {fmt_int(m["price"])} ₽</div></div>'
+            f'<div class="scen"><div class="vh">Пиковые продажи, млн ₽</div><div class="scs">{bars}</div></div></div>')
+
+
 CSS = """
 <style>
-.card{font-family:'Times New Roman',Georgia,serif;color:#1d2b36;border:1px solid #c9d3da;
-  background:#fff;max-width:1050px}
-.card .t{font-size:1.7rem;font-weight:700;letter-spacing:.02em;padding:10px 14px 4px;
-  border-bottom:3px solid #1f4e5f}
-.card .nm{background:#2c6e7f;color:#fff;font-size:1.25rem;font-weight:700;padding:6px 14px}
-.card .sub{font-weight:700;padding:5px 14px;background:#eef2f4}
-.card .pat{color:#5b6b76;font-size:.9rem;padding:2px 14px 8px;background:#eef2f4}
-.card .sec{background:#1f4e5f;color:#fff;font-weight:700;padding:4px 14px}
-.card table{width:100%;border-collapse:collapse}
-.card td{border-bottom:1px solid #e3e8ec;padding:5px 14px;vertical-align:top;font-size:.95rem}
-.card td.l{width:30%;font-weight:700;background:#f6f8f9}
-.card td.v.num{text-align:right;font-weight:700}
-.card .src{display:block;color:#7a8892;font-size:.78rem;font-weight:400;font-family:Inter,Arial,sans-serif}
-.card .gap{color:#b26b00}
-.card .fin{padding:8px 14px 12px;font-weight:700}
+.ivv{font-family:Inter,Arial,sans-serif;color:#2E3F52;background:#F4F8FC;border-radius:22px;overflow:hidden;
+  max-width:1100px;border:1px solid #DCE8F3}
+.ivv .hd{background:#0B2E59;color:#fff;padding:22px 28px 20px;position:relative}
+.ivv .hd .ey{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#9CCBF2;font-weight:600}
+.ivv .hd .nm{font-family:Lora,Georgia,serif;font-size:2rem;font-weight:700;line-height:1.15;margin-top:6px}
+.ivv .hd .no{color:#CFE5F8;font-size:.95rem;margin-top:8px;max-width:78%}
+.ivv .hd .br{position:absolute;right:28px;top:22px;text-align:right;font-size:.75rem;color:#9CCBF2}
+.ivv .hd .br b{display:block;font-family:Lora,Georgia,serif;font-size:1rem;color:#fff}
+.ivv .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 20px 4px}
+.ivv .k{background:#fff;border:1px solid #DCE8F3;border-radius:14px;padding:12px 14px}
+.ivv .k .l{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#56677A}
+.ivv .k .v{font-family:Lora,Georgia,serif;font-size:1.35rem;font-weight:700;color:#0B2E59;margin-top:2px}
+.ivv .k .s{font-size:.75rem;color:#56677A}
+.ivv .viz{display:grid;grid-template-columns:2fr 1fr;gap:12px;padding:12px 20px 4px}
+.ivv .funnel,.ivv .scen{background:#fff;border:1px solid #DCE8F3;border-radius:14px;padding:12px 16px}
+.ivv .vh{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#56677A;margin-bottom:8px}
+.ivv .fr{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:10px;margin:5px 0}
+.ivv .fl{font-size:.82rem;color:#2E3F52}
+.ivv .fb{border-radius:8px;padding:3px 10px;font-weight:700;font-size:.85rem;min-width:44px;box-sizing:border-box}
+.ivv .vn{font-size:.78rem;color:#56677A;margin-top:8px}
+.ivv .scs{display:flex;align-items:flex-end;justify-content:space-around;height:118px}
+.ivv .sc{text-align:center;width:30%}
+.ivv .sv{font-family:Lora,Georgia,serif;font-weight:700;color:#0B2E59;font-size:.95rem}
+.ivv .sbar{border-radius:8px 8px 3px 3px;margin:3px auto 4px;width:70%}
+.ivv .sn{font-size:.7rem;color:#56677A}
+.ivv .sec{margin:14px 20px 0;background:#fff;border:1px solid #DCE8F3;border-radius:16px;overflow:hidden}
+.ivv .st{display:flex;align-items:baseline;gap:10px;padding:12px 16px 8px;border-bottom:2px solid #2E8BD8}
+.ivv .st .n{font-family:Lora,Georgia,serif;font-style:italic;color:#2E8BD8;font-weight:600}
+.ivv .st .t{font-family:Lora,Georgia,serif;font-weight:700;color:#0B2E59;font-size:1.08rem}
+.ivv .r{display:grid;grid-template-columns:44px 230px 1fr;gap:10px;padding:9px 16px;border-top:1px solid #EEF3F8}
+.ivv .r:first-of-type{border-top:none}
+.ivv .r .i{font-family:Inter,Arial,sans-serif;color:#2E8BD8;font-weight:700}
+.ivv .r .lb{font-weight:600;color:#0B2E59;font-size:.9rem}
+.ivv .r .vl{font-size:.92rem;line-height:1.45}
+.ivv .r .vl.num{font-family:Lora,Georgia,serif;font-weight:700;color:#0B2E59;font-size:1.05rem}
+.ivv .r .vl.gap{color:#B26B00}
+.ivv .meta{display:block;margin-top:3px;font-size:.72rem;color:#7A8892;font-family:Inter,Arial,sans-serif;font-weight:400}
+.ivv .chip{display:inline-block;border-radius:999px;padding:0 8px;font-size:.68rem;font-weight:600;margin-right:6px;
+  border:1px solid transparent}
+.ivv .fin{margin:14px 20px 20px;border-radius:16px;padding:16px 20px;border:2px solid}
+.ivv .fin .h{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600;opacity:.8}
+.ivv .fin .d{font-family:Lora,Georgia,serif;font-size:1.3rem;font-weight:700;margin:4px 0}
+.ivv .fin .w{font-size:.88rem}
+.ivv .ft{padding:0 20px 16px;font-size:.72rem;color:#7A8892}
 </style>"""
+
+FIN_STYLE = {"take": ("#E6F2EA", "#1F5A30", "#7DB48F"), "option": ("#E3EEFA", "#0B2E59", "#2E8BD8"),
+             "watch": ("#FBF1E1", "#6B4A0E", "#E0B566"), "stop": ("#F3F5F7", "#38434F", "#AEB9C4"),
+             "data": ("#FBF1E1", "#6B4A0E", "#E0B566")}
+
+
+def _chip(r: dict) -> str:
+    bg, fg = CHIP.get(r["kind"], CHIP["ESTIMATE"])
+    border = f"border-color:{fg}" if r["kind"] == "GAP" else ""
+    return (f'<span class="chip" style="background:{bg};color:{fg};{border}">'
+            f'{html.escape(KIND_RU.get(r["kind"], r["kind"]))}</span>')
 
 
 def to_html(card: dict) -> str:
+    """Карточка в фирменном стиле команды: тёмная шапка, ключевые цифры, воронка, разделы, решение."""
     e = html.escape
-    out = [CSS, '<div class="card">', f'<div class="t">{e(card["title"])}</div>',
-           f'<div class="nm">{e(card["name"])}</div>',
-           f'<div class="sub">Нозология: {e(card["nosology"])} | Старт продаж в РФ: {e(card["start"])}</div>',
-           f'<div class="pat">Патент: {e(card["patent"])}</div>']
-    for s in card["sections"]:
-        out.append(f'<div class="sec">{e(s["title"])}</div><table>')
+    out = [CSS, '<div class="ivv"><div class="hd"><div class="ey">Карточка препарата</div>',
+           f'<div class="nm">{e(card["name"])}</div><div class="no">{e(card["nosology"])}</div>',
+           '<div class="br"><b>Радар молекул</b>In Vitro Veritas · Изварино Фарма<br>'
+           f'{e(card["date"])}</div></div><div class="kp">']
+    for lab, v, sub in _kpis(card):
+        out.append(f'<div class="k"><div class="l">{e(lab)}</div><div class="v">{e(v)}</div>'
+                   f'<div class="s">{e(sub)}</div></div>')
+    out.append("</div>")
+    if card.get("metrics"):
+        out.append(_funnel_html(card["metrics"]))
+    for num, s in zip(SECTION_NUM, card["sections"]):
+        title = s["title"].split(". ", 1)[-1]
+        out.append(f'<div class="sec"><div class="st"><span class="n">{num}</span><span class="t">'
+                   f'{e(title)}</span><span class="meta" style="margin:0 0 0 auto">пункты '
+                   f'{e(s["title"].split(". ")[0])}</span></div>')
         for r in s["rows"]:
-            cls = "v num" if r["numeric"] and r["kind"] != "GAP" else "v"
-            gap = " gap" if r["kind"] == "GAP" else ""
-            src = source_line(r)
-            out.append(f'<tr><td class="l">{e(r["n"])}) {e(r["label"])}</td>'
-                       f'<td class="{cls}{gap}">{e(str(r["value"]))}<span class="src">{e(src)}</span></td></tr>')
-        out.append("</table>")
+            cls = "vl num" if r["numeric"] and r["kind"] != "GAP" else "vl gap" if r["kind"] == "GAP" else "vl"
+            src = str(r.get("source") or "")
+            out.append(f'<div class="r"><div class="i">{e(r["n"])}</div><div class="lb">{e(r["label"])}</div>'
+                       f'<div class="{cls}">{e(str(r["value"]))}<span class="meta">{_chip(r)}'
+                       f'{e(src) if src and src != KIND_RU.get(r["kind"]) else ""}</span></div></div>')
+        out.append("</div>")
     c = card["conclusion"]
-    color = REC_COLOR.get(c["kind"], "#B26B00")
-    out.append('<div class="sec">17. Итоговое заключение</div>')
-    out.append(f'<div class="fin">{e(c["summary"])} <span style="color:{color}">Рекомендация — '
-               f'{e(c["recommendation"])}!</span>'
-               + (f'<span class="src">{e(c["why"])} · правило решения радара</span>' if c["why"] else "")
-               + "</div></div>")
+    bg, fg, bd = FIN_STYLE.get(c["kind"], FIN_STYLE["data"])
+    out.append(f'<div class="fin" style="background:{bg};color:{fg};border-color:{bd}">'
+               f'<div class="h">17 · Итоговое заключение и рекомендация</div>'
+               f'<div class="d">{e(c["recommendation"])}</div>'
+               f'<div class="w">{e(c["summary"])}' + (f' <i>Основание: {e(c["why"])}.</i>' if c["why"] else "")
+               + '</div></div><div class="ft">Статусы: факт — из источника; расчёт — модель «Расчёт по РФ»; '
+                 'оценка команды — допущение; нет данных — не заполняется догадкой.</div></div>')
     return "".join(out)
 
 
 def to_xlsx(card: dict) -> bytes:
-    """Excel в раскладке примера компании: две колонки + колонка «Источник · статус»."""
+    """Excel в фирменном стиле команды: тёмная шапка, ключевые цифры, разделы с номерами, решение."""
     from openpyxl import Workbook
     from openpyxl.cell.rich_text import CellRichText, TextBlock
     from openpyxl.cell.text import InlineFont
@@ -335,76 +436,99 @@ def to_xlsx(card: dict) -> bytes:
     ws = wb.active
     ws.title = "Карточка"
     ws.sheet_view.showGridLines = False
-    for col, w in zip("ABC", (42, 78, 34)):
+    for col, w in zip("ABCDE", (6, 36, 62, 30, 2)):
         ws.column_dimensions[col].width = w
-    serif = "Times New Roman"
-    teal, dark, light = "2C6E7F", "1F4E5F", "EEF2F4"
-    thin = Side(style="thin", color="C9D3DA")
+    serif, sans = "Georgia", "Arial"
+    navy, blue, sky, pale = "0B2E59", "1565C0", "2E8BD8", "EDF5FC"
+    fill = lambda c: PatternFill("solid", fgColor=c)  # noqa: E731
     wrap = Alignment(wrap_text=True, vertical="top")
+    thin = Side(style="thin", color="DCE8F3")
 
-    def band(row: int, text, fill: str, color: str = "FFFFFF", size: int = 12, bold: bool = True):
-        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=3)
-        c = ws.cell(row=row, column=1, value=text)
-        c.font = Font(name=serif, size=size, bold=bold, color=color)
-        c.alignment = Alignment(wrap_text=True, vertical="center")
-        for col in range(1, 4):
-            ws.cell(row=row, column=col).fill = PatternFill("solid", fgColor=fill)
+    def merged(row, c1, c2, value, font, bg=None, align=None, height=None):
+        ws.merge_cells(start_row=row, start_column=c1, end_row=row, end_column=c2)
+        cell = ws.cell(row=row, column=c1, value=value)
+        cell.font = font
+        cell.alignment = align or Alignment(wrap_text=True, vertical="center")
+        if bg:
+            for c in range(c1, c2 + 1):
+                ws.cell(row=row, column=c).fill = fill(bg)
+        if height:
+            ws.row_dimensions[row].height = height
+        return cell
 
-    r = 1
-    ws.merge_cells("A1:C1")
-    ws["A1"] = card["title"]
-    ws["A1"].font = Font(name=serif, size=20, bold=True, color="1D2B36")
-    ws["A1"].border = Border(bottom=Side(style="thick", color=dark))
-    ws.row_dimensions[1].height = 30
-    band(2, card["name"], teal, size=15)
-    band(3, f"Нозология: {card['nosology']} | Старт продаж в РФ: {card['start']}", light, "1D2B36", 11)
-    band(4, f"Патент: {card['patent']}", light, "5B6B76", 10, bold=False)
-    ws.row_dimensions[3].height = 30
-    r = 5
-    for s in card["sections"]:
-        band(r, s["title"], dark)
+    merged(1, 1, 3, "КАРТОЧКА ПРЕПАРАТА", Font(name=sans, size=9, bold=True, color="9CCBF2"), navy, height=20)
+    ws.cell(row=1, column=4, value="Радар молекул · In Vitro Veritas").font = Font(name=sans, size=8, color="9CCBF2")
+    ws.cell(row=1, column=4).fill = fill(navy)
+    ws.cell(row=1, column=4).alignment = Alignment(horizontal="right", vertical="center")
+    merged(2, 1, 4, card["name"], Font(name=serif, size=20, bold=True, color="FFFFFF"), navy, height=34)
+    merged(3, 1, 4, card["nosology"], Font(name=sans, size=10, color="CFE5F8"), navy, height=30)
+    # ключевые цифры
+    kp = _kpis(card)
+    labels = [k[0] for k in kp]
+    ws.row_dimensions[5].height = 16
+    ws.row_dimensions[6].height = 24
+    ws.row_dimensions[7].height = 26
+    cols = [(1, 2), (3, 3), (4, 4)]
+    triples = [(labels[0] + " · " + labels[3], f"{kp[0][1]} · {kp[3][1]}", "старт — допущение досье; патент — ориентир"),
+               (labels[1], kp[1][1], kp[1][2]), (labels[2], kp[2][1], kp[2][2])]
+    for (c1, c2), (lab, val, sub) in zip(cols, triples):
+        merged(5, c1, c2, lab.upper(), Font(name=sans, size=8, bold=True, color="56677A"), pale)
+        merged(6, c1, c2, val, Font(name=serif, size=15, bold=True, color=navy), pale)
+        merged(7, c1, c2, sub, Font(name=sans, size=8, color="56677A"), pale,
+               Alignment(wrap_text=True, vertical="top"))
+    r = 9
+    for num, s in zip(SECTION_NUM, card["sections"]):
+        ws.cell(row=r, column=1, value=num).font = Font(name=serif, size=13, italic=True, bold=True, color=sky)
+        ws.cell(row=r, column=2, value=s["title"]).font = Font(name=serif, size=13, bold=True, color=navy)
+        ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=4)
+        for c in range(1, 5):
+            ws.cell(row=r, column=c).border = Border(bottom=Side(style="medium", color=sky))
+        ws.row_dimensions[r].height = 24
         r += 1
         for row in s["rows"]:
-            a = ws.cell(row=r, column=1, value=f"{row['n']}) {row['label']}")
-            a.font = Font(name=serif, size=11, bold=True)
-            a.fill = PatternFill("solid", fgColor="F6F8F9")
-            b = ws.cell(row=r, column=2, value=str(row["value"]))
-            b.font = Font(name=serif, size=11, bold=row["numeric"],
-                          color="B26B00" if row["kind"] == "GAP" else "1D2B36")
-            b.alignment = Alignment(wrap_text=True, vertical="top",
-                                    horizontal="right" if row["numeric"] and row["kind"] != "GAP" else "left")
+            a = ws.cell(row=r, column=1, value=row["n"])
+            a.font = Font(name=serif, size=11, bold=True, color=sky)
+            b = ws.cell(row=r, column=2, value=f"{row['n']}) {row['label']}")
+            b.font = Font(name=sans, size=10, bold=True, color=navy)
+            v = ws.cell(row=r, column=3, value=str(row["value"]))
+            gap = row["kind"] == "GAP"
+            v.font = Font(name=serif if row["numeric"] and not gap else sans,
+                          size=12 if row["numeric"] and not gap else 10, bold=row["numeric"] and not gap,
+                          color="B26B00" if gap else (navy if row["numeric"] else "2E3F52"))
+            v.alignment = wrap
             src = source_line(row)
-            c = ws.cell(row=r, column=3, value=src)
-            c.font = Font(name="Arial", size=8, color="7A8892")
-            for col in (1, 2, 3):
-                ws.cell(row=r, column=col).border = Border(bottom=thin)
-                if col != 2:
-                    ws.cell(row=r, column=col).alignment = wrap
-            lines = max(1 + len(str(row["value"])) // 68, 1 + len(src) // 36)
-            ws.row_dimensions[r].height = max(18, 14.5 * lines)
+            d = ws.cell(row=r, column=4, value=src)
+            bgc, fgc = CHIP.get(row["kind"], CHIP["ESTIMATE"])
+            d.font = Font(name=sans, size=8, color=fgc.lstrip("#"))
+            d.fill = fill(bgc.lstrip("#"))
+            for c in (1, 2, 4):
+                ws.cell(row=r, column=c).alignment = wrap
+            for c in range(1, 5):
+                ws.cell(row=r, column=c).border = Border(bottom=thin)
+            lines = max(1 + len(str(row["value"])) // 62, 1 + len(src) // 32)
+            ws.row_dimensions[r].height = max(18, 14 * lines)
             r += 1
-    band(r, "17. Итоговое заключение", dark)
-    r += 1
-    c = card["conclusion"]
-    color = REC_COLOR.get(c["kind"], "#B26B00").lstrip("#")
-    ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=3)
-    ws.cell(row=r, column=1).value = CellRichText(
-        TextBlock(InlineFont(rFont=serif, sz=11, b=True), (c["summary"] + " ") if c["summary"] else ""),
-        TextBlock(InlineFont(rFont=serif, sz=11, b=True, color=color),
-                  f"Рекомендация — {c['recommendation']}!"))
-    ws.cell(row=r, column=1).alignment = wrap
-    ws.row_dimensions[r].height = 36
-    if c["why"]:
         r += 1
-        ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=3)
-        ws.cell(row=r, column=1, value=f"Основание: {c['why']} (правило решения радара)").font = \
-            Font(name="Arial", size=8, color="7A8892")
+    c = card["conclusion"]
+    bg, fg, _ = FIN_STYLE.get(c["kind"], FIN_STYLE["data"])
+    merged(r, 1, 4, "17. Итоговое заключение", Font(name=sans, size=8, bold=True, color=fg.lstrip("#")),
+           bg.lstrip("#"), height=16)
+    r += 1
+    cell = merged(r, 1, 4, "", Font(name=serif, size=14, bold=True, color=fg.lstrip("#")), bg.lstrip("#"),
+                  height=26)
+    cell.value = CellRichText(TextBlock(InlineFont(rFont=serif, sz=14, b=True, color=fg.lstrip("#")),
+                                        f"Рекомендация — {c['recommendation']}"))
+    r += 1
+    merged(r, 1, 4, (c["summary"] + (f" Основание: {c['why']}." if c["why"] else "")).strip(),
+           Font(name=sans, size=10, color=fg.lstrip("#")), bg.lstrip("#"),
+           Alignment(wrap_text=True, vertical="top"), height=34)
     r += 2
-    ws.cell(row=r, column=1, value=f"Радар перспективных лекарственных молекул · {card['date']}").font = \
-        Font(name="Arial", size=8, color="7A8892")
+    ws.cell(row=r, column=1, value=f"Радар перспективных лекарственных молекул · {card['date']} · "
+            "статусы: факт · расчёт модели · оценка команды · нет данных").font = \
+        Font(name=sans, size=8, color="7A8892")
     ws.page_setup.orientation = "portrait"
-    ws.page_setup.fitToWidth = 1
     ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.fitToWidth = 1
     ws.page_setup.fitToHeight = 0
     buf = io.BytesIO()
     wb.save(buf)

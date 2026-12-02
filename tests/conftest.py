@@ -21,7 +21,8 @@ def isolated_data(tmp_path, monkeypatch):
     monkeypatch.setattr(bot, "STATE", tmp_path / "bot" / "subscriptions.json")
     monkeypatch.setattr(bot, "CARDS", tmp_path / "cards" / "cards.json")
     monkeypatch.setattr(ai_agent, "AI_DIR", tmp_path / "ai")          # демо-находки остаются видны
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("YANDEX_API_KEY", raising=False)
+    monkeypatch.delenv("RADAR_LLM_API_KEY", raising=False)
     monkeypatch.delenv("TELEGRAM_BOT_TOKEN", raising=False)
     monkeypatch.delenv("TELEGRAM_CHAT_ID", raising=False)
     for k in ("RADAR_GITHUB_TOKEN", "RADAR_GITHUB_REPO", "RADAR_GITHUB_BRANCH"):

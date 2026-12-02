@@ -126,9 +126,9 @@ def once(args) -> int:
 
 
 def run_ai(molecules: list[dict], n: int, max_age_days: int = 7) -> None:
-    """ИИ-агент для топ-N: только если задан OPENAI_API_KEY и находкам больше недели."""
+    """ИИ-агент для топ-N: только если подключён YandexGPT (YANDEX_API_KEY) и находкам больше недели."""
     if not ai_agent.enabled():
-        log("ИИ-агент: ключ OPENAI_API_KEY не задан — пропускаю.")
+        log("ИИ-агент: YandexGPT не подключён (YANDEX_API_KEY) — пропускаю.")
         return
     for m in [x for x in molecules if not x.get("hidden_reason")][:n]:
         rec = ai_agent.load_for(m)
@@ -210,7 +210,7 @@ def main() -> int:
     p.add_argument("--top", type=int, default=0,
                    help="дополнительно прислать текущий топ-N (даже без изменений)")
     p.add_argument("--ai", type=int, default=0,
-                   help="ИИ-агент (ГРЛС, Япония, Китай) для топ-N; нужен OPENAI_API_KEY")
+                   help="ИИ-агент (ГРЛС, Япония, Китай) для топ-N; нужен YANDEX_API_KEY")
     p.add_argument("--dry-run", action="store_true", help="не отправлять, только напечатать")
     args = p.parse_args()
 
