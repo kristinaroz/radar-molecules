@@ -1,0 +1,39 @@
+# Бот радара на GitHub Actions: раз в 15 минут отвечает на накопившиеся команды и кнопки
+# (топ-5/10, мой список, карточки) и сохраняет выбор чатов в data/bot/subscriptions.json.
+# Мгновенные ответы — если запустить `python bot.py` на компьютере или сервере; тогда этот
+# запуск увидит, что бот уже работает (ошибка 409 от Telegram), и спокойно завершится.
+name: radar-bot
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"     # GitHub может задерживать запуск на 5–20 минут
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: radar-bot
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.31,<3.0" "openpyxl>=3.1,<4.0"
+      - name: Ответить на команды
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot.py --once
+      - name: Сохранить выбор чатов
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add data/bot/ 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Бот: выбор препаратов $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase --autostash
+          git push

@@ -1,18 +1,28 @@
 # Запуск на сервере: docker compose up -d
 # web     — сайт радара на порту 8501
 # monitor — каждый час собирает срез и присылает изменения в Telegram
+# bot     — сразу отвечает на команды и кнопки в Telegram (топ-5/10, мой список, карточки)
 services:
   web:
     build: .
     ports:
       - "8501:8501"
+    env_file: .env
     volumes:
       - ./data:/app/data
     restart: unless-stopped
 
   monitor:
     build: .
-    command: python monitor.py --every 3600 --days 30 --keep 30 --save-every 24
+    command: python monitor.py --every 3600 --days 30 --keep 30 --save-every 24 --ai 3
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  bot:
+    build: .
+    command: python bot.py
     env_file: .env
     volumes:
       - ./data:/app/data
