@@ -169,11 +169,37 @@
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4594293/"
  },
  "amimestrocel": {
-  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=amimestrocel&limit=10",
-  "fetched_at": "2026-12-02T17:16:39",
+  "action_type": "",
+  "chembl_id": "CHEMBL6068203",
+  "chembl_props": {
+   "alogp": null,
+   "aromatic_rings": null,
+   "full_molformula": null,
+   "full_mwt": null,
+   "hba": null,
+   "hbd": null,
+   "num_ro5_violations": null,
+   "psa": null,
+   "rtb": null
+  },
+  "fetched_at": "2026-12-02T20:13:55",
+  "first_approval": null,
+  "inchikey": null,
+  "indications": [],
+  "max_phase": "2.0",
+  "mechanism": "",
+  "molecule_type": "Cell",
+  "pref_name": "AMIMESTROCEL",
   "query": "amimestrocel",
-  "sources": [],
-  "status": "недоступен"
+  "smiles": null,
+  "sources": [
+   "ChEMBL"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Amimestrocel"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL6068203/"
  },
  "anlotinib": {
   "action_type": "INHIBITOR",

@@ -1,4 +1,17 @@
 {
+ "": {
+  "areas": [],
+  "events": [
+   "NDA219457|Регистрация: одобрение"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   ""
+  ],
+  "track": "Лицензия",
+  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219457"
+ },
  "-3-hydroxybutyl -3-hydroxybutyrate": {
   "areas": [],
   "events": [
@@ -1831,11 +1844,11 @@
    "NCT07959601|Новый протокол / новое исследование"
   ],
   "hidden": false,
-  "score": 52.0,
+  "score": 62.0,
   "synonyms": [
    "amimestrocel"
   ],
-  "track": "Лицензия",
+  "track": "Клеточный",
   "url": "https://clinicaltrials.gov/study/NCT07959601"
  },
  "amino acid": {
@@ -4292,6 +4305,19 @@
   "track": "Субстанция",
   "url": "https://clinicaltrials.gov/study/NCT02542657"
  },
+ "bicarbonate": {
+  "areas": [],
+  "events": [
+   "NDA219457|Регистрация: одобрение"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "bicarbonate"
+  ],
+  "track": "Лицензия",
+  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219457"
+ },
  "bimagrumab": {
   "areas": [
    "Кардиология"
@@ -6563,6 +6589,19 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05675410"
  },
+ "dalbavancin": {
+  "areas": [],
+  "events": [
+   "NDA221313|Регистрация: одобрение"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "dalbavancin"
+  ],
+  "track": "Лицензия",
+  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=221313"
+ },
  "dalpiciclib": {
   "areas": [
    "Онкология"
@@ -7010,6 +7049,19 @@
   ],
   "track": "Лицензия",
   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215390"
+ },
+ "dextrose": {
+  "areas": [],
+  "events": [
+   "NDA219457|Регистрация: одобрение"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "dextrose"
+  ],
+  "track": "Лицензия",
+  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219457"
  },
  "dff332": {
   "areas": [
@@ -9504,25 +9556,13 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05661955"
  },
- "giredestran": {
-  "areas": [],
-  "events": [
-   "NDA220791|Регистрация: одобрение"
-  ],
-  "hidden": false,
-  "score": 26.0,
-  "synonyms": [
-   "giredestran"
-  ],
-  "track": "Лицензия",
-  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=220791"
- },
  "giredestrant": {
   "areas": [
    "Онкология"
   ],
   "events": [
    "NCT04802759|Обновление записи",
+   "NDA220791|Регистрация: одобрение",
    "NDA221325|Регистрация: одобрение"
   ],
   "hidden": false,
@@ -13621,10 +13661,11 @@
  "magnesium": {
   "areas": [],
   "events": [
-   "NCT06260072|Обновление записи"
+   "NCT06260072|Обновление записи",
+   "NDA219457|Регистрация: одобрение"
   ],
   "hidden": false,
-  "score": 28.0,
+  "score": 34.0,
   "synonyms": [
    "magnesium"
   ],
@@ -14753,19 +14794,6 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT03560752"
- },
- "multibic": {
-  "areas": [],
-  "events": [
-   "NDA219457|Регистрация: одобрение"
-  ],
-  "hidden": false,
-  "score": 26.0,
-  "synonyms": [
-   "multibic"
-  ],
-  "track": "Лицензия",
-  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=219457"
  },
  "musk-caart": {
   "areas": [],
@@ -16994,6 +17022,7 @@
    "NCT07960745|Новый протокол / новое исследование",
    "NCT07963059|Новый протокол / новое исследование",
    "NCT07967778|Новый протокол / новое исследование",
+   "NDA208297|Регистрация: одобрение",
    "NDA221093|Регистрация: одобрение"
   ],
   "hidden": false,
@@ -17224,7 +17253,7 @@
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT07573462"
  },
- "phenylephrine in": {
+ "phenylephrine": {
   "areas": [],
   "events": [
    "NDA215783|Регистрация: одобрение"
@@ -17232,7 +17261,7 @@
   "hidden": false,
   "score": 26.0,
   "synonyms": [
-   "phenylephrine in"
+   "phenylephrine"
   ],
   "track": "Лицензия",
   "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=215783"
@@ -19127,6 +19156,19 @@
   ],
   "track": "Лицензия",
   "url": "https://clinicaltrials.gov/study/NCT05156710"
+ },
+ "rivaroxaban": {
+  "areas": [],
+  "events": [
+   "NDA217062|Регистрация: одобрение"
+  ],
+  "hidden": false,
+  "score": 26.0,
+  "synonyms": [
+   "rivaroxaban"
+  ],
+  "track": "Лицензия",
+  "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=217062"
  },
  "rlx2508": {
   "areas": [],
