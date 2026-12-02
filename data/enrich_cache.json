@@ -114,6 +114,60 @@
   "sources": [],
   "status": "не найдено"
  },
+ "acalabrutinib": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL4594293",
+  "chembl_props": {
+   "alogp": "3.31",
+   "aromatic_rings": 4,
+   "full_molformula": "C30H27N7O6",
+   "full_mwt": "581.59",
+   "hba": 7,
+   "hbd": 2,
+   "num_ro5_violations": 0,
+   "psa": "118.51",
+   "rtb": 4
+  },
+  "fetched_at": "2026-12-02T14:31:24",
+  "first_approval": 2020,
+  "inchikey": "JWEQLWMZHJSMEC-AFJTUFCWSA-N",
+  "indications": [
+   "Mantle cell lymphoma",
+   "chronic lymphocytic leukemia"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "Tyrosine-protein kinase BTK inhibitor",
+  "molecule_type": "Small molecule",
+  "pref_name": "ACALABRUTINIB MALEATE",
+  "pubchem_props": {
+   "AtomStereoCount": 1,
+   "CID": 71226662,
+   "HBondAcceptorCount": 6,
+   "HBondDonorCount": 2,
+   "InChIKey": "WDENQIQQYWYTPO-IBGZPJMESA-N",
+   "MolecularFormula": "C26H23N7O2",
+   "MolecularWeight": "465.5",
+   "RotatableBondCount": 4,
+   "TPSA": 119,
+   "XLogP": 3
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/71226662",
+  "query": "acalabrutinib",
+  "smiles": "CC#CC(=O)N1CCC[C@H]1c1nc(-c2ccc(C(=O)Nc3ccccn3)cc2)c2c(N)nccn12.O=C(O)/C=C\\C(=O)O",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Acalabrutinib maleate",
+   "Acalabrutinib maleate anhydrous",
+   "Acalabrutinib maleate monohydrate",
+   "Calquence",
+   "Calquence maleate"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4594293/"
+ },
  "anlotinib": {
   "action_type": "INHIBITOR",
   "chembl_id": "CHEMBL4303201",
@@ -196,6 +250,12 @@
    "Catequentinib"
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4303201/"
+ },
+ "anti-b7-h3 chimeric antigen receptor t-cell tx103 nct06482905": {
+  "fetched_at": "2026-12-02T14:32:02",
+  "query": "anti-b7-h3 chimeric antigen receptor t-cell tx103 nct06482905",
+  "sources": [],
+  "status": "не найдено"
  },
  "anti-cd19 car-t cells nct04545762": {
   "fetched_at": "2026-11-29T00:21:59",
@@ -317,6 +377,12 @@
  "axicabtagene ciloleucel nct07188558": {
   "fetched_at": "2026-11-28T22:05:31",
   "query": "axicabtagene ciloleucel nct07188558",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "bcma gprc5d car-t cells nct07032129": {
+  "fetched_at": "2026-12-02T14:31:29",
+  "query": "bcma gprc5d car-t cells nct07032129",
   "sources": [],
   "status": "не найдено"
  },
@@ -457,6 +523,12 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL5315042/"
  },
+ "bgbb2033": {
+  "fetched_at": "2026-12-02T14:32:18",
+  "query": "bgbb2033",
+  "sources": [],
+  "status": "не найдено"
+ },
  "bi853520": {
   "action_type": "INHIBITOR",
   "chembl_id": "CHEMBL3657311",
@@ -517,9 +589,21 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3657311/"
  },
+ "cd123 cd33 cart nct06420063": {
+  "fetched_at": "2026-12-02T14:31:37",
+  "query": "cd123 cd33 cart nct06420063",
+  "sources": [],
+  "status": "не найдено"
+ },
  "cd123 targeted car-nk cells nct06006403": {
   "fetched_at": "2026-11-29T00:22:35",
   "query": "cd123 targeted car-nk cells nct06006403",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cd146 her2 car-t cells nct07066982": {
+  "fetched_at": "2026-12-02T14:31:38",
+  "query": "cd146 her2 car-t cells nct07066982",
   "sources": [],
   "status": "не найдено"
  },
@@ -538,6 +622,12 @@
  "cd22cart nct06340737": {
   "fetched_at": "2026-11-29T00:21:52",
   "query": "cd22cart nct06340737",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cd5 cd7 car-t nct06420076": {
+  "fetched_at": "2026-12-02T14:31:45",
+  "query": "cd5 cd7 car-t nct06420076",
   "sources": [],
   "status": "не найдено"
  },
@@ -939,12 +1029,103 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3930624/"
  },
+ "fulvestrant": {
+  "action_type": "ANTAGONIST; DEGRADER",
+  "chembl_id": "CHEMBL1358",
+  "chembl_props": {
+   "alogp": "8.68",
+   "aromatic_rings": 1,
+   "full_molformula": "C32H47F5O3S",
+   "full_mwt": "606.78",
+   "hba": 3,
+   "hbd": 2,
+   "num_ro5_violations": 2,
+   "psa": "63.52",
+   "rtb": 14
+  },
+  "fetched_at": "2026-12-02T14:32:20",
+  "first_approval": 2002,
+  "inchikey": "VWUXBMIQPBEWFH-WCCTWKNTSA-N",
+  "indications": [
+   "Genital neoplasm, female",
+   "HER2 Positive Breast Carcinoma",
+   "Hereditary breast and ovarian cancer syndrome",
+   "McCune-Albright syndrome",
+   "breast cancer",
+   "breast carcinoma",
+   "breast ductal adenocarcinoma",
+   "breast ductal carcinoma in situ",
+   "breast neoplasm",
+   "cancer",
+   "carcinoma",
+   "colorectal cancer",
+   "endometrial cancer",
+   "endometrial carcinoma",
+   "endometrial stromal sarcoma",
+   "head and neck squamous cell carcinoma",
+   "invasive lobular carcinoma",
+   "lung cancer",
+   "lymphoma",
+   "mesothelioma",
+   "metastasis",
+   "neoplasm",
+   "non-Hodgkins lymphoma",
+   "non-small cell lung carcinoma",
+   "ovarian cancer",
+   "ovarian carcinoma",
+   "pancreatic carcinoma",
+   "precocious puberty",
+   "prostate adenocarcinoma",
+   "prostate cancer"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "Estrogen receptor alpha antagonist; Estrogen receptor degrader",
+  "molecule_type": "Small molecule",
+  "pref_name": "FULVESTRANT",
+  "pubchem_props": {
+   "AtomStereoCount": 7,
+   "CID": 104741,
+   "HBondAcceptorCount": 9,
+   "HBondDonorCount": 2,
+   "InChIKey": "VWUXBMIQPBEWFH-WCCTWKNTSA-N",
+   "MolecularFormula": "C32H47F5O3S",
+   "MolecularWeight": "606.8",
+   "RotatableBondCount": 14,
+   "TPSA": 76.7,
+   "XLogP": 9.2
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/104741",
+  "query": "fulvestrant",
+  "smiles": "C[C@]12CC[C@@H]3c4ccc(O)cc4C[C@@H](CCCCCCCCC[S+]([O-])CCCC(F)(F)C(F)(F)F)[C@H]3[C@@H]1CC[C@@H]2O",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Faslodex",
+   "Fulvestrant",
+   "Fulvestrant mylan",
+   "ICI 182,780",
+   "ICI-182780",
+   "NSC-759879",
+   "ZD-9238",
+   "ZD9238"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1358/"
+ },
  "g-scf": {
   "chembl_error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=20)",
   "fetched_at": "2026-11-30T17:41:16",
   "query": "g-scf",
   "sources": [],
   "status": "недоступен"
+ },
+ "gpc3 cd146 car-t cells nct07067255": {
+  "fetched_at": "2026-12-02T14:31:49",
+  "query": "gpc3 cd146 car-t cells nct07067255",
+  "sources": [],
+  "status": "не найдено"
  },
  "hb1801": {
   "fetched_at": "2026-11-29T00:23:34",
@@ -1138,6 +1319,12 @@
    "Zydelig"
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2216870/"
+ },
+ "js007": {
+  "fetched_at": "2026-12-02T14:32:24",
+  "query": "js007",
+  "sources": [],
+  "status": "не найдено"
  },
  "js207": {
   "fetched_at": "2026-11-29T00:24:38",
@@ -1403,6 +1590,140 @@
   "sources": [],
   "status": "не найдено"
  },
+ "pirtobrutinib": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL4650485",
+  "chembl_props": {
+   "alogp": "3.43",
+   "aromatic_rings": 3,
+   "full_molformula": "C22H21F4N5O3",
+   "full_mwt": "479.43",
+   "hba": 6,
+   "hbd": 3,
+   "num_ro5_violations": 0,
+   "psa": "125.26",
+   "rtb": 7
+  },
+  "fetched_at": "2026-12-02T14:32:25",
+  "first_approval": 2023,
+  "inchikey": "FWZAWAUZXYCBKZ-NSHDSACASA-N",
+  "indications": [
+   "Mantle cell lymphoma",
+   "Renal insufficiency",
+   "Waldenstrom macroglobulinemia",
+   "chronic lymphocytic leukemia",
+   "leukemia",
+   "marginal zone B-cell lymphoma",
+   "multiple sclerosis",
+   "neoplasm"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "Tyrosine-protein kinase BTK inhibitor",
+  "molecule_type": "Small molecule",
+  "pref_name": "PIRTOBRUTINIB",
+  "pubchem_props": {
+   "AtomStereoCount": 1,
+   "CID": 129269915,
+   "HBondAcceptorCount": 9,
+   "HBondDonorCount": 3,
+   "InChIKey": "FWZAWAUZXYCBKZ-NSHDSACASA-N",
+   "MolecularFormula": "C22H21F4N5O3",
+   "MolecularWeight": "479.4",
+   "RotatableBondCount": 7,
+   "TPSA": 125,
+   "XLogP": 3.3
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/129269915",
+  "query": "pirtobrutinib",
+  "smiles": "COc1ccc(F)cc1C(=O)NCc1ccc(-c2nn([C@@H](C)C(F)(F)F)c(N)c2C(N)=O)cc1",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Jaypirca",
+   "LOXO-305",
+   "LY-3527727",
+   "LY3527727",
+   "Loxo-305",
+   "Pirtobrutinib",
+   "RXC-005"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4650485/"
+ },
+ "posaconazole": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL1397",
+  "chembl_props": {
+   "alogp": "4.57",
+   "aromatic_rings": 5,
+   "full_molformula": "C37H42F2N8O4",
+   "full_mwt": "700.79",
+   "hba": 12,
+   "hbd": 1,
+   "num_ro5_violations": 2,
+   "psa": "115.70",
+   "rtb": 12
+  },
+  "fetched_at": "2026-12-02T14:32:28",
+  "first_approval": 2005,
+  "inchikey": "RAGOYPUPXAKGKH-XAKZXMRKSA-N",
+  "indications": [
+   "Chagas disease",
+   "acute myeloid leukemia",
+   "aspergillosis",
+   "candidiasis",
+   "chronic granulomatous disease",
+   "coccidioidomycosis",
+   "fungal infectious disease",
+   "glioblastoma multiforme",
+   "leukemia",
+   "leukopenia",
+   "mucormycosis",
+   "neoplasm",
+   "neutropenia",
+   "oral candidiasis",
+   "tinea unguium"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "Cytochrome P450 51 inhibitor",
+  "molecule_type": "Small molecule",
+  "pref_name": "POSACONAZOLE",
+  "pubchem_props": {
+   "AtomStereoCount": 4,
+   "CID": 468595,
+   "HBondAcceptorCount": 11,
+   "HBondDonorCount": 1,
+   "InChIKey": "RAGOYPUPXAKGKH-XAKZXMRKSA-N",
+   "MolecularFormula": "C37H42F2N8O4",
+   "MolecularWeight": "700.8",
+   "RotatableBondCount": 12,
+   "TPSA": 112,
+   "XLogP": 4.6
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/468595",
+  "query": "posaconazole",
+  "smiles": "CC[C@@H]([C@H](C)O)n1ncn(-c2ccc(N3CCN(c4ccc(OC[C@@H]5CO[C@@](Cn6cncn6)(c6ccc(F)cc6F)C5)cc4)CC3)cc2)c1=O",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "(-)-posaconazole",
+   "Noxafil",
+   "Noxafil powdermix kit",
+   "Posaconazol",
+   "Posaconazole",
+   "Posaconazole accord",
+   "Posaconazole ahcl",
+   "Posaconazole sp",
+   "SCH 56592",
+   "SCH-56592"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1397/"
+ },
  "pyrotinib": {
   "action_type": "INHIBITOR",
   "chembl_id": "CHEMBL3647420",
@@ -1555,6 +1876,89 @@
   ],
   "status": "ok"
  },
+ "sorafenib": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL1200485",
+  "chembl_props": {
+   "alogp": "5.55",
+   "aromatic_rings": 3,
+   "full_molformula": "C28H24ClF3N4O6S",
+   "full_mwt": "637.04",
+   "hba": 4,
+   "hbd": 3,
+   "num_ro5_violations": 1,
+   "psa": "92.35",
+   "rtb": 5
+  },
+  "fetched_at": "2026-12-02T14:31:56",
+  "first_approval": 2005,
+  "inchikey": "IVDHYUQIDRJSTI-UHFFFAOYSA-N",
+  "indications": [
+   "Central Nervous System Neoplasm",
+   "Desmoid-type fibromatosis",
+   "Mantle cell lymphoma",
+   "Uterine Carcinosarcoma",
+   "acute lymphoblastic leukemia",
+   "acute myeloid leukemia",
+   "acute promyelocytic leukemia",
+   "anaplastic astrocytoma",
+   "anaplastic large cell lymphoma",
+   "anaplastic oligodendroglioma",
+   "breast cancer",
+   "chromophobe renal cell carcinoma",
+   "chronic lymphocytic leukemia",
+   "clear cell renal carcinoma",
+   "colorectal adenocarcinoma",
+   "cutaneous melanoma",
+   "diffuse large B-cell lymphoma",
+   "fallopian tube cancer",
+   "follicular thyroid carcinoma",
+   "glioblastoma multiforme",
+   "gliosarcoma",
+   "hepatocellular carcinoma",
+   "hypopharyngeal carcinoma",
+   "kidney cancer",
+   "liver cancer",
+   "lung cancer",
+   "male breast carcinoma",
+   "melanoma",
+   "mesothelioma",
+   "multiple myeloma"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "Platelet-derived growth factor receptor beta inhibitor; Serine/threonine-protein kinase B-raf inhibitor; Serine/threonine-protein kinase RAF inhibitor; Stem cell growth factor receptor inhibitor; Tyrosine-protein kinase receptor FLT3 inhibitor; Tyrosine-protein kinase receptor RET inhibitor; Vascular endothelial growth factor receptor inhibitor",
+  "molecule_type": "Small molecule",
+  "pref_name": "SORAFENIB TOSYLATE",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 216239,
+   "HBondAcceptorCount": 7,
+   "HBondDonorCount": 3,
+   "InChIKey": "MLDQJTXFUGDVEO-UHFFFAOYSA-N",
+   "MolecularFormula": "C21H16ClF3N4O3",
+   "MolecularWeight": "464.8",
+   "RotatableBondCount": 5,
+   "TPSA": 92.4,
+   "XLogP": 4.1
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/216239",
+  "query": "sorafenib",
+  "smiles": "CNC(=O)c1cc(Oc2ccc(NC(=O)Nc3ccc(Cl)c(C(F)(F)F)c3)cc2)ccn1.Cc1ccc(S(=O)(=O)O)cc1",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "BAY 54-9085",
+   "BAY-54-9085",
+   "Nexavar",
+   "Sorafenib accord",
+   "Sorafenib tosilate",
+   "Sorafenib tosylate"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL1200485/"
+ },
  "tacabrutideg": {
   "fetched_at": "2026-12-01T14:24:09",
   "inchikey": "ZSOLMVZWDSGPDD-SSEXGKCCSA-N",
@@ -1577,6 +1981,12 @@
    "PubChem"
   ],
   "status": "ok"
+ },
+ "tqb2930": {
+  "fetched_at": "2026-12-02T14:32:32",
+  "query": "tqb2930",
+  "sources": [],
+  "status": "не найдено"
  },
  "tslpr-cart nct07572136": {
   "fetched_at": "2026-11-30T16:21:17",
