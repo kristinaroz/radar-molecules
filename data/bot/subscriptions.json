@@ -1,5 +1,11 @@
 {
  "chats": {
+  "-1005752720803": {
+   "mode": "all",
+   "private": false,
+   "title": "Radar-Bot",
+   "watch": []
+  },
   "-5554941207": {
    "mode": "all",
    "private": false,
@@ -7,6 +13,6 @@
    "watch": []
   }
  },
- "offset": 115468194,
- "saved": "2026-12-03 09:34"
+ "offset": 115468246,
+ "saved": "2026-12-03 14:29"
 }
