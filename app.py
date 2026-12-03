@@ -1,4 +1,4 @@
-"""Радар перспективных лекарственных молекул — версия 1.1. Запуск: streamlit run app.py"""
+"""Радар перспективных лекарственных молекул — версия 1.2. Запуск: streamlit run app.py"""
 import hashlib
 from dataclasses import asdict
 from datetime import date, timedelta
@@ -159,7 +159,7 @@ with st.sidebar:
     with st.expander("Уведомления в Telegram"):
         st.markdown("**Бот в Telegram:** /top5 и /top10 — топ с кнопкой ⭐ «следить» у каждого "
                     "препарата; /list — мой список; /only — уведомления только по нему, /all — "
-                    "снова все; /card название — карточка препарата с файлом Excel.")
+                    "снова все; /card название — карточка препарата файлом PDF.")
         subs = bot_mod.load_state()["chats"]
         if subs:
             st.caption("Выбор в чатах: " + "; ".join(
@@ -355,6 +355,7 @@ GROUP_RU = {g: name for g, name, _ in evidence.GROUPS}
 JUDGE_OPTS = ["", "нет серьёзных", "серьёзные", "очень серьёзные"]
 GRADE_OPTS = ["", "High", "Moderate", "Low", "Very low"]
 ROB_OPTS = ["", "Low", "Some concerns", "High", "NI"]
+UP_OPTS = ["", "нет", "большой эффект", "очень большой эффект", "градиент доза–ответ"]
 
 
 def _blank(x: str) -> str:
@@ -420,6 +421,14 @@ def render_pd(m: dict) -> None:
             if errs:
                 st.warning("Не загружены: " + ", ".join(errs))
             st.rerun()
+        thr = P.get("thresholds") or {}
+        st.markdown(
+            f"<div class='soft'>Класс терапии: <b>{esc(P.get('modality_label', '—'))}</b> — "
+            f"{esc(P.get('modality_why', ''))}. Пороги безопасности L_abs / L_excess: "
+            + " · ".join(f"{k} {a:.2f}/{b:.2f}" for k, (a, b) in thr.items())
+            + (". Для одногрупповых исследований E1 считается против внешнего контроля: "
+               "опубликованная историческая когорта или значение ниже." if P.get("modality") != "small"
+               else ".") + "</div>", unsafe_allow_html=True)
         st.markdown(items_table(P["items"], evidence.STATUS_RU), unsafe_allow_html=True)
         if P.get("gaps"):
             st.markdown("<div class='soft'>Сильнее всего сузят диапазон: " + " · ".join(
@@ -440,6 +449,20 @@ def render_pd(m: dict) -> None:
                 vals[iid] = cols[i % 3].text_input(f"{iid} {label} (вес {w})", cur,
                                                    key=f"p_{m['display']}_{iid}",
                                                    help=evidence.rubric_text(iid))
+            mc = st.columns(3)
+            mod_opts = ["", "малая молекула", "биопрепарат", "клеточная терапия"]
+            mcur = rows_ev.get("P.modality", {}).get("value", "")
+            mod_v = mc[0].selectbox("Класс терапии (пусто — определить автоматически)", mod_opts,
+                                    index=mod_opts.index(mcur) if mcur in mod_opts else 0,
+                                    format_func=lambda x: x or "авто", key=f"pmod_{m['display']}")
+            bench_e1 = mc[1].text_input("Внешний контроль E1 для одногруппового КИ: доля, напр. 0.26",
+                                        rows_ev.get("P.E1.benchmark", {}).get("value", ""),
+                                        key=f"pbe_{m['display']}",
+                                        help="Доля пациентов с тем же исходом в исторической когорте "
+                                             "той же популяции (например, SCHOLAR-1 для DLBCL: ORR 0.26)")
+            bench_s1 = mc[2].text_input("Внешний контроль S1: доля серьёзных НЯ, напр. 0.45",
+                                        rows_ev.get("P.S1.benchmark", {}).get("value", ""),
+                                        key=f"pbs_{m['display']}")
             flag = st.checkbox("Критический сигнал безопасности (блокирует рекомендацию)",
                                value=(rows_ev.get("P.flag_safety", {}).get("value") == "да"))
             src = st.text_input("Источник (публикация, NCT, клинические рекомендации)",
@@ -457,6 +480,9 @@ def render_pd(m: dict) -> None:
                 else:
                     upd = form_values("P.", list(vals), vals, src)
                     upd["P.flag_safety"] = {"value": "да" if flag else "", "source": src}
+                    upd["P.modality"] = {"value": mod_v, "source": src}
+                    upd["P.E1.benchmark"] = {"value": bench_e1.strip(), "source": src}
+                    upd["P.S1.benchmark"] = {"value": bench_s1.strip(), "source": src}
                     n = evidence_store.set_values(m["display"], upd)
                     st.success(f"Сохранено правок: {n}")
                     st.rerun()
@@ -504,7 +530,7 @@ def render_pd(m: dict) -> None:
                         rob[dd] = rc[i].selectbox(f"{dd} {dname}", ROB_OPTS,
                                                   index=ROB_OPTS.index(v) if v in ROB_OPTS else 0, format_func=_blank,
                                                   key=f"d_{g}_{m['display']}_rob{dd}")
-                gc = st.columns(6)
+                gc = st.columns(7)
                 v = cur("grade")
                 grade = gc[0].selectbox("GRADE", GRADE_OPTS,
                                         index=GRADE_OPTS.index(v) if v in GRADE_OPTS else 0, format_func=_blank,
@@ -515,12 +541,23 @@ def render_pd(m: dict) -> None:
                     dom[dd] = gc[i + 1].selectbox(f"{dd} {dname}", JUDGE_OPTS,
                                                   index=JUDGE_OPTS.index(v) if v in JUDGE_OPTS else 0, format_func=_blank,
                                                   key=f"d_{g}_{m['display']}_{dd}")
+                v = cur("U")
+                up_v = gc[6].selectbox("Повышение уровня", UP_OPTS,
+                                       index=UP_OPTS.index(v) if v in UP_OPTS else 0, format_func=_blank,
+                                       key=f"d_{g}_{m['display']}_U",
+                                       help="GRADE: большой эффект (RR > 2) +1, очень большой (RR > 5) +2, "
+                                            "градиент доза–ответ +1. Не применяется при домене "
+                                            "«очень серьёзные». Для одногрупповых КИ клеточной терапии "
+                                            "сравните долю ответов с внешним контролем из шкалы P.")
+                if o.get("upgrade", {}).get("why"):
+                    st.caption("Повышение: " + o["upgrade"]["why"])
                 src = st.text_input("Источник оценки", rows_ev.get(f"D.{g}.grade", {}).get("source", ""),
                                     key=f"d_{g}_{m['display']}_src")
                 if st.form_submit_button("Сохранить оценку исхода"):
                     upd = {f"D.{g}.trial": {"value": tid}, f"D.{g}.outcome": {"value": outc},
                            f"D.{g}.grade": {"value": grade, "source": src}}
                     upd.update({f"D.{g}.{k}": {"value": x, "source": src} for k, x in dom.items()})
+                    upd[f"D.{g}.U"] = {"value": up_v, "source": src}
                     upd.update({f"D.{g}.rob.{k}": {"value": x, "source": src} for k, x in rob.items()})
                     n = evidence_store.set_values(m["display"], upd)
                     st.success(f"Сохранено правок: {n}")
@@ -600,6 +637,9 @@ with tabs[1]:
             c1.caption("Текст — из досье (источник и статус под каждой строкой), воронка и продажи — "
                        "из модели «Расчёт по РФ», заключение — по правилу решения радара. "
                        "«Нет данных» не заполняется догадкой: такую строку можно поручить ИИ-агенту ниже.")
+            c2.download_button("Скачать карточку (PDF)", card.to_pdf(drug_card),
+                               file_name=card.pdf_filename(drug_card), mime="application/pdf",
+                               key=f"card_pdf_{m['display']}")
             c2.download_button("Скачать карточку (Excel)", card.to_xlsx(drug_card),
                                file_name=card.filename(drug_card),
                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

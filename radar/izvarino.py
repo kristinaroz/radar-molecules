@@ -54,11 +54,91 @@ PROFILE = {
         ("общая выживаемость", r"\boverall survival\b", 1),
         ("выживаемость без прогрессирования", r"progression[- ]free survival", 1),
         ("бессобытийная выживаемость", r"event[- ]free survival", 1),
-        ("объективный ответ", r"\b(objective|overall) response rate\b", 1),
-        ("полная ремиссия или полный ответ", r"\bcomplete (remission|response)\b", 1),
+        ("безрецидивная выживаемость", r"(relapse|recurrence|disease)[- ]free survival", 1),
+        ("объективный ответ",
+         r"\b(objective|overall|best overall|confirmed objective) response\b|\bORR\b|\bBOR\b", 1),
+        ("полная ремиссия или полный ответ",
+         r"\b(stringent )?complete (remission|response|metabolic response)\b|\bp?CR rate\b", 1),
+        ("МОБ-негативность", r"minimal residual disease|measurable residual disease|\bMRD\b", 1),
+        ("ответ ПСА ≥50 %", r"\bPSA\s?50\b|\bPSA (response|decline|reduction)", 1),
         ("устойчивая кастрация (контрольный пример HERO)", r"\bsustained castration\b", 1),
     ],
+    # первичные исходы фазы 1 — безопасность и фармакокинетика; тогда E1 берётся по первому
+    # вторичному исходу эффективности из списка выше (порядок записи, не величина эффекта)
+    "safety_primary": r"adverse|toxicit|dose[- ]limiting|\bDLT|safety|tolerab|pharmacokinetic|"
+                      r"maximum tolerated|\bMTD\b|recommended phase|\bRP2D\b|\bCmax\b|\bAUC\b",
+    # внешний (исторический) контроль: порог эффекта выше — сравнение с другой популяцией
+    "delta_external": 0.15,
 }
+
+# ------------------------------------------------------------------ модальности
+# Пороги безопасности зависят от класса терапии: у CAR-T синдром высвобождения цитокинов и
+# нейротоксичность ожидаемы и управляемы, у антител — инфузионные реакции. Значения —
+# тестовый профиль прототипа, как и базовые пороги; утверждает клинический эксперт.
+MODALITIES = {
+    "small": {"label": "малая молекула", "safety": {}, "na": {},
+              "why": "базовый профиль методики"},
+    "biologic": {
+        "label": "биопрепарат: антитело, ADC, биспецифик, белок",
+        "safety": {"S1": (0.50, 0.12), "S4": (0.40, 0.15)},
+        "na": {},
+        "why": "инфузионные и иммуноопосредованные НЯ ожидаемы у класса; порог абсолютной "
+               "частоты выше, порог превышения над контролем почти прежний"},
+    "cell": {
+        "label": "клеточная или генная терапия: CAR-T, TCR-T, NK, стволовые клетки, вектор",
+        "safety": {"S1": (0.70, 0.25), "S2": (0.08, 0.03), "S4": (0.60, 0.20)},
+        "na": {"S3": "однократное введение: прекращать после введения нечего"},
+        "why": "синдром высвобождения цитокинов, нейротоксичность и цитопении ожидаемы у класса "
+               "и входят в серьёзные НЯ почти у всех; S3 неприменим при однократной инфузии"},
+}
+MODALITY_RU = {"малая молекула": "small", "биопрепарат": "biologic", "клеточная терапия": "cell",
+               "small": "small", "biologic": "biologic", "cell": "cell"}
+
+# Исторические контроли для одногрупповых исследований: только опубликованные когорты с
+# той же популяцией. Подставляются, если условия записи совпадают с шаблоном.
+BENCHMARKS = [
+    {"id": "SCHOLAR-1", "conditions": r"large b[- ]cell|\bdlbcl\b|\blbcl\b",
+     "setting": r"refractory|relapsed|r/r", "endpoint": "объективный ответ", "p": 0.26,
+     "source": "SCHOLAR-1 (Crump M. et al., Blood 2017;130:1800–1808): рефрактерная DLBCL, ORR 26 %"},
+    {"id": "SCHOLAR-1", "conditions": r"large b[- ]cell|\bdlbcl\b|\blbcl\b",
+     "setting": r"refractory|relapsed|r/r", "endpoint": "полная ремиссия или полный ответ", "p": 0.07,
+     "source": "SCHOLAR-1 (Crump M. et al., Blood 2017;130:1800–1808): рефрактерная DLBCL, CR 7 %"},
+    {"id": "MAMMOTH", "conditions": r"multiple myeloma|\bmyeloma\b",
+     "setting": r"refractory|relapsed|r/r", "endpoint": "объективный ответ", "p": 0.31,
+     "source": "MAMMOTH (Gandhi U.H. et al., Leukemia 2019;33:2266–2275): миелома, "
+               "рефрактерная к анти-CD38, ORR 31 %"},
+]
+
+
+def profile_for(modality: str = "small") -> dict:
+    """Пороги факторов для модальности: базовый профиль + замены порогов безопасности."""
+    mod = MODALITIES.get(modality) or MODALITIES["small"]
+    facs = {k: dict(v) for k, v in PROFILE["factors"].items()}
+    for fid, (la, le) in mod["safety"].items():
+        facs[fid].update(L_abs=la, L_excess=le)
+    return {"modality": modality if modality in MODALITIES else "small", "label": mod["label"],
+            "factors": facs, "na": mod["na"], "why": mod["why"]}
+
+
+def modality_of(mol: dict | None, store: dict | None = None) -> str:
+    """Класс терапии: решение эксперта P.modality → флаги конвейера → тип молекулы → имя."""
+    v = str(((store or {}).get("P.modality") or {}).get("value", "") or "").strip().lower()
+    if v in MODALITY_RU:
+        return MODALITY_RU[v]
+    mol = mol or {}
+    mtype = str(mol.get("molecule_type") or "").lower()
+    if mol.get("is_cell") or mtype in ("cell", "gene", "клеточный"):
+        return "cell"
+    if mol.get("is_biologic") or mtype in ("antibody", "protein", "биопрепарат", "enzyme",
+                                           "oligonucleotide", "oligosaccharide"):
+        return "biologic"
+    from .names import is_biologic, is_cell_product
+    names = [mol.get("display", "")] + list(mol.get("synonyms") or [])
+    if any(is_cell_product(n or "") for n in names):
+        return "cell"
+    if any(is_biologic(n or "") for n in names):
+        return "biologic"
+    return "small"
 FACTORS = list(PROFILE["factors"])
 TOTAL_WEIGHT = sum(f["weight"] for f in PROFILE["factors"].values())      # 66
 MIN_COVERAGE = 70.0
@@ -68,7 +148,8 @@ STATE_RU = {"observed": "из реестра", "derived": "вычислено п
             "expert": "эксперт", "missing_in_record": "нет в записи", "not_posted": "результатов нет",
             "ambiguous": "неоднозначно", "invalid": "ошибка данных",
             "not_applicable": "неприменимо", "profile_missing": "нет порога профиля",
-            "fetch_error": "запись не загружена", "expert_only": "вводит эксперт"}
+            "fetch_error": "запись не загружена", "expert_only": "вводит эксперт",
+            "external_control": "внешний контроль"}
 DIRECT = {"observed", "derived", "identified_from_bounds"}
 
 
@@ -255,6 +336,56 @@ def _pick_tc(mapping: dict[str, str]) -> tuple[str | None, str | None, str]:
     return None, None, "ambiguous"
 
 
+POOLED = re.compile(r"\b(overall|total|all (participants|patients|subjects|cohorts|treated)|"
+                    r"pooled|combined)\b", re.I)
+
+
+def resolve_tc(groups: list[dict], roles: dict[str, str],
+               sizes: dict[str, float] | None = None) -> tuple[str | None, str | None, str, str]:
+    """Группы T и C в модуле результатов. Сначала точное совпадение названий (как раньше).
+    Если оно неоднозначно, правила, не зависящие от величины эффекта:
+      • один контроль и несколько доз/когорт препарата → крупнейшая группа препарата против контроля;
+      • протокол без контроля и объединённая группа («Overall», «Total», «All participants») → она;
+      • протокол без контроля и несколько когорт → крупнейшая когорта (обычно расширение на RP2D);
+      • протокол без контроля из одной группы и одна группа в результатах → она.
+    Возвращает (T, C, дизайн, пояснение)."""
+    groups = groups or []
+    sizes = sizes or {}
+    mapping = map_groups(groups, roles)
+    t, c, design = _pick_tc(mapping)
+    if design != "ambiguous":
+        return t, c, design, ""
+    ts = [g for g, r in mapping.items() if r == "T"]
+    cs = [g for g, r in mapping.items() if r == "C"]
+    title = {g["id"]: g.get("title", "") for g in groups}
+
+    def largest(ids):
+        known = [i for i in ids if sizes.get(i)]
+        if not known:
+            return None
+        return max(known, key=lambda i: (sizes[i], -ids.index(i)))
+    if len(ts) > 1 and len(cs) == 1:
+        big = largest(ts)
+        if big:
+            return big, cs[0], "comparative", (f"несколько групп препарата: взята крупнейшая "
+                                               f"«{title[big][:50]}» (n={sizes[big]:g}) против контроля")
+        return None, None, "ambiguous", ""
+    if "C" in roles.values() or cs:
+        return None, None, "ambiguous", ""
+    pooled = [g["id"] for g in groups if POOLED.search(g.get("title", ""))]
+    if len(pooled) == 1:
+        return pooled[0], None, "single_arm", f"объединённая группа «{title[pooled[0]][:50]}»"
+    if len(ts) > 1:
+        big = largest(ts)
+        if big:
+            return big, None, "single_arm", (f"{len(ts)} когорт без контроля: взята крупнейшая "
+                                             f"«{title[big][:50]}» (n={sizes[big]:g}), выбор "
+                                             f"до просмотра эффекта")
+    if len(groups) == 1 and roles and set(roles.values()) == {"T"}:
+        return groups[0]["id"], None, "single_arm", "одна группа в протоколе и в результатах"
+    return None, None, "ambiguous", ""
+
+
 def endpoint(title: str) -> tuple[str, int] | None:
     """Исход из профиля: (название, направление) или None."""
     for name, rx, d in PROFILE["endpoints"]:
@@ -330,28 +461,117 @@ def outcome_effect(o: dict, t: str, c: str) -> dict:
     return {"state": "missing_in_record", "note": "нет контраста с явным направлением и групповых долей"}
 
 
+def _denoms(o: dict) -> dict[str, float]:
+    """Число участников по группам исхода (для выбора крупнейшей когорты)."""
+    out = {}
+    for d in o.get("denoms") or []:
+        if (d.get("units") or "").lower().startswith("participant"):
+            for x in d.get("counts") or []:
+                v = _num(x.get("value"))
+                if v:
+                    out[x.get("groupId")] = v
+    return out
+
+
+def _bench_value(rec: dict | None) -> tuple[float | None, str]:
+    """Доля из поля эксперта: «0.26», «26», «26 %»."""
+    if not rec or str(rec.get("value", "")).strip() == "":
+        return None, ""
+    s = str(rec["value"]).replace("%", "").replace(",", ".").strip()
+    try:
+        v = float(s)
+    except ValueError:
+        return None, ""
+    if v > 1:
+        v /= 100
+    if not 0 <= v <= 1:
+        return None, ""
+    return v, rec.get("source", "") or "эксперт команды"
+
+
+def benchmark_for(ep_name: str, context: str, store: dict | None = None) -> tuple[float | None, str]:
+    """Внешний контроль для одногруппового исследования: эксперт P.E1.benchmark →
+    опубликованная историческая когорта той же популяции → нет."""
+    v, src = _bench_value((store or {}).get("P.E1.benchmark"))
+    if v is not None:
+        return v, src
+    for bm in BENCHMARKS:
+        if bm["endpoint"] == ep_name and re.search(bm["conditions"], context, re.I) \
+                and re.search(bm["setting"], context, re.I):
+            return bm["p"], bm["source"]
+    return None, ""
+
+
+def single_arm_effect(o: dict, t: str, context: str, store: dict | None = None) -> dict:
+    """E1 одногруппового исследования: доля с исходом против внешнего контроля.
+    b = d·(p_T − p_ext), delta_external = 0.15 (порог выше межгруппового 0.10, потому что
+    популяции сравниваются не рандомизацией). Без контроля — только верхняя граница."""
+    ep = endpoint(o.get("title", ""))
+    if ep is None:
+        return {"state": "profile_missing", "note": "исход не задан в профиле"}
+    pt, nt = _proportions(o, t)
+    if pt is None:
+        return {"state": "missing_in_record",
+                "note": "одна группа и исход не доля (медиана времени): нужен сравнительный контраст"}
+    d, delta = ep[1], PROFILE["delta_external"]
+    pb, src = benchmark_for(ep[0], context, store)
+    if pb is None:
+        hi = benefit(d * pt, delta)
+        return {"state": "bounded", "lo": 0.0, "hi": hi,
+                "value": f"{ep[0]}: T {nt}, контроля нет",
+                "note": "одногрупповое: укажите внешний контроль (поле «Внешний контроль E1») — "
+                        "до этого известна только верхняя граница"}
+    ratio = f", отношение {pt / pb:.1f}" if pb > 0 else ""
+    return {"state": "external_control", "b": d * (pt - pb), "kind": "external",
+            "value": f"{ep[0]}: T {nt} против внешнего контроля {pb:.0%}{ratio}",
+            "formula": f"b = {d:+d}·({pt:.3f} − {pb:.3f})", "bench_source": src,
+            "ratio": pt / pb if pb > 0 else None}
+
+
 def _score_effect(fid: str, eff: dict, src: str) -> dict:
-    if eff["state"] in ("observed", "derived"):
-        delta = PROFILE["delta"][eff["kind"]]
+    if eff["state"] in ("observed", "derived", "external_control"):
+        delta = PROFILE["delta_external"] if eff["kind"] == "external" else PROFILE["delta"][eff["kind"]]
+        note = f"внешний контроль: {eff['bench_source']}" if eff.get("bench_source") else ""
         return factor(fid, eff["state"], benefit(eff["b"], delta), value=eff.get("value", ""),
-                      source=src, formula=eff.get("formula", "") + f"; delta = {delta:.3g}")
+                      source=src, note=note,
+                      formula=eff.get("formula", "") + f"; delta = {delta:.3g}")
+    if eff["state"] == "bounded":
+        return factor(fid, "bounded", lo=eff["lo"], hi=eff["hi"], value=eff.get("value", ""),
+                      source=src, note=eff.get("note", ""))
     return factor(fid, eff["state"], value=eff.get("value", ""), source=src, note=eff.get("note", ""))
 
 
-def _safety_factor(fid: str, pt, pc, src: str, value: str) -> dict:
-    p = PROFILE["factors"][fid]
+def _safety_factor(fid: str, pt, pc, src: str, value: str, prof: dict | None = None,
+                   bench: tuple = (None, "")) -> dict:
+    p = (prof or profile_for())["factors"][fid]
+    thr = f"пороги L_abs {p['L_abs']:.2f}, L_excess {p['L_excess']:.2f}"
     if pt is None:
         return factor(fid, "missing_in_record", source=src)
     if pc is not None:
         return factor(fid, "observed", safety(pt, pc, p["L_abs"], p["L_excess"]), source=src,
-                      value=value, formula=f"p_T {pt:.3f}, p_C {pc:.3f}")
+                      value=value, formula=f"p_T {pt:.3f}, p_C {pc:.3f}; {thr}")
+    if bench[0] is not None:
+        return factor(fid, "external_control", safety(pt, bench[0], p["L_abs"], p["L_excess"]),
+                      source=src, value=value + f" · внешний контроль {bench[0]:.0%}",
+                      formula=f"p_T {pt:.3f}, p_ext {bench[0]:.3f}; {thr}",
+                      note=f"внешний контроль: {bench[1]}")
     lo, hi = safety_bounds((pt, pt), (0.0, 1.0), p["L_abs"], p["L_excess"])
-    return factor(fid, "bounded", lo=lo, hi=hi, source=src, value=value,
-                  note="контроля нет: p_C принят в [0; 1]")
+    return factor(fid, "bounded", lo=lo, hi=hi, source=src, value=value, formula=thr,
+                  note="контроля нет: p_C принят в [0; 1]; внешний контроль сузит диапазон")
 
 
-def evaluate_record(rec: dict) -> dict:
+def _context(study: dict) -> str:
+    """Условия и названия записи — для подбора исторического контроля."""
+    cond = _g(study, "protocolSection", "conditionsModule", "conditions", default=[]) or []
+    kw = _g(study, "protocolSection", "conditionsModule", "keywords", default=[]) or []
+    ident = _g(study, "protocolSection", "identificationModule", default={}) or {}
+    return " | ".join(list(cond) + list(kw) + [ident.get("briefTitle", ""),
+                                               ident.get("officialTitle", "")])
+
+
+def evaluate_record(rec: dict, modality: str = "small", store: dict | None = None) -> dict:
     """Все факторы по одной полной записи. Возвращает {nct, design, factors, notes}."""
+    prof = profile_for(modality)
     nct = rec.get("nct", "")
     study = rec.get("study")
     if not study:
@@ -364,43 +584,58 @@ def evaluate_record(rec: dict) -> dict:
     roles = arm_roles(study)
     res = study.get("resultsSection")
     out: dict[str, dict] = {}
+    notes: list[str] = []
 
     if not res:
         for f in FACTORS:
             out.setdefault(f, factor(f, "not_posted", source=src,
                                      note="результаты в реестре не опубликованы"))
         return {"nct": nct, "design": "не опубликованы", "factors": [out[f] for f in FACTORS],
-                "has_results": False, "version": version}
+                "has_results": False, "version": version, "notes": notes}
 
+    context = _context(study)
     outcomes = _g(res, "outcomeMeasuresModule", "outcomeMeasures", default=[]) or []
-    first = outcomes[0].get("groups", []) if outcomes else []
-    t, c, design = _pick_tc(map_groups(first, roles))
+    first = outcomes[0] if outcomes else {}
+    kinds = set(roles.values())
+    design = ("comparative" if kinds == {"T", "C"} else "single_arm" if kinds == {"T"}
+              else resolve_tc(first.get("groups", []), roles, _denoms(first))[2])
 
-    def tc_for(groups):
-        return _pick_tc(map_groups(groups, roles))[:2]
-
-    # E1 — первый первичный исход, заданный в профиле (порядок записи, не величина эффекта)
+    # E1 — первый первичный исход эффективности, заданный в профиле (порядок записи, не величина
+    # эффекта). Если все первичные исходы — безопасность/ФК (фаза 1), берётся первый вторичный.
     prim = [o for o in outcomes if (o.get("type") or "").upper() == "PRIMARY"]
+    sec = [o for o in outcomes if (o.get("type") or "").upper() == "SECONDARY"]
     o = next((o for o in prim if endpoint(o.get("title", ""))), None)
+    e1_note = ""
+    if o is None and prim and all(re.search(PROFILE["safety_primary"], x.get("title", ""), re.I)
+                                  for x in prim):
+        o = next((x for x in sec if endpoint(x.get("title", ""))), None)
+        if o is not None:
+            e1_note = "первичный исход — безопасность или ФК; E1 по первому вторичному исходу эффективности"
     if not prim:
         out["E1"] = factor("E1", "missing_in_record", source=src, note="нет первичного исхода")
     elif o is None:
         out["E1"] = factor("E1", "profile_missing", source=src,
-                           note="первичный исход не задан в профиле: "
+                           note="исход эффективности не задан в профиле: "
                                 + "; ".join(x.get("title", "")[:60] for x in prim[:2]))
     else:
-        ot, oc = tc_for(o.get("groups"))
+        ot, oc, odesign, why = resolve_tc(o.get("groups"), roles, _denoms(o))
+        osrc = f"{src}, «{o.get('title', '')[:80]}»"
         if ot and oc:
-            out["E1"] = _score_effect("E1", outcome_effect(o, ot, oc),
-                                      f"{src}, «{o.get('title', '')[:80]}»")
+            out["E1"] = _score_effect("E1", outcome_effect(o, ot, oc), osrc)
+        elif ot:
+            out["E1"] = _score_effect("E1", single_arm_effect(o, ot, context, store), osrc)
         else:
-            out["E1"] = factor("E1", "missing_in_record" if ot else "ambiguous", source=src,
-                               note="одна группа: сравнительная польза неизвестна" if ot
-                               else "группы T и C не сопоставлены по названиям")
+            out["E1"] = factor("E1", "ambiguous", source=src,
+                               note="группы T и C не сопоставлены по названиям")
+        for x in (e1_note, why):
+            if x:
+                out["E1"]["note"] = (out["E1"]["note"] + "; " if out["E1"]["note"] else "") + x
+                notes.append(x)
     # S1 — хотя бы одно серьёзное НЯ (eventGroups)
     ae = res.get("adverseEventsModule") or {}
     eg = ae.get("eventGroups") or []
-    et, ec = tc_for(eg)
+    sizes = {g["id"]: _num(g.get("seriousNumAtRisk")) or 0 for g in eg}
+    et, ec, _, why = resolve_tc(eg, roles, sizes)
     by_id = {g["id"]: g for g in eg}
 
     def frac(g, key):
@@ -413,18 +648,25 @@ def evaluate_record(rec: dict) -> dict:
     if et:
         pt, vt = frac(by_id.get(et), "serious")
         pc, vc = frac(by_id.get(ec), "serious") if ec else (None, "")
+        bench = _bench_value((store or {}).get("P.S1.benchmark")) if not ec else (None, "")
         out["S1"] = _safety_factor("S1", pt, pc, src + ", adverseEventsModule",
-                                   f"T {vt}" + (f" · C {vc}" if vc else ""))
+                                   f"T {vt}" + (f" · C {vc}" if vc else ""), prof, bench)
+        if why:
+            out["S1"]["note"] = (out["S1"]["note"] + "; " if out["S1"]["note"] else "") + why
     else:
         out["S1"] = factor("S1", "ambiguous" if eg else "missing_in_record", source=src,
                            note="группы НЯ не сопоставлены с T и C" if eg else "нет модуля НЯ")
 
+    for fid, reason in prof["na"].items():          # неприменимо для модальности
+        if fid not in out:
+            out[fid] = factor(fid, "not_applicable", source=prof["label"], note=reason)
     for fid in FACTORS:                 # остальные факторы из записи не извлекаются
         out.setdefault(fid, factor(fid, "expert_only", source=src,
                                    note="ставит эксперт по формуле методики на числах публикации"))
     return {"nct": nct, "design": {"comparative": "сравнительное", "single_arm": "одногрупповое",
                                    "ambiguous": "группы не сопоставлены"}[design],
-            "factors": [out[f] for f in FACTORS], "has_results": True, "version": version}
+            "factors": [out[f] for f in FACTORS], "has_results": True, "version": version,
+            "notes": notes}
 
 
 # ------------------------------------------------------------------ молекула
@@ -459,15 +701,24 @@ def _expert(fid: str, rec: dict | None) -> dict | None:
 
 
 def evaluate_molecule(records: list[dict], store: dict | None = None,
-                      blocked: bool = False) -> dict:
-    """P молекулы: реестр → эксперт → пропуск. records — полные записи (load_full/fetch_full)."""
+                      blocked: bool = False, modality: str | None = None) -> dict:
+    """P молекулы: реестр → эксперт → пропуск. records — полные записи (load_full/fetch_full).
+    modality — класс терапии (small / biologic / cell); решение эксперта P.modality важнее."""
     store = store or {}
+    mod = MODALITY_RU.get(str((store.get("P.modality") or {}).get("value", "")).strip().lower()) \
+        or modality or "small"
+    prof = profile_for(mod)
     key = key_record(records)
-    per_study = [evaluate_record(r) for r in records]
+    per_study = [evaluate_record(r, mod, store) for r in records]
     reg = next((s for s in per_study if key and s["nct"] == key.get("nct")), None)
     factors = []
     for i, fid in enumerate(FACTORS):
-        f = reg["factors"][i] if reg else factor(fid, "not_posted", note="полные записи не загружены")
+        if reg:
+            f = reg["factors"][i]
+        elif fid in prof["na"]:
+            f = factor(fid, "not_applicable", source=prof["label"], note=prof["na"][fid])
+        else:
+            f = factor(fid, "not_posted", note="полные записи не загружены")
         if f["score"] is None:
             ex = _expert(fid, store.get(f"P.{fid}"))
             if ex is not None:
@@ -480,5 +731,10 @@ def evaluate_molecule(records: list[dict], store: dict | None = None,
     return {"factors": factors, **agg, "key_nct": key.get("nct") if key else None,
             "per_study": per_study, "pooling": "pooling_unavailable" if pooling else "",
             "profile": PROFILE["version"], "gaps": gap_influence(factors),
+            "modality": prof["modality"], "modality_label": prof["label"],
+            "modality_why": prof["why"],
+            "thresholds": {fid: (prof["factors"][fid]["L_abs"], prof["factors"][fid]["L_excess"])
+                           for fid in ("S1", "S2", "S3", "S4")},
             "from_registry": [f["id"] for f in factors if f["state"] in DIRECT | {"bounded"}],
+            "from_external": [f["id"] for f in factors if f["state"] == "external_control"],
             "from_expert": [f["id"] for f in factors if f["state"] == "expert"]}

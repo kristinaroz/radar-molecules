@@ -248,8 +248,10 @@ def need_proxy(manual: dict) -> Item:
 
 
 IZV_STATUS = {"observed": "REGISTRY", "derived": "REGISTRY", "identified_from_bounds": "REGISTRY",
-              "bounded": "BOUNDED", "expert": "EXPERT", "not_applicable": "NOT_APPLICABLE"}
-STATUS_RU.update({"REGISTRY": "из реестра", "BOUNDED": "границы по реестру", "EXPERT": "эксперт"})
+              "bounded": "BOUNDED", "expert": "EXPERT", "not_applicable": "NOT_APPLICABLE",
+              "external_control": "EXTERNAL"}
+STATUS_RU.update({"REGISTRY": "из реестра", "BOUNDED": "границы по реестру", "EXPERT": "эксперт",
+                  "EXTERNAL": "внешний контроль"})
 
 
 def clinical(mol: dict, manual: dict, store: dict) -> dict:
@@ -260,7 +262,8 @@ def clinical(mol: dict, manual: dict, store: dict) -> dict:
     flags = []
     if (store.get("P.flag_safety") or {}).get("value") in ("да", "yes", "1", "true"):
         flags.append("критический сигнал безопасности — экспертная проверка")
-    R = izvarino.evaluate_molecule(records, store, blocked=bool(flags))
+    R = izvarino.evaluate_molecule(records, store, blocked=bool(flags),
+                                   modality=izvarino.modality_of(mol, store))
     items = []
     for f in R["factors"]:
         it = Item(f["id"], f["label"], float(f["weight"]))
@@ -269,7 +272,7 @@ def clinical(mol: dict, manual: dict, store: dict) -> dict:
         elif (f["lo"], f["hi"]) != (0.0, 100.0):
             it.lo, it.hi = f["lo"], f["hi"]
         it.status = IZV_STATUS.get(f["state"], "MISSING")
-        it.auto = f["state"] in izvarino.DIRECT | {"bounded"}
+        it.auto = f["state"] in izvarino.DIRECT | {"bounded", "external_control"}
         it.source = f["source"]
         it.note = "; ".join(x for x in (f["value"], f["formula"], f["note"]) if x)
         items.append(it)
@@ -281,6 +284,9 @@ def clinical(mol: dict, manual: dict, store: dict) -> dict:
             "critical_missing": crit, "flags": flags, "ranking_allowed": R["status"] == "ranked",
             "key_nct": R["key_nct"], "n_records": len(records), "gaps": R["gaps"],
             "from_registry": R["from_registry"], "from_expert": R["from_expert"],
+            "from_external": R["from_external"], "modality": R["modality"],
+            "modality_label": R["modality_label"], "modality_why": R["modality_why"],
+            "thresholds": R["thresholds"],
             "coverage_label": coverage_label(R["coverage"])}
 
 
@@ -312,6 +318,13 @@ GRADE_DOMAINS = [("R", "Риск систематической ошибки", .
                  ("D", "Косвенность", .20), ("H", "Несогласованность", .10),
                  ("B", "Публикационное смещение", .10)]
 GRADE_JUDGE = {"нет серьёзных": 100.0, "серьёзные": 50.0, "очень серьёзные": 0.0}
+# Повышение уровня GRADE (GRADE Handbook, 5.2): большой эффект (RR > 2 или < 0,5) — на 1 уровень,
+# очень большой (RR > 5 или < 0,2) — на 2, градиент доза–ответ — на 1. Применяется только когда
+# ни один домен не оценён как «очень серьёзные»; выше «высокой» не поднимает.
+# Нужен прежде всего одногрупповым исследованиям клеточной терапии в рефрактерных популяциях,
+# где драматический эффект против исторического контроля — основное доказательство.
+GRADE_UP = {"нет": 0, "большой эффект": 1, "очень большой эффект": 2, "градиент доза–ответ": 1}
+GRADE_ORDER = ["Very low", "Low", "Moderate", "High"]
 GRADE_LEVELS = {"High": (75, 100), "Moderate": (50, 74), "Low": (25, 49), "Very low": (0, 24)}
 GRADE_RU = {"High": "высокая", "Moderate": "умеренная", "Low": "низкая", "Very low": "очень низкая"}
 ROB_DOMAINS = [("D1", "Рандомизация"), ("D2", "Отклонения от вмешательств"),
@@ -406,6 +419,8 @@ def outcome_credibility(group: str, store: dict, mol: dict) -> dict:
         grade = tool["start"]
         if grade == "High" and not (trial or {}).get("has_results"):
             grade = "Moderate"      # РКИ без опубликованных в реестре результатов — на уровень ниже
+    up = val("U")
+    upgrade = {"judgement": up or None, "levels": 0, "applied": False, "why": ""}
     q_items = []
     for d, name, w in GRADE_DOMAINS:
         j, why = val(d), ""
@@ -413,6 +428,14 @@ def outcome_credibility(group: str, store: dict, mol: dict) -> dict:
             j, why = auto_domain(d, trial, tool)
         q_items.append({"id": d, "name": name, "weight": w, "judgement": j or None,
                         "q": GRADE_JUDGE.get(j), "auto": bool(why), "why": why})
+    if grade and GRADE_UP.get(up, 0) > 0:
+        if any(x["judgement"] == "очень серьёзные" for x in q_items):
+            upgrade["why"] = "не применено: есть домен «очень серьёзные»"
+        else:
+            old = grade
+            grade = GRADE_ORDER[min(GRADE_ORDER.index(grade) + GRADE_UP[up], 3)]
+            upgrade.update(levels=GRADE_UP[up], applied=grade != old,
+                           why=f"{GRADE_RU[old]} → {GRADE_RU[grade]} ({up})")
     known = [x for x in q_items if x["q"] is not None]
     ql = sum(x["weight"] * x["q"] for x in known)
     qu = ql + 100 * sum(x["weight"] for x in q_items if x["q"] is None)
@@ -426,7 +449,7 @@ def outcome_credibility(group: str, store: dict, mol: dict) -> dict:
     return {"group": group, "outcome": val("outcome") or (trial or {}).get("primary_outcome", ""),
             "trial": trial, "tool": tool, "rob": rob,
             "rob_domains": {d: val(f"rob.{d}") or None for d, _ in ROB_DOMAINS},
-            "grade": grade, "grade_preliminary": grade_auto,
+            "grade": grade, "grade_preliminary": grade_auto, "upgrade": upgrade,
             "domains": q_items, "Ql": ql, "Qu": qu, "coverage": cov,
             "lower": dl, "upper": du, "point": point}
 

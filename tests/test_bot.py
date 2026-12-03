@@ -90,12 +90,13 @@ def test_watch_by_name_synonym_and_unwatch():
     assert st["chats"][GROUP]["watch"] == []
 
 
-def test_card_command_sends_text_and_excel():
+def test_card_command_sends_only_pdf():
     st = {"offset": 0, "chats": {}}
     tg = run(msg("/card HMPL-306"), st)
-    assert any("КАРТОЧКА ПРЕПАРАТА" in p["text"] for p in tg.sent())
+    assert tg.sent() == []                                    # без текста карточки в чате
     doc = [(p, f) for m, p, f in tg.calls if m == "sendDocument"]
-    assert doc and doc[0][1]["document"][0].endswith(".xlsx")
+    name, data, mime = doc[0][1]["document"]
+    assert name.endswith(".pdf") and data[:4] == b"%PDF" and mime == "application/pdf"
 
 
 def test_private_chat_needs_group_membership():

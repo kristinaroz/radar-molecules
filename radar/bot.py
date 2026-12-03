@@ -8,7 +8,7 @@
   /only              уведомления только по моему списку
   /all               снова получать все уведомления (список сохраняется)
   /clear             очистить список
-  /card <название>   карточка препарата: текст и файл Excel
+  /card <название>   карточка препарата файлом PDF
   /status            режим и список
 
 Как работает «только по моему списку»: monitor.py перед отправкой фильтрует изменения по
@@ -42,7 +42,7 @@ HELP = (
     "⭐ /list — мой список и текущие баллы.\n"
     "🎯 /only — уведомления только по моему списку; 🔔 /all — снова все уведомления.\n"
     "➕ /watch название · ➖ /unwatch название · 🗑 /clear — очистить список.\n"
-    "🗂 /card название — карточка препарата (текст + Excel).\n"
+    "🗂 /card название — карточка препарата (PDF).\n"
     "ℹ️ /status — текущий режим.\n\n"
     "Выбор хранится для этого чата: в группе — общий для команды, в личке — ваш собственный.")
 
@@ -246,13 +246,10 @@ def card_for(name: str, items: list[dict], cards: dict) -> dict:
 
 
 def send_card(tg: TG, chat_id, name: str, items: list[dict], cards: dict) -> None:
+    """Карточка препарата одним PDF-файлом."""
     c = card_for(name, items, cards)
-    for part in telegram.split_message(card_mod.to_text(c)):
-        tg.call("sendMessage", chat_id=chat_id, text=part, parse_mode="HTML",
-                disable_web_page_preview=True)
-    tg.call("sendDocument", chat_id=chat_id, caption=f"Карточка: {c['name']}",
-            files={"document": (card_mod.filename(c), card_mod.to_xlsx(c),
-                                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")})
+    tg.call("sendDocument", chat_id=chat_id, caption=f"🗂 Карточка препарата: {c['name']}",
+            files={"document": (card_mod.pdf_filename(c), card_mod.to_pdf(c), "application/pdf")})
 
 
 # ------------------------------------------------------------------ доступ

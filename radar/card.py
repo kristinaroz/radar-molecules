@@ -302,7 +302,7 @@ def _kpis(card: dict) -> list[tuple[str, str]]:
             ("Пик продаж, базовый", peak, rng),
             ("Пациенты на пике", f"{fmt_int(m['on_therapy'])} чел." if m else "—",
              f"начинают {fmt_int(m['started'])} в год" if m else ""),
-            ("Патент", pat.split(";")[0].split("(")[0].strip()[:28] or "—", "")]
+            ("Патент", pat.split(";")[0].split("(")[0].strip().replace("ориентир ", "≈ ")[:28] or "—", "")]
 
 
 def _funnel_html(m: dict) -> str:
@@ -370,7 +370,7 @@ CSS = """
 .ivv .meta{display:block;margin-top:3px;font-size:.72rem;color:#7A8892;font-family:Inter,Arial,sans-serif;font-weight:400}
 .ivv .chip{display:inline-block;border-radius:999px;padding:0 8px;font-size:.68rem;font-weight:600;margin-right:6px;
   border:1px solid transparent}
-.ivv .fin{margin:14px 20px 20px;border-radius:16px;padding:16px 20px;border:2px solid}
+.ivv .fin{margin:12px 20px 0;border-radius:16px;padding:16px 20px;border:2px solid}
 .ivv .fin .h{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600;opacity:.8}
 .ivv .fin .d{font-family:Lora,Georgia,serif;font-size:1.3rem;font-weight:700;margin:4px 0}
 .ivv .fin .w{font-size:.88rem}
@@ -400,6 +400,13 @@ def to_html(card: dict) -> str:
         out.append(f'<div class="k"><div class="l">{e(lab)}</div><div class="v">{e(v)}</div>'
                    f'<div class="s">{e(sub)}</div></div>')
     out.append("</div>")
+    c = card["conclusion"]
+    bg, fg, bd = FIN_STYLE.get(c["kind"], FIN_STYLE["data"])
+    out.append(f'<div class="fin" style="background:{bg};color:{fg};border-color:{bd}">'
+               f'<div class="h">17 · Итоговое заключение и рекомендация</div>'
+               f'<div class="d">{e(c["recommendation"])}</div>'
+               f'<div class="w">{e(c["summary"])}' + (f' <i>Основание: {e(c["why"])}.</i>' if c["why"] else "")
+               + '</div></div>')
     if card.get("metrics"):
         out.append(_funnel_html(card["metrics"]))
     for num, s in zip(SECTION_NUM, card["sections"]):
@@ -414,14 +421,8 @@ def to_html(card: dict) -> str:
                        f'<div class="{cls}">{e(str(r["value"]))}<span class="meta">{_chip(r)}'
                        f'{e(src) if src and src != KIND_RU.get(r["kind"]) else ""}</span></div></div>')
         out.append("</div>")
-    c = card["conclusion"]
-    bg, fg, bd = FIN_STYLE.get(c["kind"], FIN_STYLE["data"])
-    out.append(f'<div class="fin" style="background:{bg};color:{fg};border-color:{bd}">'
-               f'<div class="h">17 · Итоговое заключение и рекомендация</div>'
-               f'<div class="d">{e(c["recommendation"])}</div>'
-               f'<div class="w">{e(c["summary"])}' + (f' <i>Основание: {e(c["why"])}.</i>' if c["why"] else "")
-               + '</div></div><div class="ft">Статусы: факт — из источника; расчёт — модель «Расчёт по РФ»; '
-                 'оценка команды — допущение; нет данных — не заполняется догадкой.</div></div>')
+    out.append('<div class="ft">Статусы: факт — из источника; расчёт — модель «Расчёт по РФ»; '
+               'оценка команды — допущение; нет данных — не заполняется догадкой.</div></div>')
     return "".join(out)
 
 
@@ -538,3 +539,169 @@ def to_xlsx(card: dict) -> bytes:
 def filename(card: dict) -> str:
     safe = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in card["molecule"])
     return f"Карточка_{safe}.xlsx"
+
+
+# ------------------------------------------------------------------ PDF (для бота и выгрузки)
+FONT_DIR = ROOT / "assets" / "fonts"
+
+
+def _register_fonts() -> None:
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    if "IVV" in pdfmetrics.getRegisteredFontNames():
+        return
+    pdfmetrics.registerFont(TTFont("IVV", str(FONT_DIR / "DejaVuSans.ttf")))
+    pdfmetrics.registerFont(TTFont("IVV-B", str(FONT_DIR / "DejaVuSans-Bold.ttf")))
+    pdfmetrics.registerFont(TTFont("IVV-S", str(FONT_DIR / "DejaVuSerif-Bold.ttf")))
+
+
+def to_pdf(card: dict) -> bytes:
+    """PDF карточки A4: сверху вывод и ключевые цифры, затем 17 пунктов. Шрифты DejaVu — в assets/fonts."""
+    from reportlab.graphics.shapes import Drawing, Line, Rect, String
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.platypus import (KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table,
+                                    TableStyle)
+
+    _register_fonts()
+    C = colors.HexColor
+    e = html.escape
+    W = A4[0] - 30 * mm
+
+    def S(size, bold=False, color=TEXT, lead=None, align=0, serif=False):
+        return ParagraphStyle(f"s{size}{bold}{color}{align}{serif}", alignment=align,
+                              fontName="IVV-S" if serif else "IVV-B" if bold else "IVV",
+                              fontSize=size, leading=lead or size * 1.32, textColor=C(color))
+
+    def box(content, bg="#FFFFFF", border=LINE, pad=8, width=W):
+        t = Table([[content]], colWidths=[width])
+        t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), C(bg)), ("BOX", (0, 0), (-1, -1), 0.6, C(border)),
+                               ("LEFTPADDING", (0, 0), (-1, -1), pad), ("RIGHTPADDING", (0, 0), (-1, -1), pad),
+                               ("TOPPADDING", (0, 0), (-1, -1), pad), ("BOTTOMPADDING", (0, 0), (-1, -1), pad)]))
+        return t
+
+    story = []
+    # шапка
+    head = Table([[Paragraph("КАРТОЧКА ПРЕПАРАТА", S(7.5, True, "#9CCBF2")),
+                   Paragraph(f"Радар молекул · In Vitro Veritas<br/>{e(card['date'])}", S(7, False, "#9CCBF2", align=2))],
+                  [Paragraph(e(card["name"]), S(19, True, "#FFFFFF", 23)), ""],
+                  [Paragraph(e(card["nosology"]), S(9, False, "#CFE5F8")), ""]], colWidths=[W * 0.72, W * 0.28])
+    head.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), C(NAVY)), ("SPAN", (0, 1), (1, 1)),
+                              ("SPAN", (0, 2), (1, 2)), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                              ("LEFTPADDING", (0, 0), (-1, -1), 12), ("RIGHTPADDING", (0, 0), (-1, -1), 12),
+                              ("TOPPADDING", (0, 0), (-1, 0), 10), ("BOTTOMPADDING", (0, -1), (-1, -1), 12)]))
+    story += [head, Spacer(1, 8)]
+
+    # вывод — самое важное, сразу под шапкой
+    c = card["conclusion"]
+    bg, fg, bd = FIN_STYLE.get(c["kind"], FIN_STYLE["data"])
+    fin = [Paragraph("РЕКОМЕНДАЦИЯ РАДАРА (п. 17)", S(7, True, fg)),
+           Spacer(1, 2), Paragraph(e(c["recommendation"]), S(13.5, True, fg, 17)), Spacer(1, 3),
+           Paragraph(e(c["summary"]), S(8.5, False, fg, 11.5))]
+    if c["why"]:
+        fin.append(Paragraph(f"Основание по правилу решения: {e(c['why'])}.", S(7.5, False, fg, 10)))
+    story += [box(fin, bg, bd, 10), Spacer(1, 8)]
+
+    # ключевые цифры
+    cells = []
+    for lab, val, sub in _kpis(card):
+        cells.append([Paragraph(e(lab).upper(), S(6.5, True, MUTED)), Spacer(1, 2),
+                      Paragraph(e(val), S(12, True, NAVY, 15)), Paragraph(e(sub), S(6.8, False, MUTED, 9))])
+    kt = Table([cells], colWidths=[W / 4] * 4)
+    kt.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), C(PALE)), ("LINEAFTER", (0, 0), (-2, 0), 0.8, C("#FFFFFF")),
+                            ("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 9),
+                            ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]))
+    story += [kt, Spacer(1, 8)]
+
+    # графики: воронка и сценарии
+    m = card.get("metrics")
+    if m:
+        fw, fh = W * 0.6 - 6, 104
+        d1 = Drawing(fw, fh)
+        d1.add(String(0, fh - 9, "ВОРОНКА ПАЦИЕНТОВ, РФ (В ГОД)", fontName="IVV-B", fontSize=6.5, fillColor=C(MUTED)))
+        steps = [("Пул нозологии", m["pool"]), ("Доступ к терапии", m["pool"] * m["access"]),
+                 ("Начинают наш препарат", m["started"]), ("На терапии одновременно", m["on_therapy"])]
+        top = max(steps[0][1], 1)
+        shades = ["#CFE5F8", "#9CCBF2", "#4FA3E3", BLUE]
+        x0, maxw = 104, fw - 116
+        for i, (lab, v) in enumerate(steps):
+            y = fh - 30 - i * 19
+            w = max(0.12, (v / top) ** 0.5) * maxw
+            d1.add(String(0, y + 4, lab, fontName="IVV", fontSize=7.2, fillColor=C(TEXT)))
+            d1.add(Rect(x0, y, w, 13, rx=3, ry=3, fillColor=C(shades[i]), strokeColor=None))
+            d1.add(String(x0 + 5, y + 3.5, fmt_int(v), fontName="IVV-B", fontSize=7.5,
+                          fillColor=C(NAVY) if i < 2 else colors.white))
+        d1.add(String(0, 2, f"{fmt_int(m['on_therapy'])} чел. × {fmt_int(m['packs_peak'] / max(m['on_therapy'], 1e-9))} уп. "
+                            f"= {fmt_int(m['packs_peak'])} уп. в год × {fmt_int(m['price'])} ₽",
+                      fontName="IVV", fontSize=6.8, fillColor=C(MUTED)))
+        sw, sh = W * 0.4 - 6, 104
+        d2 = Drawing(sw, sh)
+        d2.add(String(0, sh - 9, "ПИКОВЫЕ ПРОДАЖИ, МЛН ₽", fontName="IVV-B", fontSize=6.5, fillColor=C(MUTED)))
+        sc = m["scenarios"]
+        hi = max(sc.values()) or 1
+        bw = (sw - 20) / 3
+        base_y = 16
+        d2.add(Line(0, base_y, sw, base_y, strokeColor=C(LINE), strokeWidth=0.8))
+        for i, ((n, v), col) in enumerate(zip(sc.items(), ["#9CCBF2", BLUE, NAVY])):
+            h = max(4, 58 * v / hi)
+            x = 4 + i * (bw + 6)
+            d2.add(Rect(x + bw * 0.18, base_y, bw * 0.64, h, rx=3, ry=3, fillColor=C(col), strokeColor=None))
+            d2.add(String(x + bw / 2, base_y + h + 4, _mln(v), fontName="IVV-B", fontSize=8.5,
+                          fillColor=C(NAVY), textAnchor="middle"))
+            d2.add(String(x + bw / 2, 5, {"Низкий": "пессим.", "Базовый": "базовый", "Высокий": "оптим."}.get(n, n),
+                          fontName="IVV", fontSize=6.8, fillColor=C(MUTED), textAnchor="middle"))
+        viz = Table([[d1, d2]], colWidths=[W * 0.6, W * 0.4])
+        viz.setStyle(TableStyle([("BOX", (0, 0), (0, 0), 0.6, C(LINE)), ("BOX", (1, 0), (1, 0), 0.6, C(LINE)),
+                                 ("LEFTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 7),
+                                 ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
+        story += [viz, Spacer(1, 4)]
+    story += [Paragraph("Статусы строк: <font color='#2E8B57'>●</font> факт — из источника · "
+                        f"<font color='{BLUE}'>●</font> расчёт модели «Расчёт по РФ» · "
+                        "<font color='#C98A12'>●</font> оценка команды · <font color='#C0442B'>●</font> нет данных "
+                        "(не заполняется догадкой)", S(6.6, False, MUTED)), Spacer(1, 8)]
+
+    # 16 пунктов по разделам
+    dot = {"FACT": "#2E8B57", "CALC": BLUE, "ESTIMATE": "#C98A12", "FORECAST": "#C98A12", "EXPERT": "#6A4BB0",
+           "PROXY": "#C98A12", "AI": "#C0442B", "GAP": "#C0442B"}
+    for num, s in zip(SECTION_NUM, card["sections"]):
+        title = s["title"].split(". ", 1)[-1]
+        rng = s["title"].split(". ")[0]
+        data = [[Paragraph(f'<font color="{SKY}">{num}</font>&nbsp;&nbsp;{e(title)}&nbsp;&nbsp;'
+                           f'<font size="7" color="{MUTED}">пункты {e(rng)}</font>', S(11, True, NAVY, 14)), "", ""]]
+        st = [("SPAN", (0, 0), (2, 0)), ("LINEBELOW", (0, 0), (-1, 0), 1.2, C(SKY)), ("VALIGN", (0, 0), (-1, -1), "TOP"),
+              ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+              ("LEFTPADDING", (0, 0), (-1, -1), 2)]
+        for i, r in enumerate(s["rows"], 1):
+            gap = r["kind"] == "GAP"
+            vstyle = S(10, True, NAVY, 13) if r["numeric"] and not gap else S(8.5, False, "#B26B00" if gap else TEXT, 11.8)
+            src = str(r.get("source") or "")
+            kind = KIND_RU.get(r["kind"], r["kind"])
+            meta = (f'<font color="{dot.get(r["kind"], MUTED)}">●</font> <font color="{MUTED}">{e(kind)}'
+                    + (f" · {e(src)}" if src and src != kind else "") + "</font>")
+            data.append([Paragraph(f"{e(r['label'])}", S(8, True, NAVY, 10.5)), "",
+                         [Paragraph(e(str(r["value"])), vstyle), Spacer(1, 1.5), Paragraph(meta, S(6.6, False, MUTED, 8.6))]])
+            st += [("SPAN", (0, i), (1, i)), ("LINEBELOW", (0, i), (-1, i), 0.4, C("#E6EFF8"))]
+            data[-1][0] = Paragraph(f'<font color="{SKY}">{e(r["n"])}</font>&nbsp;&nbsp;{e(r["label"])}', S(8, True, NAVY, 10.5))
+        t = Table(data, colWidths=[W * 0.31, 0, W * 0.69])
+        t.setStyle(TableStyle(st))
+        story += [KeepTogether([t]), Spacer(1, 9)]
+
+    def footer(canv, doc):
+        canv.saveState()
+        canv.setFont("IVV", 6.5)
+        canv.setFillColor(C(MUTED))
+        canv.drawString(15 * mm, 8 * mm, f"Карточка препарата · {card['name']} · Радар перспективных лекарственных молекул")
+        canv.drawRightString(A4[0] - 15 * mm, 8 * mm, f"стр. {doc.page}")
+        canv.restoreState()
+
+    buf = io.BytesIO()
+    SimpleDocTemplate(buf, pagesize=A4, leftMargin=15 * mm, rightMargin=15 * mm, topMargin=12 * mm,
+                      bottomMargin=14 * mm, title=f"Карточка препарата — {card['name']}",
+                      author="In Vitro Veritas").build(story, onFirstPage=footer, onLaterPages=footer)
+    return buf.getvalue()
+
+
+def pdf_filename(card: dict) -> str:
+    return filename(card).replace(".xlsx", ".pdf")

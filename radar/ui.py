@@ -267,7 +267,8 @@ STATUS_STYLE = {"FACT": ("#E6F2EA", "#2E6B45"), "CALCULATED": ("#E6EEF7", "#2F4A
                 "PROXY": ("#FBF1E1", "#8A6214"), "FORECAST": ("#EFEAF7", "#5B3F8A"),
                 "MISSING": ("#F3F5F7", "#8A94A0"), "NOT_APPLICABLE": ("#F3F5F7", "#8A94A0"),
                 "CONFLICT": ("#F9ECEC", "#8E3434"), "REGISTRY": ("#E6F2EA", "#2E6B45"),
-                "BOUNDED": ("#E6EEF7", "#2F4A66"), "EXPERT": ("#FBF1E1", "#8A6214")}
+                "BOUNDED": ("#E6EEF7", "#2F4A66"), "EXPERT": ("#FBF1E1", "#8A6214"),
+                "EXTERNAL": ("#EFEAF7", "#5B3F8A")}
 
 
 def status_chip(status: str, label: str) -> str:
