@@ -6,7 +6,7 @@
   • воронка 7–12, цена 13, пиковые продажи 15 и жизненный цикл 16 — расчёт той же помесячной
     модели выручки, что на вкладке «Расчёт по РФ» (ключи R.*), без отдельных чисел;
   • заключение 17 — правило решения радара (radar/decision.py).
-Пустое поле не выдумывается: строка получает статус «нет данных».
+Пустое поле не выдумывается: строка получает статус «данных нет».
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ CARDS_CSV = ROOT / "data_import" / "cards.csv"
 IMPORTED = {"HMPL-306": "hmpl306", "9MW2821": "9mw2821", "dalpiciclib": "dalpiciclib"}
 
 KIND_RU = {"FACT": "факт", "ESTIMATE": "оценка команды", "CALC": "расчёт модели",
-           "FORECAST": "допущение", "GAP": "нет данных", "AI": "ИИ, не проверено",
+           "FORECAST": "допущение", "GAP": "данных нет", "AI": "ИИ, не проверено",
            "PROXY": "косвенные данные", "EXPERT": "оценка эксперта"}
 
 SECTIONS = [
@@ -184,7 +184,7 @@ def build(mol: dict, store: dict | None = None, evaluation: dict | None = None,
             return {"value": r["value"], "source": r.get("source", ""), "kind": r.get("kind", "") or "ESTIMATE"}
         if fallback:
             return {"value": fallback, "source": src, "kind": "FACT"}
-        return {"value": "нет данных", "source": "заполнить в досье или запросить ИИ-агента",
+        return {"value": "данных нет", "source": "заполнить в досье или запросить ИИ-агента",
                 "kind": "GAP"}
 
     def calc(value: str, note: str) -> dict:
@@ -236,7 +236,7 @@ def build(mol: dict, store: dict | None = None, evaluation: dict | None = None,
     sections = [{"title": t, "rows": [{"n": n, "label": lab, "key": k, "numeric": k in NUMERIC,
                                        **vals[k]} for n, lab, k in items]}
                 for t, items in SECTIONS]
-    start = str(f["launch_year"]) if f else "нет данных"
+    start = str(f["launch_year"]) if f else "данных нет"
     return {
         "title": "КАРТОЧКА ПРЕПАРАТА",
         "name": text("name", name_default)["value"],
@@ -278,7 +278,7 @@ def to_text(card: dict) -> str:
         lines.append(e(c["summary"]))
     lines.append(f"<b>Рекомендация: {e(c['recommendation'])}</b>"
                  + (f" — {e(c['why'])}" if c["why"] else ""))
-    lines.append(f"\n<i>Радар молекул · {e(card['date'])}. ⚠️ — нет данных.</i>")
+    lines.append(f"\n<i>Радар молекул · {e(card['date'])}. ⚠️ — данных нет.</i>")
     return "\n".join(lines)
 
 
@@ -422,7 +422,7 @@ def to_html(card: dict) -> str:
                        f'{e(src) if src and src != KIND_RU.get(r["kind"]) else ""}</span></div></div>')
         out.append("</div>")
     out.append('<div class="ft">Статусы: факт — из источника; расчёт — модель «Расчёт по РФ»; '
-               'оценка команды — допущение; нет данных — не заполняется догадкой.</div></div>')
+               'оценка команды — допущение; данных нет — не заполняется догадкой.</div></div>')
     return "".join(out)
 
 
@@ -525,7 +525,7 @@ def to_xlsx(card: dict) -> bytes:
            Alignment(wrap_text=True, vertical="top"), height=34)
     r += 2
     ws.cell(row=r, column=1, value=f"Радар перспективных лекарственных молекул · {card['date']} · "
-            "статусы: факт · расчёт модели · оценка команды · нет данных").font = \
+            "статусы: факт · расчёт модели · оценка команды · данных нет").font = \
         Font(name=sans, size=8, color="7A8892")
     ws.page_setup.orientation = "portrait"
     ws.sheet_properties.pageSetUpPr.fitToPage = True
@@ -659,7 +659,7 @@ def to_pdf(card: dict) -> bytes:
         story += [viz, Spacer(1, 4)]
     story += [Paragraph("Статусы строк: <font color='#2E8B57'>●</font> факт — из источника · "
                         f"<font color='{BLUE}'>●</font> расчёт модели «Расчёт по РФ» · "
-                        "<font color='#C98A12'>●</font> оценка команды · <font color='#C0442B'>●</font> нет данных "
+                        "<font color='#C98A12'>●</font> оценка команды · <font color='#C0442B'>●</font> данных нет "
                         "(не заполняется догадкой)", S(6.6, False, MUTED)), Spacer(1, 8)]
 
     # 16 пунктов по разделам

@@ -43,7 +43,7 @@ def test_unknown_molecule_gets_gaps_not_guesses():
     c = card.build({"display": "XYZ-1"})
     r = rows(c)
     assert all(r[k]["kind"] == "GAP" for k in ("moa", "efficacy", "substance", "orphan"))
-    assert r["pool"]["value"] == "нет расчёта" and c["start"] == "нет данных"
+    assert r["pool"]["value"] == "нет расчёта" and c["start"] == "данных нет"
 
 
 def test_saved_store_value_overrides_default():
