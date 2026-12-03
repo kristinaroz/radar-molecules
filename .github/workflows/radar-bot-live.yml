@@ -1,0 +1,42 @@
+# Бот радара в режиме «всегда на связи» на серверах GitHub: отвечает сразу, без задержек.
+# Запуск вручную: Actions → radar-bot-live → Run workflow (по умолчанию работает 5 часов).
+# Нужен, когда с компьютера Telegram недоступен или нестабилен. Пока он работает,
+# запуски radar-bot раз в 15 минут видят, что бот занят, и спокойно завершаются.
+name: radar-bot-live
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Сколько часов работать (1–5)"
+        default: "5"
+
+permissions:
+  contents: write
+
+concurrency: radar-bot-live
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.31,<3.0" "openpyxl>=3.1,<4.0" "reportlab>=4.0,<6.0"
+      - name: Бот на связи
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: timeout "${{ github.event.inputs.hours || 5 }}h" python bot.py || true
+      - name: Сохранить выбор чатов
+        if: always()
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add data/bot/ 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Бот: выбор препаратов $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase --autostash
+          git push
