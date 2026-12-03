@@ -272,7 +272,7 @@ def _pdm_section(doc, r: dict) -> None:
 
 
 def _card_section(doc, c: dict) -> None:
-    """Карточка препарата в формате компании: те же 17 пунктов, что на сайте и в Excel."""
+    """Карточка препарата: те же 17 пунктов, что на сайте и в Excel."""
     from .card import source_line
     _h(doc, f"Карточка препарата: {c['name']}")
     doc.add_paragraph(f"Нозология: {c['nosology']} | Старт продаж в РФ: {c['start']}. "

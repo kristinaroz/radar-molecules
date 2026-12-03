@@ -632,7 +632,7 @@ with tabs[1]:
         drug_card = card.build(m, card_rows, evidence.evaluate(m, card_rows, mols))
         has_card = any(r["kind"] != "GAP" for s in drug_card["sections"] for r in s["rows"]
                        if r["key"] in ("moa", "efficacy"))
-        with st.expander("🗂 Карточка препарата — формат компании, 17 пунктов", expanded=has_card):
+        with st.expander("🗂 Карточка препарата", expanded=has_card):
             c1, c2 = st.columns([3, 1])
             c1.caption("Текст — из досье (источник и статус под каждой строкой), воронка и продажи — "
                        "из модели «Расчёт по РФ», заключение — по правилу решения радара. "
