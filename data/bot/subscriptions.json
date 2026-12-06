@@ -1,10 +1,12 @@
 {
  "chats": {
   "-1005752720803": {
-   "mode": "all",
+   "mode": "watch",
    "private": false,
    "title": "Radar-Bot",
-   "watch": []
+   "watch": [
+    "ranosidenib"
+   ]
   },
   "-5554941207": {
    "mode": "all",
@@ -13,6 +15,6 @@
    "watch": []
   }
  },
- "offset": 115468431,
- "saved": "2026-12-06 18:13"
+ "offset": 115468454,
+ "saved": "2026-12-06 19:25"
 }
