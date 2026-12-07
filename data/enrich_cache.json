@@ -652,6 +652,12 @@
   "sources": [],
   "status": "не найдено"
  },
+ "cd19 cd22-car t cells nct06213636": {
+  "fetched_at": "2026-12-07T07:50:03",
+  "query": "cd19 cd22-car t cells nct06213636",
+  "sources": [],
+  "status": "не найдено"
+ },
  "cd22cart nct06340737": {
   "fetched_at": "2026-11-29T00:21:52",
   "query": "cd22cart nct06340737",
@@ -667,6 +673,12 @@
  "cemacabtagene ansegedleucel nct06500273": {
   "fetched_at": "2026-11-29T00:22:40",
   "query": "cemacabtagene ansegedleucel nct06500273",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "chimeric antigen receptor t-cell therapy nct05202782": {
+  "fetched_at": "2026-12-07T07:50:10",
+  "query": "chimeric antigen receptor t-cell therapy nct05202782",
   "sources": [],
   "status": "не найдено"
  },
@@ -1270,6 +1282,12 @@
   "sources": [],
   "status": "не найдено"
  },
+ "hrs8080": {
+  "fetched_at": "2026-12-07T07:50:28",
+  "query": "hrs8080",
+  "sources": [],
+  "status": "не найдено"
+ },
  "ibi354": {
   "fetched_at": "2026-11-29T00:24:35",
   "query": "ibi354",
@@ -1469,6 +1487,12 @@
  "lisocabtagene maraleucel nct07188558": {
   "fetched_at": "2026-11-28T22:05:45",
   "query": "lisocabtagene maraleucel nct07188558",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "mesothelin claudin car-t cells nct07066995": {
+  "fetched_at": "2026-12-07T07:50:21",
+  "query": "mesothelin claudin car-t cells nct07066995",
   "sources": [],
   "status": "не найдено"
  },
@@ -2049,6 +2073,12 @@
    "PubChem"
   ],
   "status": "ok"
+ },
+ "wu-cart-007 nct06514794": {
+  "fetched_at": "2026-12-07T07:49:57",
+  "query": "wu-cart-007 nct06514794",
+  "sources": [],
+  "status": "не найдено"
  },
  "zanubrutinib": {
   "chembl_error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=20)",
