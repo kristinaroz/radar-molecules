@@ -401,6 +401,12 @@
   "sources": [],
   "status": "не найдено"
  },
+ "axicabtagene ciloleucel nct04257578": {
+  "fetched_at": "2026-12-14T08:36:45",
+  "query": "axicabtagene ciloleucel nct04257578",
+  "sources": [],
+  "status": "не найдено"
+ },
  "axicabtagene ciloleucel nct05077527": {
   "fetched_at": "2026-12-01T14:23:59",
   "query": "axicabtagene ciloleucel nct05077527",
@@ -622,6 +628,12 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3657311/"
  },
+ "brexucabtagene autoleucel nct06553872": {
+  "fetched_at": "2026-12-14T08:36:38",
+  "query": "brexucabtagene autoleucel nct06553872",
+  "sources": [],
+  "status": "не найдено"
+ },
  "cd123 cd33 cart nct06420063": {
   "fetched_at": "2026-12-02T14:31:37",
   "query": "cd123 cd33 cart nct06420063",
@@ -679,6 +691,12 @@
  "chimeric antigen receptor t-cell therapy nct05202782": {
   "fetched_at": "2026-12-07T07:50:10",
   "query": "chimeric antigen receptor t-cell therapy nct05202782",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "chimeric antigen receptor t-cell therapy nct06104592": {
+  "fetched_at": "2026-12-14T08:36:48",
+  "query": "chimeric antigen receptor t-cell therapy nct06104592",
   "sources": [],
   "status": "не найдено"
  },
@@ -1371,6 +1389,101 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL2216870/"
  },
+ "imatinib": {
+  "action_type": "",
+  "chembl_id": "CHEMBL941",
+  "chembl_props": {
+   "alogp": "4.59",
+   "aromatic_rings": 4,
+   "full_molformula": "C29H31N7O",
+   "full_mwt": "493.62",
+   "hba": 7,
+   "hbd": 2,
+   "num_ro5_violations": 0,
+   "psa": "86.28",
+   "rtb": 7
+  },
+  "fetched_at": "2026-12-14T08:36:56",
+  "first_approval": 2001,
+  "inchikey": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+  "indications": [
+   "COVID-19",
+   "Desmoid-type fibromatosis",
+   "Hypereosinophilic syndrome",
+   "Malignant Pancreatic Neoplasm",
+   "Plasmodium falciparum malaria",
+   "Spinal cord injury",
+   "Thymic Carcinoma",
+   "acute lung injury",
+   "acute lymphoblastic leukemia",
+   "acute myeloid leukemia",
+   "anaplastic large cell lymphoma",
+   "breast cancer",
+   "cancer",
+   "chordoma",
+   "chronic myelogenous leukemia",
+   "cirrhosis of liver",
+   "clear cell renal carcinoma",
+   "colonic neoplasm",
+   "colorectal adenocarcinoma",
+   "desmoplastic small round cell tumor",
+   "fibromatosis",
+   "fibrosarcoma",
+   "gastric adenocarcinoma",
+   "gastrointestinal stromal tumor",
+   "glioblastoma multiforme",
+   "graft versus host disease",
+   "head and neck squamous cell carcinoma",
+   "hematopoietic and lymphoid cell neoplasm",
+   "influenza",
+   "leukemia"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "",
+  "molecule_type": "Small molecule",
+  "pref_name": "IMATINIB",
+  "pubchem_props": {
+   "AtomStereoCount": 0,
+   "CID": 5291,
+   "HBondAcceptorCount": 7,
+   "HBondDonorCount": 2,
+   "InChIKey": "KTUFNOKKBVMGRW-UHFFFAOYSA-N",
+   "MolecularFormula": "C29H31N7O",
+   "MolecularWeight": "493.6",
+   "RotatableBondCount": 7,
+   "TPSA": 86.3,
+   "XLogP": 3.5
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/5291",
+  "query": "imatinib",
+  "smiles": "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "CGP-57148B",
+   "CGP057148B",
+   "GLAMOX",
+   "GLEEVEC",
+   "GLEEVEC,STI-571",
+   "GLIVEC",
+   "Glamox",
+   "IMATINIB",
+   "IMATINIB (STI571)",
+   "IMATINIB MESYLATE",
+   "IMATINIB MESYLATEGLEEVECGLIVECIMATINIBSTI571CGP 571484-[(4-METHYL-1-PIPERAZINYL)METHYL]-N-[4-METHYL-3-[[4-(3-PYRIDINYL)-2-PYRIMIDINYL]AMINO]-PHENYL]BENZAMIDE",
+   "Imatinib",
+   "NSC-743414",
+   "NSC-759854",
+   "ST-1571",
+   "STI-571",
+   "STI571",
+   "STI571,GLEEVEC"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL941/"
+ },
  "js007": {
   "fetched_at": "2026-12-02T14:32:24",
   "query": "js007",
@@ -1493,6 +1606,12 @@
  "mesothelin claudin car-t cells nct07066995": {
   "fetched_at": "2026-12-07T07:50:21",
   "query": "mesothelin claudin car-t cells nct07066995",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "mmf": {
+  "fetched_at": "2026-12-14T08:37:12",
+  "query": "mmf",
   "sources": [],
   "status": "не найдено"
  },
@@ -1909,6 +2028,12 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL4297828/"
  },
+ "single of ivs-3001- anti - hla-g car-t cells nct05672459": {
+  "fetched_at": "2026-12-14T08:37:13",
+  "query": "single of ivs-3001- anti - hla-g car-t cells nct05672459",
+  "sources": [],
+  "status": "не найдено"
+ },
  "sonrotoclax": {
   "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=sonrotoclax&limit=10",
   "fetched_at": "2026-11-30T14:07:46",
@@ -2050,6 +2175,88 @@
   "query": "tslpr-cart nct07572136",
   "sources": [],
   "status": "не найдено"
+ },
+ "vinorelbine": {
+  "action_type": "",
+  "chembl_id": "CHEMBL553025",
+  "chembl_props": {
+   "alogp": "4.75",
+   "aromatic_rings": 3,
+   "full_molformula": "C45H54N4O8",
+   "full_mwt": "778.95",
+   "hba": 11,
+   "hbd": 2,
+   "num_ro5_violations": 2,
+   "psa": "133.87",
+   "rtb": 7
+  },
+  "fetched_at": "2026-12-14T08:37:26",
+  "first_approval": 1994,
+  "inchikey": "GBABOYUKABKIAF-IELIFDKJSA-N",
+  "indications": [
+   "HER2 Positive Breast Carcinoma",
+   "Hodgkins lymphoma",
+   "alveolar rhabdomyosarcoma",
+   "anaplastic large cell lymphoma",
+   "breast cancer",
+   "breast carcinoma",
+   "breast neoplasm",
+   "cancer",
+   "carcinoma",
+   "cervical cancer",
+   "classic Hodgkin lymphoma",
+   "cutaneous melanoma",
+   "desmoplastic small round cell tumor",
+   "diffuse intrinsic pontine glioma",
+   "diffuse large B-cell lymphoma",
+   "embryonal rhabdomyosarcoma",
+   "esophageal squamous cell carcinoma",
+   "fallopian tube cancer",
+   "large cell lung carcinoma",
+   "low grade glioma",
+   "lung adenocarcinoma",
+   "lung cancer",
+   "lung carcinoma",
+   "lung neoplasm",
+   "lymphoma",
+   "malignant pleural mesothelioma",
+   "mesothelioma",
+   "metastatic melanoma",
+   "multiple myeloma",
+   "neoplasm"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "",
+  "molecule_type": "Small molecule",
+  "pref_name": "VINORELBINE",
+  "pubchem_props": {
+   "AtomStereoCount": 8,
+   "CID": 5311497,
+   "HBondAcceptorCount": 11,
+   "HBondDonorCount": 2,
+   "InChIKey": "GBABOYUKABKIAF-IELIFDKJSA-N",
+   "MolecularFormula": "C45H54N4O8",
+   "MolecularWeight": "778.9",
+   "RotatableBondCount": 10,
+   "TPSA": 134,
+   "XLogP": 3.6
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/5311497",
+  "query": "vinorelbine",
+  "smiles": "CCC1=C[C@@H]2CN(C1)Cc1c([nH]c3ccccc13)[C@@](C(=O)OC)(c1cc3c(cc1OC)N(C)[C@H]1[C@@](O)(C(=O)OC)[C@H](OC(C)=O)[C@]4(CC)C=CCN5CC[C@]31[C@@H]54)C2",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "NSC-760087",
+   "Navelbin",
+   "Vinorelbina",
+   "Vinorelbine",
+   "Vinorelbine base"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL553025/"
  },
  "vitamin": {
   "fetched_at": "2026-12-01T14:24:16",
