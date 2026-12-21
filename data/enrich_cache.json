@@ -389,6 +389,13 @@
   ],
   "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL3186534/"
  },
+ "autologous anti-egfr anti-il13ralpha2 car t-cells nct08002969": {
+  "chembl_error": "500 Server Error: Internal Server Error for url: https://www.ebi.ac.uk/chembl/api/data/molecule/search.json?q=autologous+anti-egfr+anti-il13ralpha2+car+t-cells+nct08002969&limit=10",
+  "fetched_at": "2026-12-21T07:35:11",
+  "query": "autologous anti-egfr anti-il13ralpha2 car t-cells nct08002969",
+  "sources": [],
+  "status": "недоступен"
+ },
  "autologous bicar t cells targeting cll-1 cd70 nct07952126": {
   "fetched_at": "2026-11-29T00:22:06",
   "query": "autologous bicar t cells targeting cll-1 cd70 nct07952126",
@@ -634,6 +641,93 @@
   "sources": [],
   "status": "не найдено"
  },
+ "car-t cell nct06768905": {
+  "fetched_at": "2026-12-21T07:35:26",
+  "query": "car-t cell nct06768905",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "carfilzomib": {
+  "action_type": "INHIBITOR",
+  "chembl_id": "CHEMBL451887",
+  "chembl_props": {
+   "alogp": "2.58",
+   "aromatic_rings": 2,
+   "full_molformula": "C40H57N5O7",
+   "full_mwt": "719.92",
+   "hba": 8,
+   "hbd": 4,
+   "num_ro5_violations": 1,
+   "psa": "158.47",
+   "rtb": 20
+  },
+  "fetched_at": "2026-12-21T07:35:32",
+  "first_approval": 2009,
+  "inchikey": "BLMPQMFVWMYDKT-NZTKNTHTSA-N",
+  "indications": [
+   "Cutaneous T-cell lymphoma",
+   "Hodgkins lymphoma",
+   "Mantle cell lymphoma",
+   "Sezary's disease",
+   "Waldenstrom macroglobulinemia",
+   "acute lymphoblastic leukemia",
+   "acute myeloid leukemia",
+   "amyloidosis",
+   "asymptomatic myeloma",
+   "cancer",
+   "chronic graft versus host disease",
+   "chronic lymphocytic leukemia",
+   "diffuse large B-cell lymphoma",
+   "follicular lymphoma",
+   "kidney cancer",
+   "leukemia",
+   "lymphoma",
+   "multiple myeloma",
+   "mycosis fungoides",
+   "neoplasm",
+   "neoplasm of mature B-cells",
+   "neuroendocrine carcinoma",
+   "non-Hodgkins lymphoma",
+   "non-small cell lung carcinoma",
+   "plasma cell leukemia",
+   "plasmacytoma",
+   "primary systemic amyloidosis",
+   "prolymphocytic leukemia",
+   "prostate cancer",
+   "small cell lung carcinoma"
+  ],
+  "max_phase": "4.0",
+  "mechanism": "26S proteasome inhibitor",
+  "molecule_type": "Protein",
+  "pref_name": "CARFILZOMIB",
+  "pubchem_props": {
+   "AtomStereoCount": 5,
+   "CID": 11556711,
+   "HBondAcceptorCount": 8,
+   "HBondDonorCount": 4,
+   "InChIKey": "BLMPQMFVWMYDKT-NZTKNTHTSA-N",
+   "MolecularFormula": "C40H57N5O7",
+   "MolecularWeight": "719.9",
+   "RotatableBondCount": 20,
+   "TPSA": 158,
+   "XLogP": 4.7
+  },
+  "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11556711",
+  "query": "carfilzomib",
+  "smiles": "CC(C)C[C@H](NC(=O)[C@H](CCc1ccccc1)NC(=O)CN1CCOCC1)C(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H](CC(C)C)C(=O)[C@@]1(C)CO1",
+  "sources": [
+   "ChEMBL",
+   "PubChem"
+  ],
+  "status": "ok",
+  "synonyms": [
+   "Carfilzomib",
+   "Kyprolis",
+   "NSC-758252",
+   "PR-171"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/compound_report_card/CHEMBL451887/"
+ },
  "cd123 cd33 cart nct06420063": {
   "fetched_at": "2026-12-02T14:31:37",
   "query": "cd123 cd33 cart nct06420063",
@@ -667,6 +761,12 @@
  "cd19 cd22-car t cells nct06213636": {
   "fetched_at": "2026-12-07T07:50:03",
   "query": "cd19 cd22-car t cells nct06213636",
+  "sources": [],
+  "status": "не найдено"
+ },
+ "cd19-directed car t cells nct08003385": {
+  "fetched_at": "2026-12-21T07:35:03",
+  "query": "cd19-directed car t cells nct08003385",
   "sources": [],
   "status": "не найдено"
  },
